@@ -10,4 +10,5 @@
 * [9. Other Configuration](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration)
 * [10. Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/10.-Translations)
 * [11. Customize Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/11.-Customize-Views)
-* [12. Issues, Questions and Pull Requests](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/12.-Issues,-Questions-and-Pull-Requests)
+* [12. Blade-x Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/12.-Blade-X-Components-(Incoming))
+* [13. Issues, Questions and Pull Requests](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/13.-Issues,-Questions-and-Pull-Requests)
