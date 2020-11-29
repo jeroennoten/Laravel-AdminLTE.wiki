@@ -1,1 +1,1 @@
-  
+[Home](https://github.com/jeroennoten/Laravel-AdminLTE/wiki) | [Installation](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/2.-Installation) | [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/3.-Updating) | [Usage](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/4.-Usage)  - The **Laravel-AdminTE** contribution team
