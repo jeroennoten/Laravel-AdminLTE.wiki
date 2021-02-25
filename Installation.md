@@ -1,4 +1,4 @@
-> **Note:** the next steps are valid for a fresh installation procedure, if you are updating the package, refers to the [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/3.-Updating) section.
+> **Note:** the next steps are valid for a fresh installation procedure, if you are updating the package, refers to the [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating) section.
 
 1. On the root folder of your Laravel project, require the package using composer:
 
