@@ -6,11 +6,11 @@ php artisan adminlte:install --only=translations
 
 Now, you are able to edit translations or add new languages in the `resources/lang/vendor/adminlte` folder.
 
-### 10.1 Menu Translations
+## Menu Translations
 
 The menu translations are enabled by default and allows you to use `lang` files for menu items translation.
 
-#### Configure Menu Item for Translation
+### Configure Menu Item for Translation
 
 You need to configure the menu items to support translations. For this, you need to add translation `keys` to the `text`, `header` or `label` attributes. Currently, these are the only menu attributes supported for translations.
 
@@ -29,7 +29,7 @@ Translation strings with parameters are supported using an array on the menu att
 ],
 ```
 
-#### Lang Files
+### Lang Files
 
 All the translation strings keys configured on the menu items must be added in the `menu.php` file of each locale needed. You need to declare a `key` for each one of the menu items you want to translate. The translations files are located at the `resources/lang/vendor/adminlte/` folder. At next, we show an example of the `resources/lang/vendor/adminlte/en/menu.php` language file for the previous sample of configuration:
 
