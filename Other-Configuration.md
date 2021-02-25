@@ -1,4 +1,4 @@
-### 9.1 Plugins
+## Plugins
 
 The `plugins` configuration lets you configure which plugins should be included. Every plugin is represented with an array with attributes. The plugin **active** status and the **files** array (even empty) are required attributes for a plugin. The **files**, when added, need to have a **type** attribute (`js` or `css`), an **asset** attribute (`true` or `false`) and also a **location** (`string`). When the **asset** attribute is set to `true`, the **location** will be output using the Laravel's `asset()` function.
 
@@ -42,7 +42,7 @@ However, you can add and configure new plugins modifying the `plugins` configura
 
 The `active` value will enable/disable the plugin injection. Each plugin have a `files` array, that contain arrays with file types (`js` or `css`), and a `location`. If the `asset` value is `true`, the injection will use the `asset()` function.
 
-#### 9.1.1 Pace Plugin Configuration
+### Pace Plugin Configuration
 
 You can change the Pace plugin theme modifying the `css` file location when using the `CDN` injection.
 
@@ -53,7 +53,7 @@ You can change the Pace plugin theme modifying the `css` file location when usin
 - __Available colors are__: black, blue (default), green, orange, pink, purple, red, silver, white & yellow
 - __Available themes are__: barber-shop, big-counter, bounce, center-atom, center-circle, center-radar (default), center-simple, corner-indicator, fill-left, flash, flat-top, loading-bar, mac-osx, minimal
 
-### 9.2 Laravel Mix
+## Laravel Mix
 
 If you want to use Laravel Mix instead of publishing the assets in your `/public/vendor` folder, start by installing the following `NPM` packages:
 
@@ -103,7 +103,7 @@ Also, you can change the paths used to lookup for the compiled `JS` and `CSS` fi
 
   Path (including file name) to the compiled `JS` file. This path should be relative to the public folder. Default value is `js/app.js`
 
-### 9.3 Livewire
+## Livewire
 
 This option provides support to the [Livewire](https://laravel-livewire.com/) package. Before enabling livewire support, you must install the livewire package using composer:
 
