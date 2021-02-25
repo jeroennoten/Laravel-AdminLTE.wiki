@@ -4,11 +4,11 @@ This package provides some [blade-x components](https://laravel.com/docs/8.x/bla
 
 Category | Components
 ---------|-----------
-[Form](#121-form-components) | [InputGroup](#input-group-component), [Button](#button), [DateRange](#daterange), [Input](#input), [InputColor](#inputcolor), [InputDate](#inputdate), [InputFile](#inputfile), [InputSlider](#inputslider), [InputSwitch](#inputswitch), [Select](#select), [Select2](#select2), [SelectBs](#selectbs), [Textarea](#textarea), [TextEditor](#texteditor)
-[Tool](#122-tool-components) | [Datatables](#datatables), [Modal](#modal)
-[Widget](#123-widget-components) | [Alert](#alert), [Callout](#callout), [Card](#card), [Info Box](#info-box), [ProfileColItem](#profile-col-item-profile-row-item), [ProfileRowItem](#profile-col-item-profile-row-item), [ProfileWidget](#profile-widget), [Progress](#progress), [Small Box](#small-box)
+[Form](#form-components) | [InputGroup](#input-group-component), [Button](#button), [DateRange](#daterange), [Input](#input), [InputColor](#inputcolor), [InputDate](#inputdate), [InputFile](#inputfile), [InputSlider](#inputslider), [InputSwitch](#inputswitch), [Select](#select), [Select2](#select2), [SelectBs](#selectbs), [Textarea](#textarea), [TextEditor](#texteditor)
+[Tool](#tool-components) | [Datatables](#datatables), [Modal](#modal)
+[Widget](#widget-components) | [Alert](#alert), [Callout](#callout), [Card](#card), [Info Box](#info-box), [ProfileColItem](#profile-col-item-profile-row-item), [ProfileRowItem](#profile-col-item-profile-row-item), [ProfileWidget](#profile-widget), [Progress](#progress), [Small Box](#small-box)
 
-# 12.1 Form Components
+# Form Components
 
 These components are expected to be used within a `form` element.
 
@@ -877,7 +877,7 @@ $config = [
 
 ![Text Editor Component](https://user-images.githubusercontent.com/63609705/97251623-fed1a080-17e6-11eb-9d2c-45166268a94f.png)
 
-# 12.2 Tool Components
+# Tool Components
 
 ### Datatables
 
@@ -1131,7 +1131,7 @@ Some examples:
 ```
 ![Custom Modal Component](https://user-images.githubusercontent.com/63609705/99207247-3a370d80-279c-11eb-8ee1-d321d8c704dd.png)
 
-# 12.3 Widget Components
+# Widget Components
 
 ### Alert
 
