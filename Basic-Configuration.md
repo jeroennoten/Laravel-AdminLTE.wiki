@@ -6,7 +6,7 @@ php artisan adminlte:install --only=config
 
 Now, you are able to edit the `config/adminlte.php` file to configure the title, layout, menu, URLs etc. On the next sections, we going to review all the available configuration options. Let starts with the most basic ones.
 
-### 6.1 Title
+## Title
 
 This is the default title for your admin panel, this goes into the title tag of your page. However, you can override it per page with the available title section. Optionally, you can also specify a title prefix and/or postfix.
 
@@ -16,7 +16,7 @@ The following config options are available:
 - __`title_prefix`__: The title prefix.
 - __`title_postfix`__: The title postfix.
 
-### 6.2 Favicon
+## Favicon
 
 Favicons could be used easily. There are two different ways to do this. Take in mind that all the favicons should be placed in the `public/favicons/` folder. The next two combinations determines how the favicons will be used:
 
@@ -48,7 +48,7 @@ Favicons could be used easily. There are two different ways to do this. Take in 
   <meta name="msapplication-TileImage" content="{{ asset('favicons/ms-icon-144x144.png') }}">
   ```
 
-### 6.3 Logo
+## Logo
 
 The logo is displayed at the upper left corner of your admin panel. You can use basic `HTML` code here if you want a simple text logo with a small image logo (e.g. 50 x 50 pixels), or you can use two images: one big (e.g. 210 x 33 pixels) and one small (e.g. 50 x 50 pixels). You can also change the sizes of the images and the alternate text for both logos. The available option are:
 
@@ -59,7 +59,7 @@ The logo is displayed at the upper left corner of your admin panel. You can use 
 - __`logo_img_xl_class`__: Extra classes for the large logo image.
 - __`logo_img_alt`__: The alternate text for the logo images.
 
-### 6.4 User Menu
+## User Menu
 
 The user menu is displayed at the upper right corner of your admin panel. The available options for the user menu are:
 
@@ -93,7 +93,7 @@ The user menu is displayed at the upper right corner of your admin panel. The av
 
   > **Important:** for this feature, you need to add an extra function named `adminlte_profile_url()` inside the `User` model. The return value should be a string, not a route or url.
 
-#### 6.4.1 Example Code of User Image and Description
+### Example Code of User Image and Description
 
 Here you have an example code for the `User` model with the custom image, description and profile url functions.
 
@@ -119,7 +119,7 @@ class User extends Authenticatable
 }
 ```
 
-### 6.5 URLs
+## URLs
 
 The next configuration options provides a way to setup the urls for the login, register and other links of the admin panel. You can change your dashboard, logout, login and register URLs.
 
