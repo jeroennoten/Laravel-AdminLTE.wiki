@@ -37,4 +37,4 @@ Now, and as usual, you just return this view from a controller. It is a recommen
 ![AdminLTE Dashboard](https://github.com/jeroennoten/Laravel-AdminLTE/raw/master/assets/img/dashboard.png)
 
 
-Also, there are default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/5.-Artisan-Console-Commands#55-authentication-views) for more details.
+Also, there are default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#authentication-views) for more details.
