@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 * [Home](https://github.com/jeroennoten/Laravel-AdminLTE/wiki)
 * [Requirements](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/1.-Requirements)
@@ -7,7 +7,7 @@
 * [Usage](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/4.-Usage)
 * [Artisan Commands](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/5.-Artisan-Console-Commands)
 
-# Configuration
+## Configuration
 
 * [Basic Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/6.-Basic-Configuration)
 * [Layout & Styling Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/7.-Layout-and-Styling-Configuration)
@@ -16,6 +16,6 @@
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/10.-Translations)
 * [Customize Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/11.-Customize-Views)
 
-# Incoming
+## New/Incoming
 
 * [Blade-X Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/12.-Blade-X-Components-(On-Development))
