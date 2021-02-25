@@ -1,6 +1,6 @@
 The next set of configuration options gives you the ability to configure the menu items.
 
-### 8.1 Menu
+## Menu
 
 You can specify the set of menu items to display in the left sidebar and/or the top navbar. A menu item representing a link should have a `text` attribute and an `url` (or `route`) attribute. Also, and optionally, you can specify an icon from [Font Awesome](https://fontawesome.com) for every menu item, using the `icon` attribute. A single string instead of an array represents a header in the sidebar, a header is used to group items under a label. However, a header may also be represented by an array containing the `header` attribute. There is also a `can` attribute that can be used as a filter with the Laravel's built in [Gate](https://laravel.com/docs/authorization#gates) functionality.
 
@@ -167,7 +167,7 @@ This attribute is exclusive for header items, and the value is just his descript
 ]
 ```
 
-A header item can also be represented with a single string, for example `"REPORTS"`, but the array format provides a way to combine it with other attributes, like the `can` one. The `header` attribute supports translations, as explained on the [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/10.-Translations) section.
+A header item can also be represented with a single string, for example `"REPORTS"`, but the array format provides a way to combine it with other attributes, like the `can` one. The `header` attribute supports translations, as explained on the [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations) section.
 
 #### The __`icon`__ and `icon_color` Attributes:
 
@@ -184,7 +184,7 @@ This attribute is optional, and you will get an [open circle](https://fontawesom
 
 #### The __`key`__ Attribute:
 
-In order to place an item dynamically you can use the `key` attribute, with this attribute you set an unique identifier for the item. Then, you can use this identifier later to add new items before or after the item represented by this `key` identifier. For more details, checkout the section [Menu Configuration at Runtime](#84-menu-configuration-at-runtime).
+In order to place an item dynamically you can use the `key` attribute, with this attribute you set an unique identifier for the item. Then, you can use this identifier later to add new items before or after the item represented by this `key` identifier. For more details, checkout the section [Menu Configuration at Runtime](#menu-configuration-at-runtime).
 
 #### The __`label`__ and `label_color` Attributes:
 
@@ -223,7 +223,7 @@ Even more, you can define a route with parameters using an array where the first
 ```
 #### The __`shift`__ Attribute:
 
-> **Important**: This attribute will be dropped on the future. So, you should favor the usage of the [classes attribute](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/8.-Menu-Configuration#the-classes-attribute) instead.
+> **Important**: This attribute will be dropped on the future. So, you should favor the usage of the [classes attribute](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration#the-classes-attribute) instead.
 
 This attribute provides a way to inject classes into the list item for a given menu item. It's intended to allow the specification of custom margins on a submenu item to create an indented appearance. Example:
 
@@ -270,7 +270,7 @@ This attribute provides a way to create a menu item containing child items. With
 
 #### The __`text`__ Attribute:
 
-The value of this attribute is just the descriptive text for a menu item (except for headers). The `text` attribute supports translations, as explained on the [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/10.-Translations) section.
+The value of this attribute is just the descriptive text for a menu item (except for headers). The `text` attribute supports translations, as explained on the [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations) section.
 
 #### The __`topnav`__, __`topnav_right`__ and __`topnav_user`__ Attributes:
 
@@ -295,7 +295,7 @@ The value of this attribute should be the URL for a link item. You can use a ful
 ],
 ```
 
-### 8.2 Adding a Search Input
+## Adding a Search Input
 
 It's possible to add a search input in your menu, using a menu item with the following configuration of attributes:
 
@@ -309,7 +309,7 @@ It's possible to add a search input in your menu, using a menu item with the fol
 ],
 ```
 
-### 8.3 Custom Menu Filters
+## Custom Menu Filters
 
 You can set the filters you want to include for rendering the menu using the `filters` configuration of the config file. You can add your own filters to this array after you've created them. You can comment out the `GateFilter` if you don't want to use Laravel's built in Gate functionality. The current default set of menu filters is:
 
@@ -364,11 +364,11 @@ And then add the following configuration to the `config/adminlte.php` file:
 ]
 ```
 
-### 8.4 Menu Configuration at Runtime
+## Menu Configuration at Runtime
 
 It is also possible to configure the menu at runtime, for example in the boot method of any service provider or from a controller. You can add new menu items at the end of the menu, before or after a specific menu item, and also inside a menu item as a submenu item. You can use this feature if your menu is not static, for example when it depends on your database or the locale configuration.
 
-It is also possible to combine both approaches, a static configured menu with dinamics modifications. The menu will simply be concatenated and the order of the service providers will determine the order in the menu.
+It is also possible to combine both approaches, a static configured menu with dynamics modifications. The menu will simply be concatenated and the order of the service providers will determine the order in the menu.
 
 The available menu builder methods are:
 
