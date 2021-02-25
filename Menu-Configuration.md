@@ -439,7 +439,7 @@ $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
 
 The event-based approach is used to make sure that the code that builds the menu runs only when the admin panel is actually displayed, and not on every request.
 
-#### 8.4.1 Config on Service Provider
+### Config on Service Provider
 
 To configure the menu at runtime on a particular service provider, just register a handler or callback for the `MenuBuilding` event, for example, in the `boot()` method:
 
