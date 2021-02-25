@@ -74,7 +74,7 @@ You can **list**, **install** or **remove** all the available plugins at once or
 
 This command is only a shortcut for `php artisan adminlte:install --force --only=assets`.
 
-> **Note:** this command will only update the AdminLTE assets located on the `public/vendor` folder. It will not update any other package resources, refer to section [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/3.-Updating) to check how to make a complete update.
+> **Note:** this command will only update the AdminLTE assets located on the `public/vendor` folder. It will not update any other package resources, refer to section [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating) to check how to make a complete update.
 
 ## The `adminlte:status` Command
 
