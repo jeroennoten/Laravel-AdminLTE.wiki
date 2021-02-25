@@ -1,6 +1,6 @@
 > **Important:** The blade-x components are only supported with **Laravel >= 7.X** versions.
 
-This package provides some [blade-x components](https://laravel.com/docs/8.x/blade#components) with `AdminLTE` style that you can use. The components are split into three main categories: **form**, **tool** and **widget**.
+This package provides some [blade-x components](https://laravel.com/docs/blade#components) with `AdminLTE` style that you can use. The components are split into three main categories: **form**, **tool** and **widget**.
 
 Category | Components
 ---------|-----------
@@ -73,7 +73,7 @@ Any other attribute you define will be directly inserted into the underlying `bu
 
 ### DateRange
 
-> **Important:** This component requires the [Date Range Picker](https://www.daterangepicker.com/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=daterangepicker` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Date Range Picker](https://www.daterangepicker.com/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=daterangepicker` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **date-range** selector. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -226,7 +226,7 @@ Represents an input element. This component extends from the [Input Group Compon
 
 ### InputColor
 
-> **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **color picker** input. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, the icon color will automatically be set to show the one picked. The component also defines next additional attributes:
 
@@ -318,7 +318,7 @@ $config = [
 
 ### InputDate
 
-> **Important:** This component requires the [Tempus Dominus](https://tempusdominus.github.io/bootstrap-4/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Tempus Dominus](https://tempusdominus.github.io/bootstrap-4/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **date and time** selector. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -417,7 +417,7 @@ $config = [
 
 ### InputFile
 
-> **Important:** This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input#readme) plugin, so be sure to first enable it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
+> **Important:** This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input#readme) plugin, so be sure to first enable it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
 
 Represents a file input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -463,7 +463,7 @@ All other attributes you define will be inserted directly on the underlying `inp
 
 ### InputSlider
 
-> **Important:** This component requires the [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSlider` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSlider` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **slider** input. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -531,7 +531,7 @@ $config = [
 
 ### InputSwitch
 
-> **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
+> **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
 
 Represents a **switch** input. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -651,7 +651,7 @@ Represents an option selection element. This component extends from the [Input G
 
 ### Select2
 
-> **Important:** This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **select2** option selector. The plugin includes features like option search and placeholder. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -719,7 +719,7 @@ The available configuration are those explained on the [plugin documentation](ht
 
 ### SelectBs
 
-> **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first enable this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first enable this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
 
 Represents a **bootstrap-select** option selector. The plugin includes features like search, placeholder, and customized options. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -830,7 +830,7 @@ Represents a textarea element. This component extends from the [Input Group Comp
 
 ### TextEditor
 
-> **Important:** This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
+> **Important:** This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
 
 Represents a **WYSIWYG editor**. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. However, the append and prepend slots used for addons are not supported. The component also defines next additional attributes:
 
@@ -881,7 +881,7 @@ $config = [
 
 ### Datatables
 
-> **Important:** This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that enable data export, so you can avoid its installation if you won't use they. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provider later.
+> **Important:** This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that enable data export, so you can avoid its installation if you won't use they. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provider later.
 
 Represents a **Datatables** table. The component defines the next set of attributes:
 
