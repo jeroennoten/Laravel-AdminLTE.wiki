@@ -8,12 +8,12 @@ This package provides some artisan commands in order to manage its resources. Th
 - __`basic_routes`__: Routes definitions for the authentication scaffolding.
 - __`main_views`__: The set of package blade views that, in conjunction, provides the main layout you usually will extend.
 
-### 5.1 The `adminlte:install` Command
+## The `adminlte:install` Command
 
 You can install all the required and some additional package resources using the `php artisan adminlte:install` command. Without any option it will install the AdminLTE package assets, the configuration file and the translations.
 You can also install the package **Authentication Views** adding the `--type=enhanced` option, or additional to the Authentication Views also the package **Basic Views** and **Routes** adding the `--type=full` option to the command.
 
-#### 5.1.1 Command Options
+### Command Options
 
 - `--force`: Use this option to force the overwrite of any existing files by default.
 
@@ -32,7 +32,7 @@ You can also install the package **Authentication Views** adding the `--type=enh
 
 - `--interactive` : Use this to enable be guided through the installation process and choose what you want to install.
 
-### 5.2 The `adminlte:plugins` Command
+## The `adminlte:plugins` Command
 
 If you won't use the content delivery network (`CDN`) to include new plugins, you are able to manage some optional plugins with the `php artisan adminlte:plugins` command.
 You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check wich plugins are available executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#54-the-adminltestatus-command)). Note that after the plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/9.-Other-Configuration#91-plugins) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
@@ -63,20 +63,20 @@ You can **list**, **install** or **remove** all the available plugins at once or
   php artisan adminlte:plugins remove --plugin=select2
   ```
 
-#### 5.2.1 Command Options
+### Command Options
 
  - `operation`: The type of the operation: **list** (default), **install** or **remove**.
  - `--plugin=*`: Use this option to apply the operation only over the specified plugins, the value of the option should be a plugin key. The option can be used multiple times.
  - `--force`: Use this option to force the overwrite of existing files.
  - `--interactive`: Use this option to enable be guided through the operation process and choose what you want to do on each step.
 
-### 5.3 The `adminlte:update` Command
+## The `adminlte:update` Command
 
 This command is only a shortcut for `php artisan adminlte:install --force --only=assets`.
 
 > **Note:** this command will only update the AdminLTE assets located on the `public/vendor` folder. It will not update any other package resources, refer to section [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/3.-Updating) to check how to make a complete update.
 
-### 5.4 The `adminlte:status` Command
+## The `adminlte:status` Command
 
 This command is very useful to check the package resources installation status, to run it execute the command:
 
@@ -94,7 +94,7 @@ Once complete, it will display a table with all the available package resources 
 
 The table also shows a column which tells what resources are required for the package to work correctly. So, for these packages you should read **Installed** or **Mismatch** on the status column, otherwise the package won't work.
 
-### 5.5 Authentication Views
+## Authentication Views
 
 > **Note:** this is only available for Laravel 5.2 or higher versions.
 
