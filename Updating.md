@@ -14,7 +14,7 @@
    php artisan adminlte:update
    ```
 
-3. If you have [published](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/11.-Customize-Views) and modified the default `master.blade.php` file, `page.blade.php` file or any other view provided with this package, you may need to update them too. Please, note there could be huge updates on these views, so it is highly recommended to backup your files previosuly. To update the views, you may follow next steps:
+3. If you have [published](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Customize-Views) and modified the default `master.blade.php` file, `page.blade.php` file or any other view provided with this package, you may need to update them too. Please, note there could be huge updates on these views, so it is highly recommended to backup your files previously. To update the views, you may follow next steps:
 
    - Make a copy (or backup) of the views you have modified, those inside the folder `resources/views/vendor/adminlte`.
 
@@ -26,7 +26,7 @@
 
    - Compare the new installed views with your backup files and redo the modifications you previously did to those views.
 
-4. From time to time, new configuration options may be added or default values may be changed, so it is also a recommendation to verify and update the package config file if needed. To update the configuration, you may follow next steps:
+4. From time to time, new configuration options may be added or default values may be changed, so it is also a recommendation to verify and update the package configuration file if needed. To update the configuration, you may follow next steps:
 
    - Make a copy (or backup) of your current package configuration file, the `config/adminlte.php` file.
 
