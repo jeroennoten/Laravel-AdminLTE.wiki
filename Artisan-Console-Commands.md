@@ -98,7 +98,7 @@ The table also shows a column which tells what resources are required for the pa
 
 > **Note:** this is only available for Laravel 5.2 or higher versions.
 
-> **Note:** from Laravel 7, the authentication views are part of the `laravel/ui` package. So it is recommended to read [Laravel Authentication Documentation](https://laravel.com/docs/master/authentication) before proceeding.
+> **Note:** from Laravel 7, the authentication views are part of the `laravel/ui` package. So it is recommended to read [Laravel Authentication Documentation](https://laravel.com/docs/authentication) before proceeding.
 
 This package provides the following command to replace the Laravel default authentication views (those inside the folder `resources/views/auth`) with a set of AdminLTE styled views.
 
