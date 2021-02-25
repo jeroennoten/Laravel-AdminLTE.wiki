@@ -1,6 +1,6 @@
 The next set of configuration options enables you to change the layout and style of your admin panel.
 
-### 7.1 Layout
+## Layout
 
 It's possible to change the admin panel layout, you can use a top navigation (navbar) only layout, a boxed layout with sidebar, and also you can enable a fixed mode for the sidebar, the navbar or the footer.
 
@@ -28,7 +28,7 @@ The following config options are available:
 
   Enables/Disables the fixed footer mode, here you can set `true` or an `array` for responsive usage. Can't be used with `layout_boxed`.
 
-#### 7.1.1 Responsive Usage
+### Responsive Usage
 
 When using an array on the `layout_fixed_navbar` or `layout_fixed_footer` configuration options, you can disable or enable the fixed layout for specific viewport sizes.
 
@@ -56,9 +56,9 @@ __Examples:__
 
   The element will be fixed for mobile (<= 767.99px) and extra large desktops (>= 1200px) but not for a small tablet and normal desktop (>= 768px & <= 1199.99px)
 
-### 7.2 Classes
+## Classes
 
-#### 7.2.1 Authentication Views Classes
+### Authentication Views Classes
 
 You can change the look and behavior of the authentication views (login, register, email verification, etc). The following config options are available:
 
@@ -134,7 +134,7 @@ A lightblue header background with lightblue icons.
 'classes_auth_btn' => 'btn-flat btn-primary',
 ```
 
-#### 7.2.2 Admin Panel Classes
+### Admin Panel Classes
 
 You can change the look and behavior of the admin panel, you can add extra classes to body, brand, sidebar, sidebar navigation, top navigation and top navigation container.
 
@@ -200,7 +200,7 @@ The following config options are available:
 
   Extra classes for top navigation bar container. Classes will be added to the `div` wrapper inside element `nav.main-header.navbar`.
 
-### 7.3 Sidebar
+## Sidebar
 
 You can modify the sidebar, for example, you can disable the collapsed mini sidebar, start with a collapsed sidebar, enable sidebar auto collapse on specific screen size, enable sidebar collapse remember option, change the scrollbar theme or auto hide option, disable sidebar navigation accordion and change the sidebar navigation menu item animation speed.
 
@@ -242,7 +242,7 @@ The following config options are available:
 
   Changes the sidebar slide animation speed.
 
-### 7.4 Control Sidebar (Right Sidebar)
+## Control Sidebar (Right Sidebar)
 
 Here you have the option to enable a right sidebar. When active, you can use the `@section('right-sidebar')` section to setup his content. The icon you configure will be displayed at the end of the top menu, and will show/hide the sidebar. The slide option will slide the sidebar over the content, while `false` will push the content without animation. You can also choose the sidebar theme (dark or light).
 
