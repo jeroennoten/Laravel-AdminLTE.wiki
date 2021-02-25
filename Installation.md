@@ -13,7 +13,7 @@
    php artisan ui vue --auth
    ```
 
-   > **Note:** it is a recommendation to read the [Laravel Authentication Documentation](https://laravel.com/docs/master/authentication) for details about the authentication scaffolding.
+   > **Note:** it is a recommendation to read the [Laravel Authentication Documentation](https://laravel.com/docs/authentication) for details about the authentication scaffolding.
 
 3. Finally, install the required package resources using the next command:
 
