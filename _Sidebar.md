@@ -14,7 +14,7 @@
 * [Menu Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration)
 * [Misc Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration)
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations)
-* [Customize Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Customize-Views)
+* [Customize Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Views-Customization)
 
 ## Contribution
 
