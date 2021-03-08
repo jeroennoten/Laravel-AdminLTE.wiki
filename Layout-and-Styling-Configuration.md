@@ -216,7 +216,7 @@ The following config options are available:
 
 - __`sidebar_collapse_auto_size`__
 
-  Enables/Disables auto collapse by setting a minimun width to auto collapse.
+  Enables/Disables auto collapse of the sidebar by setting a minimum width bound to trigger the auto collapse. The accepted values are: `false` to disable the feature or an `integer` value representing the minimum width bound.
 
 - __`sidebar_collapse_remember`__
 
