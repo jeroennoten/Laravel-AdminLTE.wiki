@@ -1,12 +1,32 @@
-This package provides some artisan commands in order to manage its resources. These commands are explained in the next sections. First, we going to give a little summary of the available resources, they are distinguished by a key name:
+This package provides some artisan commands in order to manage its resources. These commands are explained in the next sections. First, we going to give a little summary of the available resources and they installation target. The resources are distinguished by a key name:
 
-- __`assets`__: The set of AdminLTE required assets, including dependencies like `Bootstrap` and `jQuery`.
+- __`assets`__: The set of AdminLTE required assets, including dependencies like `Bootstrap`, `jQuery` and `Font Awesome`.
+
+  **Target:** The assets will be installed inside the `public/vendor` folder of your Laravel project.
+
 - __`config`__: The package configuration file.
+
+  **Target:** The `config/adminlte.php` file will be created on your project.
+
 - __`translations`__: The set of translations files used by the package.
+
+  **Target:** Translations will be installed in the `resources/lang/vendor/adminlte/` folder of your Laravel project.
+
 - __`auth_views`__: A set of AdminLTE styled authentication views to replace the Laravel default ones.
+
+  **Target:** Authentication views will be installed inside `resources/views/auth` folder of your Laravel project.
+
 - __`basic_views`__: A home blade view that shows a basic template usage.
+
+  **Target:** The views will be installed in `resources/views` folder of your Laravel project.
+
 - __`basic_routes`__: Routes definitions for the authentication scaffolding.
+
+  **Target:** The routes will be inserted in the `routes/web.php` file of your Laravel project.
+
 - __`main_views`__: The set of package blade views that, in conjunction, provides the main layout you usually will extend.
+
+  **Target:** Main views will be installed in the `resources/views/vendor/adminlte/` folder of your Laravel project.
 
 ## The `adminlte:install` Command
 
