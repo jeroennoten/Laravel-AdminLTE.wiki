@@ -34,7 +34,9 @@ In fact, all the mentioned sections are optional. As a basic example, your most 
 
 Now, and as usual, you just return this view from a controller. It is a recommendation to check out [AdminLTE v3](https://adminlte.io/themes/v3/) to find out how to build beautiful content for your admin panel. As a preview, the next image shows what you can get with the previous blade template:
 
+> **Note:** On a fresh **Laravel** installation, and after installing this package, you can replace the `resources/views/welcome.blade.php` file with the previous code for a fast template review.
+
 ![AdminLTE Dashboard](https://github.com/jeroennoten/Laravel-AdminLTE/raw/master/assets/img/dashboard.png)
 
 
-Also, there are default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#authentication-views) for more details.
+Also, this package offers default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#authentication-views) for more details.
