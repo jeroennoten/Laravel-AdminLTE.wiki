@@ -34,3 +34,5 @@
    ```
 
    > **Important:** The authentication scaffolding offers features like login, logout and registration. It is a recommendation to always read the [Laravel Authentication Documentation](https://laravel.com/docs/authentication) for details about the authentication scaffolding. Note that **Laravel** offers some starter kits (like [Laravel-Breeze](https://laravel.com/docs/starter-kits#laravel-breeze)) besides the legacy [laravel/ui](https://github.com/laravel/ui) package. So, using the authentication views from this package is **OPTIONALLY** and **UP TO YOU**.
+
+4. Jump to the [Usage Section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Usage) to read how to use the main blade template provided by this package.
