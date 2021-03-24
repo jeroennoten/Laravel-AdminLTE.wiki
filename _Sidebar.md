@@ -5,6 +5,7 @@
 * [Installation](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Installation)
 * [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating)
 * [Usage](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Usage)
+* [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views)
 * [Artisan Commands](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands)
 
 ## Configuration
