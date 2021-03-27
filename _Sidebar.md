@@ -21,6 +21,6 @@
 
 * [Issues & Pull Request](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Issues,-Questions-and-Pull-Requests)
 
-## New/Incoming
+## Components (Incoming)
 
 * [Blade-X Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Blade-X-Components-(On-Development))
