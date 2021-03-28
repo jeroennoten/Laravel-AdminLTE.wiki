@@ -23,4 +23,6 @@
 
 ## Components (Incoming)
 
+* [Categories](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Components-Categories)
+* [Forms Basic](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components)
 * [Blade-X Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Blade-X-Components-(On-Development))
