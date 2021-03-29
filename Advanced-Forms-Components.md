@@ -109,6 +109,45 @@ $config = [
 
 ![Date Range Component](https://user-images.githubusercontent.com/63609705/96505494-93a72d80-122c-11eb-86f1-195208a8e162.png)
 
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [Date Range Picker](https://www.daterangepicker.com/) and [Moment](https://momentjs.com/) plugins. You can install both plugins locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=daterangepicker
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'DateRangePicker' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/daterangepicker/moment.min.js',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/daterangepicker/daterangepicker.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/daterangepicker/daterangepicker.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.DateRangePicker', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
 ## InputColor
 
 > **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
