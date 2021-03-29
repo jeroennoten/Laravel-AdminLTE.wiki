@@ -158,6 +158,35 @@ All other attributes you define will be inserted directly on the underlying `inp
 
 ![Input File Component](https://user-images.githubusercontent.com/63609705/95765070-b2834e00-0c87-11eb-8942-8df453488ae2.png)
 
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input) plugin. You can install the plugin locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=bsCustomFileInput
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'BsCustomFileInput' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/bs-custom-file-input/bs-custom-file-input.min.js',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.BsCustomFileInput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
 ## Select
 
 Represents an option selection element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. There are no extra attributes defined for this component, but you are able to set any attribute you usually will use on a `select` html element without any problem. Some examples:
