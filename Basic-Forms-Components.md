@@ -11,6 +11,7 @@ Represents an empty input group to easily extend form controls by adding text, i
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 disable-feedback | Disables the invalid feedback notification for the input group | any | `null` | no
+input-group-class | Additional classes for the `input-group` container | string | `null` | no
 label | The label for the input group | string | `null` | no
 label-class | Classes for the label container (to customize the label) | string | `null` | no
 name | The `name` and `id` attribute for the input group item | string | - | **yes**
