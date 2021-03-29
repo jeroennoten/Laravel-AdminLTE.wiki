@@ -301,6 +301,45 @@ The available configuration are those explained on the [plugin documentation](ht
 
 ![Select2 Component](https://user-images.githubusercontent.com/63609705/95937725-ca092680-0dae-11eb-9650-a083435a150d.png)
 
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins. You can install both plugins locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=select2
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'Select2' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/select2/js/select2.full.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/select2/css/select2.min.css',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/select2-bootstrap4-theme/select2-bootstrap4.min.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.Select2', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
 ## Textarea
 
 Represents a textarea element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. There are no extra attributes defined for this component, but you are able to set any attribute you usually will use on a `textarea` html element without any problem. Some examples:
