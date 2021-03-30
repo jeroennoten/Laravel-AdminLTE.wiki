@@ -152,7 +152,7 @@ Finally, you need to use the `@section('plugins.DateRangePicker', true)` sentenc
 
 > **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
 
-Represents a **color picker** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, the icon color will automatically be set to show the one picked. The component also defines next additional attributes:
+Represents a **color picker** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, this icon will automatically be set to show the picked color. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -239,6 +239,40 @@ $config = [
 ```
 
 ![Input Color Component](https://user-images.githubusercontent.com/63609705/96945119-23f6a400-14b3-11eb-8402-3266c9b8bf23.png)
+
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin. You can install the plugin locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=bootstrapColorpicker
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'BootstrapColorpicker' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.BootstrapColorpicker', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
 ## InputDate
 
