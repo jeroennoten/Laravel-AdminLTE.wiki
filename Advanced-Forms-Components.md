@@ -588,6 +588,35 @@ $config = [
 
 ![Input Switch Component](https://user-images.githubusercontent.com/63609705/97821932-ece27880-1c92-11eb-8a96-93da2761960b.png)
 
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin. You can install the plugin locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=bootstrapSwitch
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'BootstrapSwitch' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-switch/js/bootstrap-switch.min.js',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.BootstrapSwitch', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
 ## SelectBs
 
 > **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first enable this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
