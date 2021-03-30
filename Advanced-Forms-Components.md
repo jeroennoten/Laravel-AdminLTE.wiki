@@ -480,6 +480,40 @@ $config = [
 
 ![Input Slider Component](https://user-images.githubusercontent.com/63609705/97782886-eb219380-1b72-11eb-9ece-054ae1ff4fff.png)
 
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) plugin. You can install the plugin locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=bootstrapSlider
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'BootstrapSlider' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-slider/bootstrap-slider.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-slider/css/bootstrap-slider.min.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.BootstrapSlider', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
 ## InputSwitch
 
 > **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
