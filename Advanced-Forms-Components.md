@@ -583,7 +583,7 @@ $config = [
 ];
 @endphp
 <x-adminlte-input-switch name="iswSizeSM" label="Switch SM (indeterminate)"
-    size='sm' :config="$config" checked/>
+    size='sm' :config="$config"/>
 ```
 
 ![Input Switch Component](https://user-images.githubusercontent.com/63609705/97821932-ece27880-1c92-11eb-8a96-93da2761960b.png)
@@ -688,6 +688,36 @@ The available configuration are those explained on the [plugin documentation](ht
 ```
 
 ![SelectBs Component](https://user-images.githubusercontent.com/63609705/96183271-08b4f300-0f0d-11eb-841c-dcae6460a25c.png)
+
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin. You can manually download and install the plugin locally on the `public/vendor/bootstrap-select/` folder. Please, note there is no artisan command to install this plugin.
+
+After installed on `public/vendor/bootstrap-select/` folder, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'BootstrapSelect' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-select/dist/js/bootstrap-select.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/bootstrap-select/dist/css/bootstrap-select.min.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.BootstrapSelect', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
 ## TextEditor
 
