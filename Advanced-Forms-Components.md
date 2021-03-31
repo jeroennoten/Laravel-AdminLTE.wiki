@@ -767,3 +767,37 @@ $config = [
 ```
 
 ![Text Editor Component](https://user-images.githubusercontent.com/63609705/97251623-fed1a080-17e6-11eb-9d2c-45166268a94f.png)
+
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [Summernote](https://summernote.org/) plugin. You can install the plugin locally using the next command:
+
+```sh
+php artisan adminlte:plugins install --plugin=summernote
+```
+
+After installed, you can use the next plugin configuration as a reference:
+
+```php
+'plugins' => [
+    ...
+    'Summernote' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/summernote/summernote-bs4.min.js',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/summernote/summernote-bs4.min.css',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.Summernote', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
