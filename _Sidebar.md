@@ -27,4 +27,5 @@
 * [Basic Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components)
 * [Advanced Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components)
 * [Tool Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Tool-Components)
+* [Widget Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Widget-Components)
 * [Blade-X Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Blade-X-Components-(On-Development))
