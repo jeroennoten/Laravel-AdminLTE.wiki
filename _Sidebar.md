@@ -26,4 +26,5 @@
 * [Intro & Categories](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Components-Categories)
 * [Basic Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components)
 * [Advanced Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components)
+* [Tool Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Tool-Components)
 * [Blade-X Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Blade-X-Components-(On-Development))
