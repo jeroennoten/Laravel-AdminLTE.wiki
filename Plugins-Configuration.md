@@ -83,3 +83,72 @@ You can change the Pace plugin theme modifying the `css` file location when usin
 
 - __Available colors are__: black, blue (default), green, orange, pink, purple, red, silver, white & yellow
 - __Available themes are__: barber-shop, big-counter, bounce, center-atom, center-circle, center-radar (default), center-simple, corner-indicator, fill-left, flash, flat-top, loading-bar, mac-osx, minimal
+
+### Install a Plugin with the Artisan Command
+
+There is a set of predefined plugins that are part of the **AdminLTE** template and you can install using the [artisan command](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#the-adminlteplugins-command) provided by this package. You can view the list of available plugins using the next command:
+
+```sh
+php artisan adminlte:plugins
+```
+
+The result will be something like next, depending on the installation status of each plugin:
+
+```sh
+Checking the plugins installation ...
+ 31/31 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+All plugins checked succesfully!
+
++-------------------------------------+-------------------------+---------------+
+| Plugin Name                         | Plugin Key              | Status        |
++-------------------------------------+-------------------------+---------------+
+| Bootstrap4 Dual Listbox             | bootstrap4DualListbox   | Not Installed |
+| Bootstrap Colorpicker               | bootstrapColorpicker    | Installed     |
+| Bootstrap Slider                    | bootstrapSlider         | Installed     |
+| Bootstrap Switch                    | bootstrapSwitch         | Installed     |
+| bs-custom-file-input                | bsCustomFileInput       | Installed     |
+| Chart.js                            | chartJs                 | Not Installed |
+| Datatables                          | datatables              | Installed     |
+| Datatables Plugins                  | datatablesPlugins       | Installed     |
+| Date Range Picker                   | daterangepicker         | Installed     |
+| Ekko Lightbox                       | ekkoLightbox            | Not Installed |
+| FastClick                           | fastclick               | Not Installed |
+| Filterizr                           | filterizr               | Not Installed |
+| Flag Icon Css                       | flagIconCss             | Not Installed |
+| Flot                                | flot                    | Not Installed |
+| Fullcalendar                        | fullcalendar            | Installed     |
+| iCheck Bootstrap                    | icheckBootstrap         | Installed     |
+| InputMask                           | inputmask               | Not Installed |
+| Ion.RangeSlider                     | ionRangslider           | Not Installed |
+| jQuery Knob                         | jqueryKnob              | Not Installed |
+| jQuery Mapael                       | jqueryMapael            | Not Installed |
+| jQuery UI                           | jqueryUi                | Not Installed |
+| jQuery Validation                   | jqueryValidation        | Not Installed |
+| jQVMap                              | jqvmap                  | Not Installed |
+| jsGrid                              | jsgrid                  | Not Installed |
+| Pace Progress                       | paceProgress            | Not Installed |
+| Select 2 with Bootstrap 4 Theme     | select2                 | Installed     |
+| Sparklines                          | sparklines              | Not Installed |
+| Summernote                          | summernote              | Installed     |
+| Sweetalert 2 with Bootstrap 4 Theme | sweetalert2             | Installed     |
+| Tempus Dominus for Bootstrap 4      | tempusdominusBootstrap4 | Installed     |
+| Toastr                              | toastr                  | Not Installed |
++-------------------------------------+-------------------------+---------------+
+
+Status legends:
++---------------+----------------------------------------------------------------------------------------+
+| Status        | Description                                                                            |
++---------------+----------------------------------------------------------------------------------------+
+| Installed     | The plugin is installed and matches with the default package plugin                    |
+| Mismatch      | The installed plugin mismatch the package plugin (update available or plugin modified) |
+| Not Installed | The plugin is not installed                                                            |
++---------------+----------------------------------------------------------------------------------------+
+```
+
+To install a plugin you need to use the **plugin key** listed on the above table, for example, to install **Tempus Dominus** you may execute the next command:
+
+```sh
+php artisan adminlte:plugins --plugin=tempusdominusBootstrap4
+```
+
+All the plugins will be installed on the `public` folder of your Laravel project. Once they are installed, you need to setup they configuration as explained before in order to use the plugins on the blade files.
