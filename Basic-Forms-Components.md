@@ -115,7 +115,7 @@ Represents an input element. This component extends from the [Input Group Compon
 
 ## InputFile
 
-> **Important:** This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input) plugin, so be sure to first enable it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
+> **Important:** This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input) plugin, so be sure to first enable it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
 
 Represents a file input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -236,7 +236,7 @@ Represents an option selection element. This component extends from the [Input G
 
 ## Select2
 
-> **Important:** This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **select2** option selector. The plugin includes features like option search and placeholder. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
