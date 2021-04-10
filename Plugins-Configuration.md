@@ -148,7 +148,7 @@ Status legends:
 To install a plugin you need to use the **plugin key** listed on the above table, for example, to install **Tempus Dominus** you may execute the next command:
 
 ```sh
-php artisan adminlte:plugins --plugin=tempusdominusBootstrap4
+php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4
 ```
 
 All the plugins will be installed on the `public` folder of your Laravel project. Once they are installed, you need to setup they configuration as explained before in order to use the plugins on the blade files.
