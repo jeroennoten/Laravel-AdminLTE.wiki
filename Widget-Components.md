@@ -12,7 +12,7 @@ Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 icon | A `fontawesome` icon for the alert | string | `null` | no
 dismissable | Setup the alert as dismissable (can be closed) | any | `null` | no
-theme | An `AdminLTE` theme: dark, light, primary, secondary, info, success, warning or danger | string | `'info'` | no
+theme | An `AdminLTE` theme: dark, light, primary, secondary, info, success, warning or danger | string | `null` | no
 title | The title for the alert | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.alert` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need. Some examples:
@@ -20,6 +20,16 @@ Any other attribute you define will be directly inserted into the underlying `di
 ```blade
 {{-- Minimal --}}
 <x-adminlte-alert>Minimal example</x-adminlte-alert>
+
+{{-- Minimal with title and dismissable --}}
+<x-adminlte-alert title="Well done!" dismissable>
+    Minimal example
+</x-adminlte-alert>
+
+{{-- Minimal with icon only --}}
+<x-adminlte-alert icon="fas fa-user">
+    User has logged in!
+</x-adminlte-alert>
 
 {{-- Themes --}}
 <x-adminlte-alert theme="light" title="Tip">
@@ -31,8 +41,11 @@ Any other attribute you define will be directly inserted into the underlying `di
 <x-adminlte-alert theme="primary" title="Primary Notification">
     Primary theme alert!
 </x-adminlte-alert>
-<x-adminlte-alert theme="secondary" title="Secondary Notification">
+<x-adminlte-alert theme="secondary" icon="" title="Secondary Notification">
     Secondary theme alert!
+</x-adminlte-alert>
+<x-adminlte-alert theme="info" title="Info">
+    Info theme alert!
 </x-adminlte-alert>
 <x-adminlte-alert theme="success" title="Success">
     Success theme alert!
@@ -50,7 +63,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 </x-adminlte-alert>
 ```
 
-![Alert Component](https://user-images.githubusercontent.com/63609705/98409019-e9633e80-2050-11eb-8e80-5478cdc8447e.png)
+![Alert Component](https://user-images.githubusercontent.com/63609705/114326054-59e31f80-9b09-11eb-9e5c-a9090be6ce9e.png)
 
 ## Callout
 
