@@ -36,7 +36,6 @@ Now, and as usual, you just return this view from a controller. It is a recommen
 
 > **Note:** On a fresh **Laravel** installation, and after installing this package, you can replace the `resources/views/welcome.blade.php` file with the previous code for a fast template review.
 
-![AdminLTE Dashboard](https://github.com/jeroennoten/Laravel-AdminLTE/raw/master/assets/img/dashboard.png)
-
+![AdminLTE Dashboard](https://user-images.githubusercontent.com/63609705/115059437-f1a38d80-9ebc-11eb-8b81-a8a88f9a0698.png)
 
 Also, this package offers default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) for more details.
