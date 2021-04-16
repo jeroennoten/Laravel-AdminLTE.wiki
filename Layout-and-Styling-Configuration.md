@@ -88,7 +88,7 @@ You can change the look and behavior of the authentication views (login, registe
 
 The set of current default values and the look is the next one:
 
-<img src="https://github.com/jeroennoten/Laravel-AdminLTE/blob/master/assets/img/login-default.png"
+<img src="https://user-images.githubusercontent.com/63609705/115068034-105b5180-9ec8-11eb-8726-80a739615728.png"
      alt="Default Login" width="200" align="right"/>
 
 ```php
@@ -104,7 +104,7 @@ However, you can customize the options as you want to get some particular themes
 
 __Dark Theme__
 
-<img src="https://github.com/jeroennoten/Laravel-AdminLTE/blob/master/assets/img/login-dark.png"
+<img src="https://user-images.githubusercontent.com/63609705/115068280-6f20cb00-9ec8-11eb-8c65-459071874e6c.png"
      alt="Dark Login" width="200" align="right"/>
 
 A dark background with light buttons and icons.
@@ -114,13 +114,13 @@ A dark background with light buttons and icons.
 'classes_auth_header' => '',
 'classes_auth_body' => 'bg-gradient-dark',
 'classes_auth_footer' => 'text-center',
-'classes_auth_icon' => 'text-light',
+'classes_auth_icon' => 'fa-fw text-light',
 'classes_auth_btn' => 'btn-flat btn-light',
 ```
 
 __Lightblue Theme__
 
-<img src="https://github.com/jeroennoten/Laravel-AdminLTE/blob/master/assets/img/login-lblue.png"
+<img src="https://user-images.githubusercontent.com/63609705/115068356-89f33f80-9ec8-11eb-849c-2ab80aeb22da.png"
      alt="Lightblue Login" width="200" align="right"/>
 
 A lightblue header background with lightblue icons.
