@@ -1,10 +1,10 @@
-The next set of configuration options gives you the ability to configure the menu items.
+In this section we explain how to configure the menu items that will be available on your template.
 
 ## Menu
 
-You can specify the set of menu items to display in the left sidebar and/or the top navbar. A menu item representing a link should have a `text` attribute and an `url` (or `route`) attribute. Also, and optionally, you can specify an icon from [Font Awesome](https://fontawesome.com) for every menu item, using the `icon` attribute. A single string instead of an array represents a header in the sidebar, a header is used to group items under a label. However, a header may also be represented by an array containing the `header` attribute. There is also a `can` attribute that can be used as a filter with the Laravel's built in [Gate](https://laravel.com/docs/authorization#gates) functionality.
+You can specify the set of menu items to display in the left **sidebar** and/or the **top navbar**. A menu item representing a **link** should have a `text` attribute and an `url` (or `route`) attribute. Also, and optionally, you can use the `icon` attribute to specify an icon from [Font Awesome](https://fontawesome.com) for every menu item. A single string instead of an array represents a **header** in the sidebar, a **header** is used to group items under a label. However, a **header** may also be represented by an array containing the `header` attribute. There is also a `can` attribute that can be used as a filter with the Laravel's built in [Gate](https://laravel.com/docs/authorization#gates) functionality. Even more, you can create a nested menu using the `submenu` attribute. Also, there are other options and attributes available that will be explained later.
 
-Here is a basic example of a menu configuration:
+Here is a basic example that will give you a quick overview of the menu configuration:
 
 ```php
 'menu' => [
@@ -39,28 +39,28 @@ Here is a basic example of a menu configuration:
 ],
 ```
 
-On the next table, we give a summary of the available attributes for the menu items. Take in consideration that most of these attributes are optional. All of these attributes will be explained later with more details.
+On the next table, we give a summary of the available attributes for the menu items. Take in consideration that most of these attributes are optional and will be explained later with more details.
 
-Attribute      | Description
----------------|------------
-`active`       | To define when the item should have the active style.
-`can`          | Permissions of the item for use with Laravel's Gate.
-`classes`      | To add custom classes to a menu item.
-`data`         | Array with `data-*` attributes for the item.
-`header`       | Text representing the name of a header (only for headers).
-`icon`         | A font awesome icon for the item.
-`ìcon_color`   | An AdminLTE color for the icon (info, primary, etc).
-`key`          | An unique identifier key for reference the item.
-`label`        | Text for a badge associated with the item.
-`label_color`  | An AdminLTE color for the badge (info, primary, etc).
-`route`        | A route name, usually used on link items.
-`shift`        | Classes to be appended to the list item (for shifting submenu items)
-`submenu`      | Array with child items that enables nested menus.
-`text`         | Text representing the name of the item.
-`topnav`       | Bool to place the item on the top navbar.
-`topnav_right` | Bool to place the item in the right section of top navbar.
-`topnav_user`  | Bool to place the item in the user menu.
-`url`          | An URL path, usually used on link items.
+Attribute                                   | Description
+--------------------------------------------|------------
+[active](#the-active-attribute)             | To define when the item should have the active style.
+[can](#the-can-attribute)                   | Permissions of the item for use with Laravel's Gate.
+[classes](#the-classes-attribute)           | To add custom classes to a menu item.
+[data](#the-data-attribute)                 | An array with `data-*` attributes for the item.
+[header](#the-header-attribute)             | Text representing the name of a header (only for headers).
+[icon](#the-icon-and-icon_color-attributes) | A font awesome icon for the item.
+[ìcon_color](#the-icon-and-icon_color-attributes) | An AdminLTE color for the icon (info, primary, etc).
+[key](#the-key-attribute)                   | An unique identifier key for reference the item.
+[label](#the-label-and-label_color-attributes) | Text for a badge associated with the item.
+[label_color](#the-label-and-label_color-attributes) | An AdminLTE color for the badge (info, primary, etc).
+[route](#the-route-attribute)               | A route name, usually used on link items.
+[shift](#the-shift-attribute)               | **[Deprecated]** Classes to append to the list item (for shifting submenu items)
+[submenu](#the-submenu-attribute)           | Array with child items that enables nested menus definition.
+[text](#the-text-attribute)                 | Text representing the name of the item.
+[topnav](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item on the top navbar.
+[topnav_right](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item in the right section of top navbar.
+[topnav_user](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item in the user menu.
+[url](#the-url-attribute) | An URL path, normally used on link items.
 
 Now, we going to review all of these attributes with more detail:
 
@@ -236,10 +236,10 @@ This attribute provides a way to inject classes into the list item for a given m
             'shift'   => 'ml-3',
             'submenu' => [
                 [
-                    'text' => 'View Invites',
-                    'route'  => 'invite.index',
-                    'icon' => 'fas  fa-users',
-                    'shift'   => 'ml-4',
+                    'text'  => 'View Invites',
+                    'route' => 'invite.index',
+                    'icon'  => 'fas  fa-users',
+                    'shift' => 'ml-4',
                 ],
             ],
         ],
