@@ -1,4 +1,4 @@
-In this section we explain how to configure the menu items that will be available on your template.
+In this section we explain how to configure the menu items that will be available on your admin panel.
 
 ## Menu
 
@@ -197,7 +197,7 @@ The `label` attribute provides a way to setup a right aligned [badge](https://ge
     'icon'        => 'far fa-fw fa-file',
     'label'       => 4,
     'label_color' => 'success',
-],
+]
 ```
 
 #### The __`route`__ Attribute:
