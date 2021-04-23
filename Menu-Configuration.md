@@ -404,6 +404,21 @@ Note the purpose of this item is to search over the set of available menu items 
 
 ![Sidebar-Menu-Search](https://user-images.githubusercontent.com/63609705/115459131-11102280-a1fd-11eb-87fc-1760a1c101ea.png)
 
+### Navbar Fullscreen Widget
+
+> **Important:** Available only for package versions `>= v3.6.0`.
+
+It's possible to place a full screen widget button in your top navbar using the following configuration of attributes:
+
+```php
+[
+    'type'         => 'fullscreen-widget',
+    'topnav_right' => true, // Or "topnav => true" to place on the left.
+]
+```
+
+You should note the widget is automatically handled by the underlying **AdminLTE** template and there is no extra configuration for it.
+
 ## Custom Menu Filters
 
 You can set the filters you want to include for rendering the menu using the `filters` configuration of the config file. You can add your own filters to this array after you've created them. You can comment out the `GateFilter` if you don't want to use Laravel's built in Gate functionality. The current default set of menu filters is:
