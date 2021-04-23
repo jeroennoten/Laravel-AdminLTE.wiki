@@ -18,9 +18,10 @@
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations)
 * [Views Customization](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Views-Customization)
 
-## Contribution
+## Contribution & Extras
 
 * [Issues & Pull Request](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Issues,-Questions-and-Pull-Requests)
+* [Related Packages](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Related-Packages)
 
 ## Components (Incoming)
 
