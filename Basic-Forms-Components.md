@@ -80,8 +80,11 @@ Represents an input element. This component extends from the [Input Group Compon
 {{-- Email type --}}
 <x-adminlte-input name="iMail" type="email" placeholder="mail@example.com"/>
 
-{{-- With label and main class --}}
-<x-adminlte-input name="iLabel" label="Label" placeholder="placeholder" top-class="col-md-6"/>
+{{-- With label, invalid feedback disabled and form group class --}}
+<div class="row">
+    <x-adminlte-input name="iLabel" label="Label" placeholder="placeholder"
+        fgroup-class="col-md-6" disable-feedback/>
+</div>
 
 {{-- With prepend slot --}}
 <x-adminlte-input name="iUser" label="User" placeholder="username" label-class="text-lightblue">
@@ -94,7 +97,7 @@ Represents an input element. This component extends from the [Input Group Compon
 
 {{-- With append slot, number type and sm size --}}
 <x-adminlte-input name="iNum" label="Number" placeholder="number" type="number"
-    size="sm" min=1 max=10>
+    igroup-size="sm" min=1 max=10>
     <x-slot name="appendSlot">
         <div class="input-group-text bg-dark">
             <i class="fas fa-hashtag"></i>
@@ -102,8 +105,8 @@ Represents an input element. This component extends from the [Input Group Compon
     </x-slot>
 </x-adminlte-input>
 
-{{-- With multiple slots, lg size and feedback disabled --}}
-<x-adminlte-input name="iSearch" label="Search" placeholder="search" size="lg" disable-feedback>
+{{-- With multiple slots and lg size --}}
+<x-adminlte-input name="iSearch" label="Search" placeholder="search" igroup-size="lg">
     <x-slot name="appendSlot">
         <x-adminlte-button theme="outline-danger" label="Go!"/>
     </x-slot>
@@ -135,7 +138,7 @@ All other attributes you define will be inserted directly on the underlying `inp
 <x-adminlte-input-file name="ifMin"/>
 
 {{-- Placeholder, sm size and prepend icon --}}
-<x-adminlte-input-file name="ifPholder" size='sm' placeholder="Choose a file...">
+<x-adminlte-input-file name="ifPholder" igroup-size="sm" placeholder="Choose a file...">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-lightblue">
             <i class="fas fa-upload"></i>
@@ -147,9 +150,9 @@ All other attributes you define will be inserted directly on the underlying `inp
 <x-adminlte-input-file name="ifLabel" label="Upload file" placeholder="Choose a file..."
     disable-feedback/>
 
-{{-- With multiple slot, multiple files and other customizations --}}
-<x-adminlte-input-file name="ifMultiple" label="Upload files" placeholder="Choose multiple files..."
-    size="lg" legend="Choose" multiple>
+{{-- With multiple slots and multiple files --}}
+<x-adminlte-input-file id="ifMultiple" name="ifMultiple[]" label="Upload files"
+    placeholder="Choose multiple files..." igroup-size="lg" legend="Choose" multiple>
     <x-slot name="appendSlot">
         <x-adminlte-button theme="primary" label="Upload"/>
     </x-slot>
@@ -211,7 +214,8 @@ Represents an option selection element. This component extends from the [Input G
 </x-adminlte-select>
 
 {{-- With prepend slot, lg size, and label --}}
-<x-adminlte-select name="selVehicle" label="Vehicle" label-class="text-lightblue" size="lg">
+<x-adminlte-select name="selVehicle" label="Vehicle" label-class="text-lightblue"
+    igroup-size="lg">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-info">
             <i class="fas fa-car-side"></i>
@@ -222,7 +226,7 @@ Represents an option selection element. This component extends from the [Input G
 </x-adminlte-select>
 
 {{-- With multiple slots and multiple options --}}
-<x-adminlte-select name="selUser" label="User" label-class="text-danger" multiple>
+<x-adminlte-select id="selUser" name="selUser[]" label="User" label-class="text-danger" multiple>
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-red">
             <i class="fas fa-lg fa-user"></i>
@@ -250,7 +254,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration are those explained on the [plugin documentation](https://select2.org/configuration/options-api). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the [data-* attributes](https://select2.org/configuration/data-attributes) to configure the plugin. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -268,7 +272,7 @@ The available configuration are those explained on the [plugin documentation](ht
 
 {{-- With prepend slot, label and data-placeholder config --}}
 <x-adminlte-select2 name="sel2Vehicle" label="Vehicle" label-class="text-lightblue"
-    size="lg" data-placeholder="Select an option...">
+    igroup-size="lg" data-placeholder="Select an option...">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-info">
             <i class="fas fa-car-side"></i>
@@ -286,8 +290,8 @@ The available configuration are those explained on the [plugin documentation](ht
         "allowClear" => true,
     ];
 @endphp
-<x-adminlte-select2 name="sel2Category" label="Categories" label-class="text-danger"
-    size='sm' :config="$config" multiple>
+<x-adminlte-select2 id="sel2Category" name="sel2Category[]" label="Categories"
+    label-class="text-danger" igroup-size="sm" :config="$config" multiple>
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-red">
             <i class="fas fa-tag"></i>
@@ -360,7 +364,7 @@ Represents a textarea element. This component extends from the [Input Group Comp
 
 {{-- With prepend slot, sm size and label --}}
 <x-adminlte-textarea name="taDesc" label="Description" rows=5 label-class="text-warning"
-    size='sm' placeholder="Insert description...">
+    igroup-size="sm" placeholder="Insert description...">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-dark">
             <i class="fas fa-lg fa-file-alt text-warning"></i>
@@ -369,8 +373,8 @@ Represents a textarea element. This component extends from the [Input Group Comp
 </x-adminlte-textarea>
 
 {{-- With slots, sm size and feedback disabled --}}
-<x-adminlte-textarea name="taMsg" label="Message" rows=5 size='sm' label-class="text-primary"
-    placeholder="Write your message..." disable-feedback>
+<x-adminlte-textarea name="taMsg" label="Message" rows=5 igroup-size="sm"
+    label-class="text-primary" placeholder="Write your message..." disable-feedback>
     <x-slot name="prependSlot">
         <div class="input-group-text">
             <i class="fas fa-lg fa-comment-dots text-primary"></i>
