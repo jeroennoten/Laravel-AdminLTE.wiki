@@ -19,7 +19,7 @@ With the `enable-default-ranges` you can configure the initial date range assign
 
 The available configuration (for the `config` option) are those explained on the [plugin documentation](https://www.daterangepicker.com/#options). You can assign a `javascript` expression to a particular configuration prepending the `js:` string token. All other attributes you define will be inserted directly on the underlying `input` element. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -71,7 +71,7 @@ $config = [
     "locale" => ["format" => "YYYY-MM-DD HH:mm:ss"],
 ];
 @endphp
-<x-adminlte-date-range name="drSizeSm" label="Date/Time" size="sm" :config="$config">
+<x-adminlte-date-range name="drSizeSm" label="Date/Time" igroup-size="sm" :config="$config">
     <x-slot name="appendSlot">
         <div class="input-group-text bg-dark">
             <i class="fas fa-calendar-day"></i>
@@ -95,7 +95,7 @@ $config = [
 ];
 @endphp
 <x-adminlte-date-range name="drSizeLg" label="Date/Time Range" label-class="text-primary"
-    size="lg" :config="$config">
+    igroup-size="lg" :config="$config">
     <x-slot name="prependSlot">
         <div class="input-group-text text-primary">
             <i class="fas fa-lg fa-calendar-alt"></i>
@@ -160,7 +160,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration are those explained on the [plugin documentation](https://itsjavi.com/bootstrap-colorpicker/module-options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -170,7 +170,8 @@ The available configuration are those explained on the [plugin documentation](ht
 <x-adminlte-input-color name="icDisabled" value="rgb(50, 100, 50)" disabled/>
 
 {{-- Append slot and data-* config --}}
-<x-adminlte-input-color name="icAddon" data-color="rgb(50, 100, 150)" data-format='hex' data-horizontal=true>
+<x-adminlte-input-color name="icAddon" data-color="rgb(50, 100, 150)" data-format='hex'
+    data-horizontal=true>
     <x-slot name="appendSlot">
         <div class="input-group-text">
             <i class="fas fa-lg fa-square"></i>
@@ -195,7 +196,7 @@ $config = [
     "format" => null,
 ];
 @endphp
-<x-adminlte-input-color name="icSizeSm" label="Fill Color" size="sm" :config="$config">
+<x-adminlte-input-color name="icSizeSm" label="Fill Color" igroup-size="sm" :config="$config">
     <x-slot name="appendSlot">
         <div class="input-group-text bg-white">
             <i class="fas fa-lg fa-fill"></i>
@@ -229,7 +230,7 @@ $config = [
 ];
 @endphp
 <x-adminlte-input-color name="icSizeLg" placeholder="Choice a color..."
-    label="Brush Color" label-class="text-primary" size="lg" :config="$config">
+    label="Brush Color" label-class="text-primary" igroup-size="lg" :config="$config">
     <x-slot name="appendSlot">
         <div class="input-group-text">
             <i class="fas fa-lg fa-brush"></i>
@@ -286,7 +287,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration (for the `config` option) are those explained on the [plugin documentation](https://tempusdominus.github.io/bootstrap-4/Options/). You can assign a `javascript` expression to a particular configuration prepending the `js:` string token. All other attributes you define will be inserted directly on the underlying `input` element. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -344,8 +345,8 @@ $config = [
     'daysOfWeekDisabled' => [0, 6],
 ];
 @endphp
-<x-adminlte-input-date name="idSizeSm" label="Working Datetime" size="sm" :config="$config"
-    placeholder="Choose a working day...">
+<x-adminlte-input-date name="idSizeSm" label="Working Datetime" igroup-size="sm"
+    :config="$config" placeholder="Choose a working day...">
     <x-slot name="appendSlot">
         <div class="input-group-text bg-dark">
             <i class="fas fa-calendar-day"></i>
@@ -362,7 +363,7 @@ $config = [
 ];
 @endphp
 <x-adminlte-input-date name="idSizeLg" label="Multiple Datetimes" label-class="text-danger"
-    size="lg" placeholder="Multidate..." :config="$config">
+    igroup-size="lg" placeholder="Multidate..." :config="$config">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-white">
             <i class="far fa-lg fa-calendar-alt text-danger"></i>
@@ -423,9 +424,9 @@ Attribute | Description | Type | Default | Required
 color | The slider color. One of the available `html` colors | string | `null` | no
 config | Array with the plugin configuration parameters | array | `[]` | no
 
-The available configuration (for `config` attribute) are those explained on the [plugin documentation](https://github.com/seiyria/bootstrap-slider#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-slider-*` attributes to configure the plugin. Also, the standard `value`, `min`, `max`, `step` and `disabled` attributes are mapped as shorcuts of the respective plugin options: `data-slider-value`, `data-slider-min`, `data-slider-max`, `data-slider-step` and `data-slider-enabled`. Some examples:
+The available configuration (for `config` attribute) are those explained on the [plugin documentation](https://github.com/seiyria/bootstrap-slider#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-slider-*` attributes to configure the plugin. Also, the standard `value`, `min`, `max`, `step` and `disabled` attributes are mapped as shortcuts of the respective plugin options: `data-slider-value`, `data-slider-min`, `data-slider-max`, `data-slider-step` and `data-slider-enabled`. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -438,8 +439,8 @@ The available configuration (for `config` attribute) are those explained on the 
 <x-adminlte-input-slider name="isMinMax" min=5 max=15 step=0.5 value=11.5 color="purple"/>
 
 {{-- Label, prepend icon and sm size --}}
-<x-adminlte-input-slider name="isSizeSm" label="Slider" size='sm'
-    color='#3c8dbc' data-slider-handle="square">
+<x-adminlte-input-slider name="isSizeSm" label="Slider" igroup-size="sm"
+    color="#3c8dbc" data-slider-handle="square">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-lightblue">
             <i class="fas fa-sliders-h"></i>
@@ -455,8 +456,8 @@ $config = [
     'value' => [3, 8],
 ];
 @endphp
-<x-adminlte-input-slider name="isSizeLg" label='Range' size="lg"
-    color='orange' label-class="text-orange" :config="$config">
+<x-adminlte-input-slider name="isSizeLg" label="Range" size="lg"
+    color="orange" label-class="text-orange" :config="$config">
     <x-slot name="prependSlot">
         <x-adminlte-button theme="warning" icon="fas fa-minus" title="Decrement"/>
     </x-slot>
@@ -474,7 +475,7 @@ $config = [
     'ticks_labels' => ['$0', '$100', '$200', '$300'],
 ];
 @endphp
-<x-adminlte-input-slider name="isVertical" label='Vertical' color='#77dd77'
+<x-adminlte-input-slider name="isVertical" label="Vertical" color="#77dd77"
     label-class="text-olive" :config="$config"/>
 ```
 
@@ -526,7 +527,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration are those explained on the [plugin documentation](https://bttstrp.github.io/bootstrap-switch/options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin. Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -562,7 +563,8 @@ $config = [
     'labelText' => '<i class="fas fa-2x fa-fw fa-lightbulb text-orange"></i>',
 ];
 @endphp
-<x-adminlte-input-switch name="iswSizeLG" label="Switch LG" size='lg' :config="$config">
+<x-adminlte-input-switch name="iswSizeLG" label="Switch LG" igroup-size="lg"
+    :config="$config">
     <x-slot name="appendSlot">
         <x-adminlte-button icon="fas fa-caret-right" title="On"/>
     </x-slot>
@@ -583,7 +585,7 @@ $config = [
 ];
 @endphp
 <x-adminlte-input-switch name="iswSizeSM" label="Switch SM (indeterminate)"
-    size='sm' :config="$config"/>
+    igroup-size="sm" :config="$config"/>
 ```
 
 ![Input Switch Component](https://user-images.githubusercontent.com/63609705/97821932-ece27880-1c92-11eb-8a96-93da2761960b.png)
@@ -629,7 +631,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration are those explained on the [plugin documentation](https://developer.snapappointments.com/bootstrap-select/options/#core-options). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the `data-* attributes` to configure the plugin (as explained on the site). Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -647,7 +649,7 @@ The available configuration are those explained on the [plugin documentation](ht
 
 {{-- With prepend slot, label and data-* config --}}
 <x-adminlte-select-bs name="selBsVehicle" label="Vehicle" label-class="text-lightblue"
-    size="lg" data-title="Select an option..." data-live-search
+    igroup-size="lg" data-title="Select an option..." data-live-search
     data-live-search-placeholder="Search..." data-show-tick>
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-info">
@@ -668,8 +670,8 @@ The available configuration are those explained on the [plugin documentation](ht
         "actionsBox" => true,
     ];
 @endphp
-<x-adminlte-select-bs name="selBsCategory" label="Categories" label-class="text-danger"
-    size='sm' :config="$config" multiple>
+<x-adminlte-select-bs id="selBsCategory" name="selBsCategory[]" label="Categories"
+    label-class="text-danger" igroup-size="sm" :config="$config" multiple>
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-red">
             <i class="fas fa-tag"></i>
@@ -731,7 +733,7 @@ config | Array with the plugin configuration parameters | array | `[]` | no
 
 The available configuration are those explained on the [plugin documentation](https://summernote.org/deep-dive/). All other attributes you define will be inserted directly on the underlying `textarea` element (`disabled` and `placeholder` attributes are supported). Some examples:
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ```blade
 {{-- Minimal --}}
@@ -763,7 +765,7 @@ $config = [
 ]
 @endphp
 <x-adminlte-text-editor name="teConfig" label="WYSIWYG Editor" label-class="text-danger"
-    size="sm" placeholder="Write some text..." :config="$config"/>
+    igroup-size="sm" placeholder="Write some text..." :config="$config"/>
 ```
 
 ![Text Editor Component](https://user-images.githubusercontent.com/63609705/97251623-fed1a080-17e6-11eb-9d2c-45166268a94f.png)
