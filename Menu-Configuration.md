@@ -49,7 +49,7 @@ Attribute                                   | Description
 [data](#the-data-attribute)                 | An array with `data-*` attributes for the item.
 [header](#the-header-attribute)             | Text representing the name of a header (only for headers).
 [icon](#the-icon-and-icon_color-attributes) | A font awesome icon for the item.
-[ìcon_color](#the-icon-and-icon_color-attributes) | An AdminLTE color for the icon (info, primary, etc).
+[icon_color](#the-icon-and-icon_color-attributes) | An AdminLTE color for the icon (info, primary, etc).
 [key](#the-key-attribute)                   | An unique identifier key for reference the item.
 [label](#the-label-and-label_color-attributes) | Text for a badge associated with the item.
 [label_color](#the-label-and-label_color-attributes) | An AdminLTE color for the badge (info, primary, etc).
