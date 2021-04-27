@@ -56,6 +56,7 @@ Attribute                                   | Description
 [route](#the-route-attribute)               | A route name, usually used on link items.
 [shift](#the-shift-attribute)               | **[Deprecated]** Classes to append to the list item (for shifting submenu items)
 [submenu](#the-submenu-attribute)           | Array with child items that enables nested menus definition.
+[target](#the-target-attribute)             | The underlying target attribute for link items.
 [text](#the-text-attribute)                 | Text representing the name of the item.
 [topnav](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item on the top navbar.
 [topnav_right](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item in the right section of top navbar.
@@ -267,6 +268,10 @@ This attribute provides a way to create a menu item containing child items. With
     ],
 ]
 ```
+
+#### The __`target`__ Attribute:
+
+This attribute is optional and intended to be used only with link items. It represents the underlying `HTML` target attribute for a link item. As an example, you can setup this attribute to the `'_blank'` value in order to open the link in a new tab.
 
 #### The __`text`__ Attribute:
 
