@@ -32,9 +32,11 @@ The available configuration for the `config` attribute are those explained on th
 - `width`: to define the column width percentage.
 - `no-export`: to disable data export for the column (useful for columns with buttons or actions).
 
-All other extra attributes you define will be inserted directly on the underlying `table` element. Some examples:
+All other extra attributes you define will be inserted directly on the underlying `table` element.
 
 > **Note**: You can always make all the plugin configuration from `Javascript/jQuery` using the `id` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+
+### Examples
 
 ```blade
 {{-- Setup data for datatables --}}
@@ -222,7 +224,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 The modal also define the next extra **slot** (the main slot is used for the modal body content):
 - **footerSlot**: Use this slot to customize the modal footer.
 
-Some examples:
+### Examples
 
 ```blade
 {{-- Minimal --}}
