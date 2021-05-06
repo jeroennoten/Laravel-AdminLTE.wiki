@@ -15,7 +15,9 @@ dismissable | Setup the alert as dismissable (can be closed) | any | `null` | no
 theme | An `AdminLTE` theme: dark, light, primary, secondary, info, success, warning or danger | string | `null` | no
 title | The title for the alert | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.alert` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need. Some examples:
+Any other attribute you define will be directly inserted into the underlying `div.alert` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
+
+### Examples
 
 ```blade
 {{-- Minimal --}}
@@ -76,7 +78,9 @@ theme | An `AdminLTE` theme: info, success, warning or danger | string | `null` 
 title | The title for the callout | string | `null` | no
 title-class | Classes for the title container (to customize the title) | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.callout` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need. Some examples:
+Any other attribute you define will be directly inserted into the underlying `div.callout` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
+
+### Examples
 
 ```blade
 {{-- Minimal --}}
@@ -131,7 +135,9 @@ theme | The card theme: light, dark, primary, secondary, info, success, warning,
 theme-mode | The theme mode (`full` or `outline`) | string | `null` | no
 title | The title for the card header | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.card` element. You can, for example, define extra classes using `class`, or use `onclick`, `id` or any other attribute you may need. Some examples:
+Any other attribute you define will be directly inserted into the underlying `div.card` element. You can, for example, define extra classes using `class`, or use `onclick`, `id` or any other attribute you may need.
+
+### Examples
 
 ```blade
 {{-- Minimal with a title --}}
@@ -189,11 +195,25 @@ title | A title/header for the info box | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.info-box` element. So, for example, you can define extra classes using the `class` attribute, use the `onclick`, the `id` or any other attribute you may need.
 
-This component also provides the next `Javascript` utility method:
+### Javascript Utility Class
 
-- **`_adminlte_ibUtils.update(target, data)`**: To update the data of the **target** info box element. The **target** should be an `id` attribute of a `div.info-box` element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `description`, `icon` and `progress` (see examples for more details).
+This component also provides a `Javascript` utility class called **_AdminLTE_InfoBox**. You can use this class to interact or update and already rendered info box element. To use the class, first you need to assign an `id` attribute to your info box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
-Some examples:
+```blade
+{{-- On the blade file... --}}
+<x-adminlte-info-box id="myInfoBox" title="Title" .../>
+```
+
+```js
+// On your Javascript code...
+let myInfoBox = new _AdminLTE_InfoBox("myInfoBox");
+```
+
+Then you can use the next method from the instantiated object:
+
+- **`myInfoBox.update(data)`**: To update the data of the info box element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `description`, `icon` and `progress` (see examples for more details).
+
+### Examples
 
 ```blade
 {{-- Minimal with title, text and icon --}}
@@ -221,6 +241,8 @@ Some examples:
 
     $(document).ready(function() {
 
+        let iBox = new _AdminLTE_InfoBox('ibUpdatable');
+
         let updateIBox = () =>
         {
             // Update data.
@@ -232,7 +254,7 @@ Some examples:
             let description = progress + '% reputation completed to reach next level';
 
             let data = {text, icon, description, progress};
-            _adminlte_ibUtils.update('ibUpdatable', data);
+            iBox.update(data);
         };
 
         setInterval(updateIBox, 5000);
@@ -277,6 +299,8 @@ name | The user name of the profile | string | `null` | no
 theme | The profile header theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.card.card-widget` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. There is a main `slot` available to provide content into the footer section, usually adding [Profile Col Item or Profile Row Item](#profile-col-item-profile-row-item) elements, but you can try with custom content also.
+
+### Examples
 
 Some examples with **modern** (default) layout:
 
@@ -392,13 +416,27 @@ with-label | Enables a percentage label on the progress bar | any | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.progress` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
 
-This component also provides the next `Javascript` utility methods:
+### Javascript Utility Class
 
-- **`_adminlte_pbUtils.getValue(target)`**: To get the progress bar value of the **target** progress element. The **target** should be an `id` attribute of a `div.progress` element.
+This component also provides a `Javascript` utility class called **_AdminLTE_Progress**. You can use this class to interact or update and already rendered progress bar element. To use the class, first you need to assign an `id` attribute to your progress bar element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
-- **`_adminlte_pbUtils.setValue(target, value)`**: To update the progress bar value of the **target** progress element. The **target** should be an `id` attribute of a `div.progress` element. The **value** should be an integer.
+```blade
+{{-- On the blade file... --}}
+<x-adminlte-progress id="myProgress" .../>
+```
 
-Some examples:
+```js
+// On your Javascript code...
+let myProgress = new _AdminLTE_Progress("myProgress");
+```
+
+Then you can use the next methods from the instantiated object:
+
+- **`myProgress.getValue()`**: To get the current progress bar value.
+
+- **`myProgress.setValue(value)`**: To update the progress bar value. The **value** should be an integer.
+
+### Examples
 
 ```blade
 {{-- Minimal --}}
@@ -431,14 +469,15 @@ Some examples:
 @push('js')
 <script>
     $(document).ready(function() {
+
+        let pBar = new _AdminLTE_Progress('pbDinamic');
+
         let inc = (val) => {
-            let v = _adminlte_pbUtils.getValue('pbDinamic') + val;
+            let v = pBar.getValue() + val;
             return v > 100 ? 0 : v;
         };
-        setInterval(
-            () => _adminlte_pbUtils.setValue('pbDinamic', inc(10)),
-            2000
-        );
+
+        setInterval(() => pBar.setValue(inc(10)), 2000);
     })
 </script>
 @endpush
@@ -462,13 +501,27 @@ url-text | A text/label associated with the footer url | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.small-box` element. So, for example, you can define extra classes using the `class` attribute, use the `onclick`, the `id` or any other attribute you may need.
 
-This component also provides the next `Javascript` utility methods:
+### Javascript Utility Class
 
-- **`_adminlte_sbUtils.toggleLoading(target)`**: To toggle the loading animation of the **target** small box. The **target** should be an `id` attribute of a `div.small-box` element.
+This component also provides a `Javascript` utility class called **_AdminLTE_SmallBox**. You can use this class to interact or update and already rendered small box element. To use the class, first you need to assign an `id` attribute to your small box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
-- **`_adminlte_sbUtils.update(target, data)`**: To update the data of the **target** small box element. The **target** should be an `id` attribute of a `div.small-box` element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `icon` and `url` (see examples for more details).
+```blade
+{{-- On the blade file... --}}
+<x-adminlte-small-box id="mySmallBox" title="Title" .../>
+```
 
-Some examples:
+```js
+// On your Javascript code...
+let mySmallBox = new _AdminLTE_SmallBox("mySmallBox");
+```
+
+Then you can use the next methods from the instantiated object:
+
+- **`mySmallBox.toggleLoading()`**: To toggle the loading animation of the small box.
+
+- **`mySmallBox.update(data)`**: To update the data of the small box element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `icon` and `url` (see examples for more details).
+
+### Examples
 
 ```blade
 {{-- Minimal with title, text and icon --}}
@@ -497,12 +550,14 @@ Some examples:
 
     $(document).ready(function() {
 
+        let sBox = new _AdminLTE_SmallBox('sbUpdatable');
+
         let updateBox = () =>
         {
             // Stop loading animation.
-            _adminlte_sbUtils.toggleLoading('sbUpdatable');
+            sBox.toggleLoading();
 
-            // Update all the data.
+            // Update data.
             let rep = Math.floor(1000 * Math.random());
             let idx = rep < 100 ? 0 : (rep > 500 ? 2 : 1);
             let text = 'Reputation - ' + ['Basic', 'Silver', 'Gold'][idx];
@@ -510,13 +565,13 @@ Some examples:
             let url = ['url1', 'url2', 'url3'][idx];
 
             let data = {text, title: rep, icon, url};
-            _adminlte_sbUtils.update('sbUpdatable', data);
+            sBox.update(data);
         };
 
         let startUpdateProcedure = () =>
         {
             // Simulate loading procedure.
-            _adminlte_sbUtils.toggleLoading('sbUpdatable');
+            sBox.toggleLoading();
 
             // Wait and update the data.
             setTimeout(updateBox, 2000);
