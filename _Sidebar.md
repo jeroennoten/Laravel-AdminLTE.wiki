@@ -13,6 +13,7 @@
 * [Basic Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration)
 * [Layout & Styling Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration)
 * [Menu Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration)
+* [Special Menu Items](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Special-Menu-Items)
 * [Plugins Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration)
 * [Misc Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration)
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations)
