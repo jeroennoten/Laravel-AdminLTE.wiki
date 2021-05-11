@@ -165,7 +165,7 @@ As mentioned, you can also use the `route` attribute (including optional paramet
 
 Also, note the `update_cfg` is optional, so you can implement your own update procedure for the item if you don't like the internal one.
 
-### Updating Procedure
+### Internal Updating Procedure
 
 When fetching new data from the configured `url` or `route` (on the `update_cfg` array), the response should be a `json` containing any of the next properties (all optionals):
 
