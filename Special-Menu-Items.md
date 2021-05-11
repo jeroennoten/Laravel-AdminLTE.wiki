@@ -250,7 +250,7 @@ public function getNotificationsData(Request $request)
                             {$icon}{$not['text']}{$time}
                           </a>";
 
-        if ($key < count($notifications)) {
+        if ($key < count($notifications) - 1) {
             $dropdownHtml .= "<div class='dropdown-divider'></div>";
         }
     }
