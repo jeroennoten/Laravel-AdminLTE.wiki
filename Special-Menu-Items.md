@@ -121,3 +121,151 @@ It's possible to place a full screen widget button in your **top navbar** using 
 ```
 
 You should note the widget is automatically handled by the underlying **AdminLTE** template and there is no extra configuration for it.
+
+## Navbar Notification
+
+> **Important:** Available only for package versions `>= v3.6.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
+
+It's possible to place a notification icon in your **top navbar**. This item will be rendered as an icon with a notification badge. The item supports two modes: a **default mode** and a **dropdown mode**. On the **default mode**, a click on the icon will redirect you to the configured `url` or `route` attribute. On the **dropdown mode** a click on the icon will open a dropdown with a footer link to the configured `url` or `route`, and whose main content may be obtained from an external source when fetching data using an ajax request. The item supports periodically updates of the _badge_, the _badge color_, the _icon color_ and the _dropdown main content_ using an ajax request to another configurable `url` or `route`. The summary of the configuration options are the next ones:
+
+```php
+[
+    'type'         => 'navbar-notification',
+    'id'           => 'my-notification',      // An ID attribute (required).
+    'icon'         => 'fas fa-bell',          // A font awesome icon (required).
+    'icon_color'   => 'warning',              // The initial icon color (optional).
+    'label'        => 0,                      // The initial label for the badge (optional).
+    'label_color'  => 'danger',               // The initial badge color (optional).
+    'url'          => 'notifications/show',   // The url to access all notifications/elements (required).
+    'topnav_right' => true,                   // Or "topnav => true" to place on the left (required).
+    'dropdown_mode'   => true,                // Enables the dropdown mode (optional).
+    'dropdown_flabel' => 'All notifications', // The label for the dropdown footer link (optional).
+    'update_cfg'   => [
+        'url' => 'notifications/get',         // The url to periodically fetch new data (optional).
+        'period' => 30,                       // The update period for get new data (in seconds, optional).
+    ],
+]
+```
+
+As mentioned, you can also use the `route` attribute (including optional parameters) in replacement of the `url` attribute to specify both, the route name for the redirect url or the route name for get new data (the one inside `update_cfg`). Example:
+
+```php
+[
+    'type'       => 'navbar-notification',
+    'id'         => 'my-notification',
+    ...
+    'route'      => 'notifications.show',
+    ...
+    'update_cfg' => [
+        'route'  => ['notifications.get', ['param' => 'val']],
+        'period' => 30,
+    ],
+]
+```
+
+Also, note the `update_cfg` is optional, so you can implement your own update procedure for the item if you don't like the internal one.
+
+### Updating Procedure
+
+When fetching new data from the configured `url` or `route` (on the `update_cfg` array), the response should be a `json` containing any of the next properties (all optionals):
+
+- **label**: The new label for the badge.
+- **label_color**: The new color for the badge.
+- **icon_color**: The new color for the icon.
+- **dropdown**: The new `HTML` for the dropdown main content (only for **dropdown mode**).
+
+So, you may define a route and a controller to catch the requests to the configured `url` or `route`. At next, you can see a basic example to get an overview:
+
+```php
+// On the menu configuration...
+
+[
+    'type'         => 'navbar-notification',
+    'id'           => 'my-notification',
+    'icon'         => 'fas fa-bell',
+    'url'          => 'notifications/show',
+    'topnav_right' => true,
+    'dropdown_mode'   => true,
+    'dropdown_flabel' => 'All notifications',
+    'update_cfg'   => [
+        'url' => 'notifications/get',
+        'period' => 30,
+    ],
+]
+
+// On the web routes...
+
+Route::get('notifications/get', 'NotificationsController@getNotificationsData')
+    ->name('notifications.get');
+
+// On a custom NotificationsController...
+
+/**
+ * Get the new notification data for the navbar notification.
+ *
+ * @param Request $request
+ * @return Array
+ */
+public function getNotificationsData(Request $request)
+{
+    // For the sake of simplicity, assume we have a variable called
+    // $notifications with the unread notifications. Each notification
+    // have the next properties:
+    // icon: An icon for the notification.
+    // text: A text for the notification.
+    // time: The time since notification was created on the server.
+    // At next, we define a hardcoded variable with the explained format,
+    // but you can assume this data comes from a database query.
+
+    $notifications = [
+        [
+            'icon' => 'fas fa-fw fa-envelope',
+            'text' => rand(0, 10) . ' new messages',
+            'time' => rand(0, 10) . ' minutes',
+        ],
+        [
+            'icon' => 'fas fa-fw fa-users text-primary',
+            'text' => rand(0, 10) . ' friend requests',
+            'time' => rand(0, 60) . ' minutes',
+        ],
+        [
+            'icon' => 'fas fa-fw fa-file text-danger',
+            'text' => rand(0, 10) . ' new reports',
+            'time' => rand(0, 60) . ' minutes',
+        ],
+    ];
+
+    // Now, we create the notification dropdown main content.
+
+    $dropdownHtml = '';
+
+    foreach ($notifications as $key => $not) {
+        $icon = "<i class='mr-2 {$not['icon']}'></i>";
+
+        $time = "<span class='float-right text-muted text-sm'>
+                   {$not['time']}
+                 </span>";
+
+        $dropdownHtml .= "<a href='#' class='dropdown-item'>
+                            {$icon}{$not['text']}{$time}
+                          </a>";
+
+        if ($key < count($notifications)) {
+            $dropdownHtml .= "<div class='dropdown-divider'></div>";
+        }
+    }
+
+    // Return the new notification data.
+
+    return [
+        'label'       => count($notifications),
+        'label_color' => 'danger',
+        'icon_color'  => 'dark',
+        'dropdown'    => $dropdownHtml,
+    ];
+}
+```
+
+The result would be like the one shown below:
+
+![Navbar Notification Example](https://user-images.githubusercontent.com/63609705/117743671-9c1d8080-b1dd-11eb-9e2b-b000c5f970ac.png)
