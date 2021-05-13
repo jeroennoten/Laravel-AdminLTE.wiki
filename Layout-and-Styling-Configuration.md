@@ -28,6 +28,12 @@ The following config options are available:
 
   Enables/Disables the fixed footer mode, here you can set `true` or an `array` for responsive usage. Can't be used with `layout_boxed`.
 
+- __`layout_dark_mode`__
+
+  > **Important**: This configuration is only available for package versions >= `v3.6.0`.
+
+  Enables/Disables the dark mode, set this option to the boolean `true` to enable the dark mode.
+
 ### Responsive Usage
 
 When using an array on the `layout_fixed_navbar` or `layout_fixed_footer` configuration options, you can disable or enable the fixed layout for specific viewport sizes.
