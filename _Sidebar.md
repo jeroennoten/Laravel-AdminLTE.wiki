@@ -19,15 +19,15 @@
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations)
 * [Views Customization](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Views-Customization)
 
-## Contribution & Extras
-
-* [Issues & Pull Request](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Issues,-Questions-and-Pull-Requests)
-* [Related Packages](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Related-Packages)
-
-## Components (Incoming)
+## Components
 
 * [Intro & Categories](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Components-Categories)
 * [Basic Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components)
 * [Advanced Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components)
 * [Tool Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Tool-Components)
 * [Widget Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Widget-Components)
+
+## Contribution & Extras
+
+* [Issues & Pull Request](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Issues,-Questions-and-Pull-Requests)
+* [Related Packages](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Related-Packages)
