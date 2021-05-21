@@ -259,19 +259,19 @@ The following configuration options are available:
 
 Here you have the option to enable a right sidebar. When active, you can use the `@section('right-sidebar')` section to setup his content. The icon you configure will be displayed at the end of the top menu, and will show/hide the sidebar. The slide option will slide the sidebar over the content, while `false` will push the content without animation. You can also choose the sidebar theme (dark or light).
 
-The following config options are available:
+The following configuration options are available:
 
 - __`right_sidebar`__
 
-  Enables/Disables the right sidebar.
+  Enables/Disables the right (control) sidebar.
 
 - __`right_sidebar_icon`__
 
-  Changes the icon for the right sidebar toggler button in the topnav navigation.
+  Changes the icon for the right sidebar toggle button in the top navigation menu.
 
 - __`right_sidebar_theme`__
 
-  Changes the theme of the right sidebar, the following options are available: `dark` & `light`.
+  Changes the theme of the right sidebar, the following options are available: `'dark'` or `'light'`.
 
 - __`right_sidebar_slide`__
 
@@ -283,8 +283,13 @@ The following config options are available:
 
 - __`right_sidebar_scrollbar_theme`__
 
-  Change the sidebar scrollbar theme. Default value is `os-theme-light`.
+  Change the right sidebar scrollbar theme. Possible values are: `'os-theme-light'` (default), `'os-theme-dark'` or `'os-theme-none'` to hide the scrollbar.
 
 - __`right_sidebar_scrollbar_auto_hide`__
 
-    Changes the sidebar scrollbar auto hide trigger. Default value is `l`.
+  Changes the sidebar scrollbar auto hide trigger action. This option controls the possibility to hide the visible scrollbars automatically after a certain action. Default value is `'l'`. The possible values are:
+
+  - `'never'` or `'n'`: The scrollbars never get hidden automatically.
+  - `'scroll'` or `'s'`: The scrollbars get hidden automatically after a scroll.
+  - `'leave'` or `'l'`: The scrollbars get hidden automatically after the mouse has left the host-element.
+  - `'move'` or `'m'`: The scrollbars get hidden automatically after a scroll and after the mouse has stopped moving.
