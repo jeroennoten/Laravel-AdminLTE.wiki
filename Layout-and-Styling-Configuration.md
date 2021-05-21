@@ -208,17 +208,19 @@ The following config options are available:
 
 ## Sidebar
 
-You can modify the sidebar, for example, you can disable the collapsed mini sidebar, start with a collapsed sidebar, enable sidebar auto collapse on specific screen size, enable sidebar collapse remember option, change the scrollbar theme or auto hide option, disable sidebar navigation accordion and change the sidebar navigation menu item animation speed.
+You can modify the sidebar properties, for example you can disable the collapsed mini sidebar mode, start with a collapsed sidebar, enable sidebar auto collapse on a specific screen size, enable sidebar collapse remember option, change the scrollbar theme or auto hide option, disable the sidebar navigation accordion and change the sidebar animation speed.
 
-The following config options are available:
+The following configuration options are available:
 
 - __`sidebar_mini`__
 
-  Enables/Disables the collapsed mini sidebar for desktop and bigger screens (>= 992px), you can set this option to `true`, `false` or `'md'` to enable for small tablet and bigger screens (>= 768px).
+  Enables/Disables the collapsed mini sidebar mode. Use the `'lg'` token to enable the sidebar mini mode for desktop and bigger screens (>= 992px), use the `'md'` token to enable it for small tablet and bigger screens (>= 768px), or disable the sidebar mini mode with a `null` value.
+
+  > **Important:** for package versions under or equal to `v3.6.0` you need to use `true` in replacement of the `'lg'` token.
 
 - __`sidebar_collapse`__
 
-  Enables/Disables the collapsed mode by default.
+  Enables/Disables the collapsed mode by default. If you set this option to `true` the sidebar will start on the collapsed mode.
 
 - __`sidebar_collapse_auto_size`__
 
@@ -226,27 +228,32 @@ The following config options are available:
 
 - __`sidebar_collapse_remember`__
 
-  Enables/Disables the collapse remember script.
+  Enables/Disables the collapse remember script. If you set this option to `true` the state of the sidebar will be keep between page reloads.
 
 - __`sidebar_collapse_remember_no_transition`__
 
-  Enables/Disables the transition after reloading the page.
+  Enables/Disables the transition animation effect for the sidebar after a page reload. This option will only have effect if `sidebar_collapse_remember` option is enabled.
 
 - __`sidebar_scrollbar_theme`__
 
-  Changes the sidebar scrollbar theme.
+  Changes the sidebar vertical scrollbar theme used when sidebar is on the fixed mode. Possible values are: `'os-theme-light'`, `'os-theme-dark'` or `'os-theme-none'` to hide the scrollbar.
 
 - __`sidebar_scrollbar_auto_hide`__
 
-  Changes the sidebar scrollbar auto hide trigger.
+  Changes the sidebar scrollbar auto hide trigger action. This option controls the possibility to hide the visible scrollbars automatically after a certain action. The possible values are:
+
+  - `'never'` or `'n'`: The scrollbars never get hidden automatically.
+  - `'scroll'` or `'s'`: The scrollbars get hidden automatically after a scroll.
+  - `'leave'` or `'l'`: The scrollbars get hidden automatically after the mouse has left the host-element.
+  - `'move'` or `'m'`: The scrollbars get hidden automatically after a scroll and after the mouse has stopped moving.
 
 - __`sidebar_nav_accordion`__
 
-  Enables/Disables the sidebar navigation accordion feature.
+  Enables/Disables the sidebar accordion navigation feature. When enabled, any open menu will be collapsed when expanding another one.
 
 - __`sidebar_nav_animation_speed`__
 
-  Changes the sidebar slide animation speed.
+  Changes the sidebar slide up/down animation speed (in milliseconds).
 
 ## Control Sidebar (Right Sidebar)
 
