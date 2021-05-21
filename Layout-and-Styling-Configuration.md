@@ -214,9 +214,9 @@ The following configuration options are available:
 
 - __`sidebar_mini`__
 
-  Enables/Disables the collapsed mini sidebar mode. Use the `'lg'` token to enable the sidebar mini mode for desktop and bigger screens (>= 992px), use the `'md'` token to enable it for small tablet and bigger screens (>= 768px), or disable the sidebar mini mode with a `null` value.
+  Enables/Disables the collapsed mini sidebar mode. Use the `'lg'` token to enable the sidebar mini mode for desktop and bigger screens (>= 992px), use the `'md'` token to enable it for small tablet and bigger screens (>= 768px), use the `'xs'` token to always enable the sidebar mini mode, or disable the sidebar mini mode with a `null` value.
 
-  > **Important:** for package versions under or equal to `v3.6.0` you need to use `true` in replacement of the `'lg'` token.
+  > **Important:** for package versions under or equal to `v3.6.0` you need to use `true` in replacement of the `'lg'` token. Also, `'xs'` token is only available for package versions greater than `v3.6.0`.
 
 - __`sidebar_collapse`__
 
