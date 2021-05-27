@@ -140,8 +140,13 @@ Any other attribute you define will be directly inserted into the underlying `di
 ### Examples
 
 ```blade
-{{-- Minimal with a title --}}
-<x-adminlte-card title="Card"/>
+{{-- Minimal with a title / no body --}}
+<x-adminlte-card title="A card without body"/>
+
+{{-- Minimal without header / body only --}}
+<x-adminlte-card theme="lime" theme-mode="outline">
+    A card without header...
+</x-adminlte-card>
 
 {{-- Disabled --}}
 <x-adminlte-card title="Disabled Card" theme="teal" disabled>
@@ -174,9 +179,9 @@ Any other attribute you define will be directly inserted into the underlying `di
 </x-adminlte-card>
 ```
 
-> **NOTE:** On the examples all the cards where wrapped inside a `<div class="col-md-3"></div>` element.
+> **NOTE:** On the examples all the cards where wrapped inside a `<div class="col-md-4"></div>` element.
 
-![Card Component](https://user-images.githubusercontent.com/63609705/99713522-2f71c680-2a83-11eb-8596-91a2f15146f1.png)
+![Card Component](https://user-images.githubusercontent.com/63609705/119760678-cd09e080-be80-11eb-8d6e-8642636cfde8.png)
 
 ## Info Box
 
