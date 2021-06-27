@@ -363,11 +363,11 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function setupDarkMode()
     {
-        // TODO: Get the dark mode preference for the current authenticated
-        // user and save it on a variable (like $darkModeEnabled). Usually this
+        // TODO: Implement a method to get the dark mode preference for the
+        // current authenticated user and save it on a variable. Usually this
         // preference will be stored on a database, it is your task to get it.
 
-        $darkModeEnabled = /* Whether if dark mode is enabled or not for the user */;
+        $darkModeEnabled = $this->getDarkModePreference();
 
         if ($darkModeEnabled) {
             (new DarkModeController())->enable();
@@ -388,9 +388,11 @@ class AppServiceProvider extends ServiceProvider
 
         $darkModeEnabled = $event->darkMode->isEnabled();
 
-        // TODO: Store the new dark mode preference for the authenticated
-        // user. Usually this preference will be stored on a database, it is
-        // your task to store it.
+        // TODO: Implement a method to store the new dark mode preference for
+        // the current authenticated user. Usually this preference will be
+        // stored on a database, it is your task to store it.
+
+        $this->storeDarkModePreference($darkModeEnabled);
     }
 }
 ```
