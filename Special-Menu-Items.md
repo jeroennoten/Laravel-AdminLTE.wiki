@@ -275,3 +275,113 @@ public function getNotificationsData(Request $request)
 The result would be like the one shown below:
 
 ![Navbar Notification Example](https://user-images.githubusercontent.com/63609705/117743671-9c1d8080-b1dd-11eb-9e2b-b000c5f970ac.png)
+
+## Navbar Darkmode Widget
+
+> **Important:** This item is only available for package versions `> v3.6.1`.
+
+It's possible to place a dark mode widget in your **top navbar** to enable/disable dark mode on the layout using the following configuration of attributes:
+
+```php
+[
+    'type'         => 'darkmode-widget',
+    'topnav_right' => true, // Or "topnav => true" to place on the left.
+]
+```
+
+Also, you can setup next optional properties to customize the icons and the icon colors:
+
+- `'icon_enabled'`: The Font Awesome icon to use when dark mode is enabled (`'fas fa-moon'` by default).
+- `'icon_disabled'`: The Font Awesome icon to use when dark mode is disabled (`'far fa-moon'` by default).
+- `'color_enabled'`: The AdminLTE color to use for the icon when dark mode is enabled (for example `'primary'`).
+- `'color_disabled'`: The AdminLTE color to use for the icon when dark mode is disabled (for example `'info'`).
+
+The default widget button will look like next one:
+
+![Dark Mode Button](https://user-images.githubusercontent.com/63609705/123528999-cc07e100-d6c2-11eb-8056-c8bfb7d37318.png)
+
+### Persistence of Dark Mode State
+
+Internally, the widget save the dark mode state into the session in order to keep the setup over multiple requests. However, this state will be lost when the session bag is destroyed. In the case you want to persist this state on some sort of storage tool (like a database), you will need to interact with the widget inside the `AppServiceProvider` of your Laravel application. The widget triggers a special `DarkModeWasToggled` event every time the button is clicked, and `enable()` / `disable()` methods are provided within a special controller to initialize the state of the widget.
+
+At next you can see an example of the logic needed on the `app/Providers/AppServiceProvider.php` file in order to interact with the dark mode widget. The example assumes the dark mode preference is stored on a database as an user preference.
+
+```php
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\ServiceProvider;
+use JeroenNoten\LaravelAdminLte\Events\DarkModeWasToggled;
+use JeroenNoten\LaravelAdminLte\Http\Controllers\DarkModeController;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        // Setup the dark mode initial state for the AdminLTE package.
+
+        $this->setupDarkMode();
+
+        // Register listener for DarkModeWasToggled AdminLTE event.
+
+        Event::listen(
+            DarkModeWasToggled::class,
+            [$this, 'handleDarkModeWasToggledEvt']
+        );
+    }
+
+    /**
+     * Setup the dark mode initial state for the AdminLTE package.
+     *
+     * @return void
+     */
+    protected function setupDarkMode()
+    {
+        // TODO: Get the dark mode preference for the current authenticated
+        // user and save it on a variable (like $darkModeEnabled). Usually this
+        // preference will be stored on a database, it is your task to get it.
+
+        $darkModeEnabled = /* Whether if dark mode is enabled or not for the user */;
+
+        if ($darkModeEnabled) {
+            (new DarkModeController())->enable();
+        } else {
+            (new DarkModeController())->disable();
+        }
+    }
+
+    /**
+     * Handle the DarkModeWasToggled AdminLTE event.
+     *
+     * @param DarkModeWasToggled $event
+     * @return void
+     */
+    public function handleDarkModeWasToggledEvt(DarkModeWasToggled $event)
+    {
+        // Get the new dark mode state (enabled or not).
+
+        $darkModeEnabled = $event->darkMode->isEnabled();
+
+        // TODO: Store the new dark mode preference for the authenticated
+        // user. Usually this preference will be stored on a database, it is
+        // your task to store it.
+    }
+}
+```
