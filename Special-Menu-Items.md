@@ -1,4 +1,13 @@
-In this section we introduce some special menu items available for the **sidebar** and/or the **top navbar**. They are treated on a separate section because requires special or uncommon configuration.
+In this section we introduce some special menu items available for the **sidebar** and/or the **top navbar**. They are treated on a separate section because requires special or uncommon configuration. You can see a summary of these special menu items on the next table:
+
+Special Item | Description
+-------------|-------------
+[Sidebar Search](#sidebar-search) | A custom search input for the sidebar.
+[Sidebar Menu Item Search](#sidebar-search-over-menu-items) | A search input over menu items for the sidebar.
+[Navbar Search](#navbar-search) | A custom search input for the top navbar.
+[Navbar Fullscreen Widget](#navbar-fullscreen-widget) | A full screen toggle button for the top navbar.
+[Navbar Notification](#navbar-notification) | A notification widget for the top navbar.
+[Navbar Darkmode Widget](#navbar-darkmode-widget) | A dark mode toggle widget for the top navbar.
 
 ## Sidebar Search
 
@@ -278,7 +287,7 @@ The result would be like the one shown below:
 
 ## Navbar Darkmode Widget
 
-> **Important:** This item is only available for package versions `> v3.6.1`.
+> **Important:** This item is only available for package versions `> v3.6.1` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
 
 It's possible to place a dark mode widget in your **top navbar** to enable/disable dark mode on the layout using the following configuration of attributes:
 
