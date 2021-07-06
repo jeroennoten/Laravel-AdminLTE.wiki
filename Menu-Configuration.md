@@ -430,19 +430,25 @@ $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
 
 The event-based approach is used to make sure that the code that builds the menu runs only when the admin panel is actually displayed, and not on every request.
 
-### Config on Service Provider
+### Config on Event Service Provider
 
-To configure the menu at runtime on a particular service provider, just register a handler or callback for the `MenuBuilding` event, for example, in the `boot()` method:
+To configure the menu at runtime on the Laravel `app/Providers/EventServiceProdider.php`, just register a handler or callback for the `BuildingMenu` event. For example, in the `boot()` method:
 
 ```php
-use Illuminate\Contracts\Events\Dispatcher;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
 use JeroenNoten\LaravelAdminLte\Events\BuildingMenu;
 
-class AppServiceProvider extends ServiceProvider
+class EventServiceProvider extends ServiceProvider
 {
-    public function boot(Dispatcher $events)
+    /**
+     * Register any events for your application.
+     *
+     * @return void
+     */
+    public function boot()
     {
-        $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
+        Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
             // Add some items to the menu...
             $event->menu->add('MAIN NAVIGATION');
             $event->menu->add([
@@ -457,20 +463,32 @@ class AppServiceProvider extends ServiceProvider
 The attributes for a menu item are the same explained previously. Here is a more practical example that uses translations and the database:
 
 ```php
-public function boot(Dispatcher $events)
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
+use JeroenNoten\LaravelAdminLte\Events\BuildingMenu;
+
+class EventServiceProvider extends ServiceProvider
 {
-    $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
+    /**
+     * Register any events for your application.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        Event::listen(BuildingMenu::class, function (BuildingMenu $event) {
 
-        $event->menu->add(trans('menu.pages'));
+            $event->menu->add(trans('menu.pages'));
 
-        $items = Page::all()->map(function (Page $page) {
-            return [
-                'text' => $page['title'],
-                'url' => route('admin.pages.edit', $page)
-            ];
+            $items = Page::all()->map(function (Page $page) {
+                return [
+                    'text' => $page['title'],
+                    'url' => route('admin.pages.edit', $page)
+                ];
+            });
+
+            $event->menu->add(...$items);
         });
-
-        $event->menu->add(...$items);
-    });
+    }
 }
 ```
