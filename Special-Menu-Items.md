@@ -409,3 +409,5 @@ class EventServiceProvider extends ServiceProvider
     }
 }
 ```
+
+> **Note:** The previous example shows how to manually register listeners for the events, but alternatively you can create **Listeners Classes** for those events too. Read details on the [Laravel Events Documentation](https://laravel.com/docs/events).
