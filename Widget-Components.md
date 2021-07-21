@@ -126,6 +126,7 @@ Represents an `AdminLTE` card box. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
+body-class | Additional classes for the `card-body` container (only from `v3.6.2`) | string | `null` | no
 collapsible | Enables a collapsible card with a button to collapse/expand it. Use the `'collapsed'` string value to initiate the card on collapsed mode | any | `null` | no
 disabled | Disables the card (an overay will show over the card) | any | `null` | no
 icon | A `fontawesome` icon for the card header | string | `null` | no
