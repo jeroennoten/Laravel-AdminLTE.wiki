@@ -1,12 +1,14 @@
 To use the blade template provided by this package, just create a new blade file and extend the layout with `@extends('adminlte::page')`. The template yields the following main sections:
 
-- `title`: to fill the content of the `<title>` tag.
-- `content_header`: to fill the title of the page (above the main content).
-- `content`: to fill all of the page's main content.
-- `footer`: to fill the content of the page footer.
-- `right-sidebar`: to fill the content of the right (control) sidebar.
-- `css`: to add extra stylesheets (inside the `<head>` tag).
-- `js`: to add extra javascript (just before the `</body>` tag).
+Section | Description
+--------|-------------
+`title` | Used to fill the content of the `<title>` tag
+`content_header` | Used to fill the header title of the page (above the main content)
+`content` | Used to fill all of the page's main content
+`footer` | Used to fill the content of the page's footer
+`right-sidebar` | Used to fill the content of the right (control) sidebar
+`css` | Used to add extra style sheets (inside the `<head>` tag)
+`js` | Used to add extra javascript (just before the `</body>` tag)
 
 In fact, all the mentioned sections are optional. As a basic example, your most common blade template could look like the following one:
 
@@ -38,4 +40,4 @@ Now, and as usual, you just return this view from a controller. It is a recommen
 
 ![AdminLTE Dashboard](https://user-images.githubusercontent.com/63609705/115059437-f1a38d80-9ebc-11eb-8b81-a8a88f9a0698.png)
 
-Also, this package offers default templates for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) for more details.
+Also, this package offers default template views for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) for more details.
