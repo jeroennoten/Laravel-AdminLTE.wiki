@@ -6,7 +6,7 @@ In case you have choose to use the legacy [laravel/ui](https://github.com/larave
 php artisan adminlte:install --only=auth_views
 ```
 
-Note, that the command just replaces the authentication blade views. The controllers and routes of the authentication scaffolding are not touched. On the other hand, to get login, logout, and register features fully working you will need to setup a database and run the proper migrations as indicated on the **Laravel** documentation.
+Note, that the command just replaces the authentication blade views. The controllers and routes of the authentication scaffolding that where installed in the **Laravel** framework are not touched. On the other hand, to get login, logout, and register features fully working you will need to setup a database and run the proper migrations as indicated on the **Laravel** documentation.
 
 By default, the installed login view contains a link to the registration and password reset views. If you don't want a registration or password reset form, set the `register_url` or `password_reset_url` setting to `null` on the `adminlte.php` configuration file and the respective link will not be displayed.
 
