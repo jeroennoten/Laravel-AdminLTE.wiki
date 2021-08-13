@@ -287,7 +287,7 @@ The result would be like the one shown below:
 
 ## Navbar Darkmode Widget
 
-> **Important:** This item is only available for package versions `> v3.6.1` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
+> **Important:** This item is only available for package versions `>= v3.7.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
 
 It's possible to place a dark mode widget in your **top navbar** to enable/disable dark mode on the layout using the following configuration of attributes:
 
