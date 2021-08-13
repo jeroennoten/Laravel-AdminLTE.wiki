@@ -44,7 +44,7 @@ Also, this package offers default template views for login and register pages wh
 
 ## Tabbed IFrame Mode
 
-> **Important:** this usage mode is only available from version `v3.7.0`.
+> **Important:** The Tabbed IFrame mode is only available from version `v3.7.0` of this package.
 
 The **IFrame mode** provides the functionality to open sidebar and top navbar items in a tabbed iframe view. You can try it on the [AdminLTE demo site](https://adminlte.io/themes/v3/iframe.html) to see what you can get. To use the `IFrame` mode, you should define your main/welcome/root view as just:
 
@@ -56,4 +56,4 @@ The documentation of the configuration options available for this mode can be fo
 
 ![AdminLTE IFrame](https://user-images.githubusercontent.com/63609705/129410838-8a09f62d-4a39-428d-adc7-483e4c216545.png)
 
-> **Note:** the previous image was obtained from a fresh **Laravel** installation (after installing this package), by just replacing the `resources/views/welcome.blade.php` file with `@extends('adminlte::page', ['iFrameEnabled' => true])`.
+> **Note:** The previous image was obtained from a fresh **Laravel** installation (after installing this package), by just replacing the `resources/views/welcome.blade.php` file with `@extends('adminlte::page', ['iFrameEnabled' => true])`.
