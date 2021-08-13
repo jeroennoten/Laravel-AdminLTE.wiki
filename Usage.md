@@ -42,7 +42,7 @@ Now, and as usual, you just return this view from a controller. It is a recommen
 
 Also, this package offers default template views for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) for more details.
 
-## Tabbed IFrame Mode (On construction...)
+## Tabbed IFrame Mode
 
 > **Important:** this usage mode is only available from version `v3.7.0`.
 
@@ -52,10 +52,8 @@ The **IFrame mode** provides the functionality to open sidebar and top navbar it
 @extends('adminlte::page', ['iFrameEnabled' => true])
 ```
 
-Note all the other blade views of your application should be defined as explained before with the `@extends('adminlte::page')` sentence. Take next image as an example of what you will get:
+The documentation of the configuration options available for this mode can be found on [IFrame Mode Configuration](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/IFrame-Mode-Configuration) link. Please, note all the other blade views of your application should be defined as explained before with the `@extends('adminlte::page')` sentence. Take next image as an example of what you will get:
 
 ![AdminLTE IFrame](https://user-images.githubusercontent.com/63609705/129410838-8a09f62d-4a39-428d-adc7-483e4c216545.png)
 
 > **Note:** the previous image was obtained from a fresh **Laravel** installation (after installing this package), by just replacing the `resources/views/welcome.blade.php` file with `@extends('adminlte::page', ['iFrameEnabled' => true])`.
-
-TODO: Add a reference to configuration documentation.
