@@ -18,6 +18,7 @@
 * [Misc Config](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration)
 * [Translations](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Translations)
 * [Views Customization](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Views-Customization)
+* [IFrame Mode](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/IFrame-Mode-Configuration)
 
 ## Components
 
