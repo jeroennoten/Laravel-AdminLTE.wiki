@@ -2,7 +2,7 @@ These components are expected to be used within a `form` element. They can be us
 
 |Components
 |-----------
-| [InputGroup](#input-group-component), [Button](#button), [Input](#input), [InputFile](#inputfile), [Select](#select), [Select2](#select2), [Textarea](#textarea)
+| [InputGroup](#input-group-component), [Button](#button), [Input](#input), [InputFile](#inputfile), [Options](#options), [Select](#select), [Select2](#select2), [Textarea](#textarea)
 
 ## Input Group Component
 
@@ -200,6 +200,95 @@ After installed, you can use the next plugin configuration as a reference:
 ```
 
 Finally, you need to use the `@section('plugins.BsCustomFileInput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
+## Options
+
+> **Important:** This component is available from package version `>= 3.7.0`.
+
+Represents a set of option tags. It can be used with [Select](#select), [Select2](#select2) or [SelectBs](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components#selectbs) components. The following attributes are available:
+
+Attribute | Description | Type | Default | Required
+----------|-------------|------|---------|---------
+disabled | A list of disabled option `keys` | array | `null` | no
+empty-option | Whether to add an empty option to the list. If the value is a `string`, it will be used as the option label, otherwise no label will be available for the empty option | bool/string | `false` | no
+options | The list of options as `key => value` pairs | array | - | **yes**
+selected | A list of selected option `keys` | array | `null` | no
+strict | Whether to use strict comparison between option's key and the keys of selected/disabled options | bool | `false` | no
+
+Note the intention of the `empty-option` attribute is to represent a placeholder for a selection component. As an example, the next component definition:
+
+```blade
+<x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']"
+        disabled="1" empty-option="Select an option..."/>
+```
+
+will be rendered as:
+
+```blade
+<option class="d-none">Select an option...</option>
+<option value="0">Option 1</option>
+<option value="1" disabled="">Option 2</option>
+<option value="2">Option 3</option>
+```
+
+### Examples
+
+```blade
+{{-- Example with Select Component --}}
+<x-adminlte-select name="optionsBasic">
+    <x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']"
+        disabled="1" empty-option="Select an option..."/>
+</x-adminlte-select>
+
+{{-- Example with Select2 Component and data-placeholder --}}
+<x-adminlte-select2 name="optionsVehicle" igroup-size="lg" data-placeholder="Select an option...">
+    <x-slot name="prependSlot">
+        <div class="input-group-text bg-gradient-info">
+            <i class="fas fa-car-side"></i>
+        </div>
+    </x-slot>
+    <x-adminlte-options :options="['Car', 'Truck', 'Motorcycle']" empty-option/>
+</x-adminlte-select2>
+
+{{-- Example with Select Component and multiple selections --}}
+@php
+    $options = ['s' => 'Spanish', 'e' => 'English', 'p' => 'Portuguese'];
+    $selected = ['s', 'e'];
+@endphp
+
+<x-adminlte-select id="optionsLangs" name="optionsLangs[]" label="Languages"
+    label-class="text-danger" multiple>
+    <x-slot name="prependSlot">
+        <div class="input-group-text bg-gradient-red">
+            <i class="fas fa-lg fa-language"></i>
+        </div>
+    </x-slot>
+    <x-adminlte-options :options="$options" :selected="$selected"/>
+</x-adminlte-select>
+
+{{-- Example with SelectBS Component and multiple selections --}}
+@php
+    $config = [
+        "title" => "Select multiple options...",
+        "liveSearch" => true,
+        "liveSearchPlaceholder" => "Search...",
+        "showTick" => true,
+        "actionsBox" => true,
+    ];
+@endphp
+
+<x-adminlte-select-bs id="optionsCategory" name="optionsCategory[]" label="Categories"
+    label-class="text-danger" :config="$config" multiple>
+    <x-slot name="prependSlot">
+        <div class="input-group-text bg-gradient-red">
+            <i class="fas fa-tag"></i>
+        </div>
+    </x-slot>
+    <x-adminlte-options :options="['News', 'Sports', 'Science', 'Games']"/>
+</x-adminlte-select-bs>
+```
+
+![Options Component](https://user-images.githubusercontent.com/63609705/129593887-02e972e9-b490-4aa2-85b3-8c97e5183e2f.png)
 
 ## Select
 
