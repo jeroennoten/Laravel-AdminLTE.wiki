@@ -210,28 +210,41 @@ Represents a set of option tags. It can be used with [Select](#select), [Select2
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 disabled | A list of disabled option `keys` | array | `null` | no
-empty-option | Whether to add an empty option to the list. If the value is a `string`, it will be used as the option label, otherwise no label will be available for the empty option | bool/string | `false` | no
+empty-option | Whether to add a selectable empty option to the list. If the value is a `string`, it will be used as the option label, otherwise no label will be available | bool/string | `false` | no
 options | The list of options as `key => value` pairs | array | - | **yes**
+placeholder | Whether to add a placeholder (non selectable hidden option) to the list. If the value is a `string`, it will be used as the placeholder label, otherwise no label will be available | bool/string | `false` | no
 selected | A list of selected option `keys` | array | `null` | no
 strict | Whether to use strict comparison between option's key and the keys of selected/disabled options | bool | `false` | no
 
-Note the intention of the `empty-option` attribute is to represent a placeholder for a selection component. As an example, the next component definition:
+The intention of the `empty-option` attribute is to represent a selectable option that will submit a `null` value for a selection component. On the other hand, the `placeholder` adds a non selectable (hidden option) to the list of options that will acts as a placeholder for the selection component. As an example, the nexts components definition:
 
 ```blade
+{{-- Options with empty option --}}
 <x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']"
         disabled="1" empty-option="Select an option..."/>
+
+{{-- Options with placeholder --}}
+<x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']"
+        disabled="1" placeholder="Select an option..."/>
 ```
 
 will be rendered as:
 
 ```blade
-<option class="d-none">Select an option...</option>
+{{-- Options with empty option --}}
+<option value="">Select an option...</option>
+<option value="0">Option 1</option>
+<option value="1" disabled="">Option 2</option>
+<option value="2">Option 3</option>
+
+{{-- Options with placeholder --}}
+<option class="d-none" value="">Select an option...</option>
 <option value="0">Option 1</option>
 <option value="1" disabled="">Option 2</option>
 <option value="2">Option 3</option>
 ```
 
-### Examples
+### Other examples
 
 ```blade
 {{-- Example with Select Component --}}
