@@ -247,14 +247,21 @@ will be rendered as:
 ### Other examples
 
 ```blade
-{{-- Example with Select Component --}}
-<x-adminlte-select name="optionsBasic">
-    <x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']"
-        disabled="1" empty-option="Select an option..."/>
+{{-- Example with empty option (for Select) --}}
+<x-adminlte-select name="optionsTest1">
+    <x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']" disabled="1"
+        empty-option="Select an option..."/>
 </x-adminlte-select>
 
-{{-- Example with Select2 Component and data-placeholder --}}
-<x-adminlte-select2 name="optionsVehicle" igroup-size="lg" data-placeholder="Select an option...">
+{{-- Example with placeholder (for Select) --}}
+<x-adminlte-select name="optionsTest2">
+    <x-adminlte-options :options="['Option 1', 'Option 2', 'Option 3']" disabled="1"
+        placeholder="Select an option..."/>
+</x-adminlte-select>
+
+{{-- Example with empty option (for Select2) --}}
+<x-adminlte-select2 name="optionsVehicles" igroup-size="lg" label-class="text-lightblue"
+    data-placeholder="Select an option...">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-gradient-info">
             <i class="fas fa-car-side"></i>
@@ -263,12 +270,11 @@ will be rendered as:
     <x-adminlte-options :options="['Car', 'Truck', 'Motorcycle']" empty-option/>
 </x-adminlte-select2>
 
-{{-- Example with Select Component and multiple selections --}}
+{{-- Example with multiple selections (for Select) --}}
 @php
     $options = ['s' => 'Spanish', 'e' => 'English', 'p' => 'Portuguese'];
-    $selected = ['s', 'e'];
+    $selected = ['s','e'];
 @endphp
-
 <x-adminlte-select id="optionsLangs" name="optionsLangs[]" label="Languages"
     label-class="text-danger" multiple>
     <x-slot name="prependSlot">
@@ -279,7 +285,7 @@ will be rendered as:
     <x-adminlte-options :options="$options" :selected="$selected"/>
 </x-adminlte-select>
 
-{{-- Example with SelectBS Component and multiple selections --}}
+{{-- Example with multiple selections (for SelectBs) --}}
 @php
     $config = [
         "title" => "Select multiple options...",
@@ -289,7 +295,6 @@ will be rendered as:
         "actionsBox" => true,
     ];
 @endphp
-
 <x-adminlte-select-bs id="optionsCategory" name="optionsCategory[]" label="Categories"
     label-class="text-danger" :config="$config" multiple>
     <x-slot name="prependSlot">
@@ -301,7 +306,7 @@ will be rendered as:
 </x-adminlte-select-bs>
 ```
 
-![Options Component](https://user-images.githubusercontent.com/63609705/129593887-02e972e9-b490-4aa2-85b3-8c97e5183e2f.png)
+![Options Component](https://user-images.githubusercontent.com/63609705/130327357-32a6acfb-12a0-498d-85b2-e800c1fd1004.png)
 
 ## Select
 
