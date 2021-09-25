@@ -50,6 +50,7 @@ Attribute                                   | Description
 [header](#the-header-attribute)             | Text representing the name of a header (only for headers).
 [icon](#the-icon-and-icon_color-attributes) | A font awesome icon for the item.
 [icon_color](#the-icon-and-icon_color-attributes) | An AdminLTE color for the icon (info, primary, etc).
+[id](#the-id-attribute)                     | To define an `id` for the menu item.
 [key](#the-key-attribute)                   | An unique identifier key for reference the item.
 [label](#the-label-and-label_color-attributes) | Text for a badge associated with the item.
 [label_color](#the-label-and-label_color-attributes) | An AdminLTE color for the badge (info, primary, etc).
@@ -180,6 +181,18 @@ This attribute is optional, and you will get an [open circle](https://fontawesom
     'url'        => 'user/profile',
     'icon'       => 'fas fa-fw fa-user',
     'icon_color' => 'primary',
+]
+```
+
+#### The __`id`__ Attribute:
+
+This attribute is optional, and just provide a way to add an `id` to the element that wraps the menu item, generally a `<li>` tag. This can be useful when you need to target the menu item from `Javascript` or `jQuery` in order to perform updates on it.
+
+```php
+[
+    'text'       => 'profile',
+    'url'        => 'user/profile',
+    'id'         => 'profile-id',
 ]
 ```
 
