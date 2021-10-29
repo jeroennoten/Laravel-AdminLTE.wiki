@@ -20,11 +20,11 @@
    > 
    > You can check the installation status of the package resources with the command `php artisan adminlte:status`
 
-3. Optionally, and for **Laravel 7+ only**, the package offers a set of **AdminLTE** styled authentication views that you can use in replacement of the ones provided by the legacy [laravel/ui](https://github.com/laravel/ui) authentication scaffolding. If you are planning to use these views, then first require the **laravel/ui** package using composer:
+3. Optionally, and for **Laravel 7+ only**, the package offers a set of **AdminLTE** styled authentication views that you can use in replacement of the ones provided by the legacy [laravel/ui](https://github.com/laravel/ui) authentication scaffolding. If you are planning to use these views, then first require the **laravel/ui** package using composer and install the `bootstrap` scaffolding:
 
    ```sh
    composer require laravel/ui
-   php artisan ui vue --auth
+   php artisan ui bootstrap --auth
    ```
 
    Then, you can make the view replacements executing the next artisan command:
