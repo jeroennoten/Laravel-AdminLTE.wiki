@@ -10,6 +10,12 @@ Note, that the command just replaces the authentication blade views. The control
 
 By default, the installed login view contains a link to the registration and password reset views. If you don't want a registration or password reset form, set the `register_url` or `password_reset_url` setting to `null` on the `adminlte.php` configuration file and the respective link will not be displayed.
 
+Please, note the provided login view uses the **iCheck Bootstrap** plugin. In order to install the plugin on the `public` folder, you will need to run the next artisan command:
+
+```sh
+php artisan adminlte:plugins install --plugin=icheckBootstrap
+```
+
 ## Using the Authentication Views Manually
 
 In the particular case you want to manually use any of the authentication views provided by this package, you can create one of the following files and add a single line to each one of these files.
