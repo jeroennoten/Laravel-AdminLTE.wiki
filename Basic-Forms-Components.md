@@ -73,7 +73,13 @@ Any other attribute you define will be directly inserted into the underlying `bu
 
 ## Input
 
-Represents an input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. There are no extra attributes defined for this component, but you are able to set any attribute you usually will use on an `input` html element without any problem.
+Represents an input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on an `input` html element without any problem. The component also defines next additional attributes:
+
+Attribute | Description | Type | Default | Required
+----------|-------------|------|---------|---------
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly.
 
 ### Examples
 
@@ -310,7 +316,13 @@ will be rendered as:
 
 ## Select
 
-Represents an option selection element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. There are no extra attributes defined for this component, but you are able to set any attribute you usually will use on a `select` html element without any problem.
+Represents an option selection element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `select` html element without any problem. The component also defines next additional attributes:
+
+Attribute | Description | Type | Default | Required
+----------|-------------|------|---------|---------
+enable-old-support | Enable auto retrievement and selecting the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly.
 
 ### Examples
 
@@ -366,8 +378,9 @@ Represents a **select2** option selector. The plugin includes features like opti
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and selecting the submitted value in case of validation errors | any | `null` | no
 
-The available configuration are those explained on the [plugin documentation](https://select2.org/configuration/options-api). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the [data-* attributes](https://select2.org/configuration/data-attributes) to configure the plugin.
+Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly. The available configuration are those explained on the [plugin documentation](https://select2.org/configuration/options-api). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the [data-* attributes](https://select2.org/configuration/data-attributes) to configure the plugin.
 
 > **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
@@ -468,7 +481,13 @@ Finally, you need to use the `@section('plugins.Select2', true)` sentence on the
 
 ## Textarea
 
-Represents a textarea element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. There are no extra attributes defined for this component, but you are able to set any attribute you usually will use on a `textarea` html element without any problem.
+Represents a textarea element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `textarea` html element without any problem. The component also defines next additional attributes:
+
+Attribute | Description | Type | Default | Required
+----------|-------------|------|---------|---------
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly.
 
 ### Examples
 
