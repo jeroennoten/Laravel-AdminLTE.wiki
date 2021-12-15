@@ -12,6 +12,7 @@ Now, add the following to your `bootstrap.js` file after `window.$ = window.jQue
 
 ```javascript
 require('overlayscrollbars');
+require('bootstrap');
 require('../../vendor/almasaeed2010/adminlte/dist/js/adminlte');
 ```
 
