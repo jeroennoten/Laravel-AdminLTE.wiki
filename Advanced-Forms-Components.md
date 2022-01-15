@@ -288,6 +288,9 @@ Represents a **date and time** selector. This component extends from the [Input 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration (for the `config` option) are those explained on the [plugin documentation](https://tempusdominus.github.io/bootstrap-4/Options/). You can assign a `javascript` expression to a particular configuration prepending the `js:` string token. All other attributes you define will be inserted directly on the underlying `input` element.
 
