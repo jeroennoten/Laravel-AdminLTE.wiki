@@ -1,4 +1,4 @@
-These components are expected to be used within a `form` element. They can be used to generate formularies with advanced input fields. At next you can see the list of available components:
+These components are expected to be used within a `form` element. They can be used to generate forms with advanced input fields. At next you can see the list of available components:
 
 |Components
 |-----------
@@ -14,6 +14,9 @@ Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-default-ranges | Enables a default set of ranges option. The string value, if any, will be used as the initial date range | string | null | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 With the `enable-default-ranges` you can configure the initial date range assigning a string to the option. The current set of accepted values are: `'Today'`, `'Yesterday'`, `'Last 7 Days'`, `'Last 30 Days'`, `'This Month'` or `'Last Month'`.
 
@@ -159,6 +162,9 @@ Represents a **color picker** input. This component extends from the [Input Grou
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration are those explained on the [plugin documentation](https://itsjavi.com/bootstrap-colorpicker/module-options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
 
@@ -290,7 +296,7 @@ Attribute | Description | Type | Default | Required
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `> 3.7.2` and offers similar behaviour as using the Laravel `old()` helper explicitly by your own.
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration (for the `config` option) are those explained on the [plugin documentation](https://tempusdominus.github.io/bootstrap-4/Options/). You can assign a `javascript` expression to a particular configuration prepending the `js:` string token. All other attributes you define will be inserted directly on the underlying `input` element.
 
@@ -432,6 +438,9 @@ Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 color | The slider color. One of the available `html` colors | string | `null` | no
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration (for `config` attribute) are those explained on the [plugin documentation](https://github.com/seiyria/bootstrap-slider#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-slider-*` attributes to configure the plugin. Also, the standard `value`, `min`, `max`, `step` and `disabled` attributes are mapped as shortcuts of the respective plugin options: `data-slider-value`, `data-slider-min`, `data-slider-max`, `data-slider-step` and `data-slider-enabled`.
 
@@ -535,6 +544,9 @@ Represents a **switch** input. This component extends from the [Input Group Comp
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration are those explained on the [plugin documentation](https://bttstrp.github.io/bootstrap-switch/options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
 
@@ -641,6 +653,9 @@ Represents a **bootstrap-select** option selector. The plugin includes features 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration are those explained on the [plugin documentation](https://developer.snapappointments.com/bootstrap-select/options/#core-options). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the `data-* attributes` to configure the plugin (as explained on the site).
 
@@ -745,6 +760,9 @@ Represents a **WYSIWYG editor**. This component extends from the [Input Group Co
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+
+Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 The available configuration are those explained on the [plugin documentation](https://summernote.org/deep-dive/). All other attributes you define will be inserted directly on the underlying `textarea` element (`disabled` and `placeholder` attributes are supported).
 
