@@ -27,6 +27,7 @@ You should note that all the components that extends from this one will have the
 ### Slots
 - **prependSlot**: Use this slot to prepend an add-on in the input group item.
 - **appendSlot**: Use this slot to append an add-on in the input group item.
+- **bottomSlot**: Use this slot to add extra information or markup below the input group item (only available for versions greater than `v3.7.2`).
 
 ## Button
 
@@ -115,6 +116,33 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-input>
 
+{{-- With a link on the bottom slot and old support enabled --}}
+<x-adminlte-input name="iPostalCode" label="Postal Code" placeholder="postal code"
+    enable-old-support>
+    <x-slot name="prependSlot">
+        <div class="input-group-text text-olive">
+            <i class="fas fa-map-marked-alt"></i>
+        </div>
+    </x-slot>
+    <x-slot name="bottomSlot">
+        <a href="#">Search your postal code here</a>
+    </x-slot>
+</x-adminlte-input>
+
+{{-- With extra information on the bottom slot --}}
+<x-adminlte-input name="iExtraAddress" label="Other Address Data">
+    <x-slot name="prependSlot">
+        <div class="input-group-text text-purple">
+            <i class="fas fa-address-card"></i>
+        </div>
+    </x-slot>
+    <x-slot name="bottomSlot">
+        <span class="text-sm text-gray">
+            [Add other address information you may consider important]
+        </span>
+    </x-slot>
+</x-adminlte-input>
+
 {{-- With multiple slots and lg size --}}
 <x-adminlte-input name="iSearch" label="Search" placeholder="search" igroup-size="lg">
     <x-slot name="appendSlot">
@@ -128,7 +156,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
 </x-adminlte-input>
 ```
 
-![Input Component](https://user-images.githubusercontent.com/63609705/95764164-756a8c00-0c86-11eb-846b-93b40b693a67.png)
+![Input Component](https://user-images.githubusercontent.com/63609705/151097682-92e4e286-1d7f-479b-b36f-3c4483405f4c.png)
 
 ## InputFile
 
