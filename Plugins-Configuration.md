@@ -8,6 +8,7 @@ The `plugins` configuration lets you configure which additional plugins should b
   - `type`: The type of the file, values can be `'css'` or `'js'` strings.
   - `location`: String with the path or uri of the file.
   - `asset`: Boolean to indicate if the location should be output using the Laravel's [asset()](https://laravel.com/docs/helpers#method-asset) function.
+  - `defer`: Boolean to indicate if [defer attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-defer) should be added to the `script` file. Note this only works for `type='js'` files.
 
 The plugin **active** status and the **files** array (even empty) are required attributes for a plugin. The **files**, when added, need to have a **type** attribute (`'js'` or `'css'` string), an **asset** attribute (`true` or `false`) and also a **location** (`string`) specifying the path or uri of the file. When the **asset** attribute is set to `true`, the **location** will be output using the Laravel's `asset()` function.
 
