@@ -133,7 +133,7 @@ After installed, you can use the next plugin configuration as a reference:
             [
                 'type' => 'js',
                 'asset' => true,
-                'location' => 'vendor/daterangepicker/moment.min.js',
+                'location' => 'vendor/moment/moment.min.js',
             ],
             [
                 'type' => 'js',
