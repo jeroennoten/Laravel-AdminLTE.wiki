@@ -35,3 +35,13 @@
      ```
 
    - Compare with your backup configuration file and redo the modifications you previously made.
+
+5. In the particular case the update includes jumping to a new version of the underlying `AdminLTE` package, you may also want to update the plugins you have previously installed using the command `php artisan adminlte:plugins install --plugin=somePlugin`. In these cases, you may proceed as explained below.
+
+   - Execute the command `php artisan adminlte:plugins` to get a status overview of the previously installed plugins.
+
+   - For those ones you see the `mismatch` legend on the `status` column, you may want to update the plugin executing the next command:
+
+     ```sh
+     php artisan adminlte:plugins install --plugin=thePluginKeyWithMismatchLegend
+     ```
