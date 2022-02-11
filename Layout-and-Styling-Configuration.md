@@ -148,7 +148,7 @@ The following config options are available:
 
 - __`classes_body`__
 
-  Extra classes for the body.
+  Extra classes for the body. From version `v3.8.0` you may use the experimental `sidebar-hidden` class to hide the sidebar.
 
 - __`classes_brand`__
 
