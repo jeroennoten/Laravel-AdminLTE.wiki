@@ -129,6 +129,8 @@ Attribute | Description | Type | Default | Required
 body-class | Additional classes for the `card-body` container (only from `v3.6.2`) | string | `null` | no
 collapsible | Enables a collapsible card with a button to collapse/expand it. Use the `'collapsed'` string value to initiate the card on collapsed mode | any | `null` | no
 disabled | Disables the card (an overay will show over the card) | any | `null` | no
+footer-class | Additional classes for the `card-footer` container (only from `v3.8.1`) | string | `null` | no
+header-class | Additional classes for the `card-header` container (only from `v3.8.1`) | string | `null` | no
 icon | A `fontawesome` icon for the card header | string | `null` | no
 maximizable | Enables a maximizable card with a button to maximize it | any | `null` | no
 removable | Enables a removable card with a button to remove it | any | `null` | no
@@ -137,6 +139,10 @@ theme-mode | The theme mode (`full` or `outline`) | string | `null` | no
 title | The title for the card header | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.card` element. You can, for example, define extra classes using `class`, or use `onclick`, `id` or any other attribute you may need.
+
+### Slots
+- **toolsSlot**: Use this slot to add extra elements on the card header (only from `v3.8.1`).
+- **footerSlot**: Use this slot to fill the card footer (only from `v3.8.1`).
 
 ### Examples
 
@@ -159,7 +165,8 @@ Any other attribute you define will be directly inserted into the underlying `di
     A dark theme card...
 </x-adminlte-card>
 <x-adminlte-card title="Lightblue Card" theme="lightblue" theme-mode="outline"
-    icon="fas fa-lg fa-envelope" removable>
+    icon="fas fa-lg fa-envelope" header-class="text-uppercase rounded-bottom border-info"
+    removable>
     A removable card with outline lightblue theme...
 </x-adminlte-card>
 <x-adminlte-card title="Purple Card" theme="purple" icon="fas fa-lg fa-fan" removable collapsible>
@@ -172,17 +179,31 @@ Any other attribute you define will be directly inserted into the underlying `di
 <x-adminlte-card title="Info Card" theme="info" icon="fas fa-lg fa-bell" collapsible removable maximizable>
     An info theme card with all the tool buttons...
 </x-adminlte-card>
-<x-adminlte-card title="Info Card" theme="maroon" theme-mode="full" icon="fas fa-lg fa-bell"
-    collapsible removable maximizable>
+
+{{-- Complex / Extra tool / Footer --}}
+<x-adminlte-card title="Form Card" theme="maroon" theme-mode="outline"
+    class="elevation-3" body-class="bg-maroon" header-class="bg-light"
+    footer-class="bg-maroon border-top rounded border-light"
+    icon="fas fa-lg fa-bell" collapsible removable maximizable>
+    <x-slot name="toolsSlot">
+        <select class="custom-select w-auto form-control-border bg-light">
+            <option>Skin 1</option>
+            <option>Skin 2</option>
+            <option>Skin 3</option>
+        </select>
+    </x-slot>
     <x-adminlte-input name="User" placeholder="Username"/>
     <x-adminlte-input name="Pass" type="password" placeholder="Password"/>
-    <x-adminlte-button class="d-flex ml-auto" theme="light" label="submit" icon="fas fa-sign-in"/>
+    <x-slot name="footerSlot">
+        <x-adminlte-button class="d-flex ml-auto" theme="light" label="submit"
+            icon="fas fa-sign-in"/>
+    </x-slot>
 </x-adminlte-card>
 ```
 
 > **NOTE:** On the examples all the cards where wrapped inside a `<div class="col-md-4"></div>` element.
 
-![Card Component](https://user-images.githubusercontent.com/63609705/119760678-cd09e080-be80-11eb-8d6e-8642636cfde8.png)
+![Card Component](https://user-images.githubusercontent.com/63609705/153723343-31169553-8440-4301-bfdd-2a93d1f6cf5c.png)
 
 ## Info Box
 
