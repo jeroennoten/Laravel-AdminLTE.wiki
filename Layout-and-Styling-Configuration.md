@@ -12,6 +12,8 @@ The following config options are available:
 
   Enables/Disables the top navigation only layout, this will remove the sidebar and put your links at the top navbar. Can't be used with `layout_boxed`.
 
+  > **Note**: When enabling this configuration, the recommendation is to also tune the `classes_topnav_nav` configuration to add class `navbar-expand-md` or `navbar-expand-lg` instead of `navbar-expand`.
+
 - __`layout_boxed`__
 
   Enables/Disables the boxed layout that stretches width only to 1250px. Can't be used with `layout_topnav`.
