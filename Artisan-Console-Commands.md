@@ -10,7 +10,7 @@ This package provides some artisan commands in order to manage its resources. Th
 
 - __`translations`__: The set of translations files used by the package.
 
-  **Target:** Translations will be installed in the `resources/lang/vendor/adminlte/` folder of your Laravel project.
+  **Target:** Translations will be installed in the `resources/lang/vendor/adminlte/` folder of your Laravel project (or in `lang/vendor/adminlte` folder for Laravel's version `>= 9.x`).
 
 - __`auth_views`__: A set of AdminLTE styled authentication views to replace the Laravel default ones.
 
