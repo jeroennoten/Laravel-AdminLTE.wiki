@@ -59,7 +59,7 @@ You can also install the package **Authentication Views** adding the `--type=enh
 ## The `adminlte:plugins` Command
 
 If you won't use the content delivery network (`CDN`) to include new plugins, you are able to manage some optional plugins with the `php artisan adminlte:plugins` command.
-You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check wich plugins are available executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#the-adminltestatus-command)). Note that after the plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
+You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check wich plugins are available executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#the-adminltestatus-command)). Note that after a plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
 
 - List the status of all the available plugins:
   ```sh
@@ -87,9 +87,12 @@ You can **list**, **install** or **remove** all the available plugins at once or
   php artisan adminlte:plugins remove --plugin=select2
   ```
 
+### Command Arguments
+
+ - `operation`: The type of the operation to execute: **list** (default), **install** or **remove**.
+
 ### Command Options
 
- - `operation`: The type of the operation: **list** (default), **install** or **remove**.
  - `--plugin=*`: Use this option to apply the operation only over the specified plugins, the value of the option should be a plugin key. The option can be used multiple times.
  - `--force`: Use this option to force the overwrite of existing files.
  - `--interactive`: Use this option to enable be guided through the operation process and choose what you want to do on each step.
@@ -112,8 +115,8 @@ Once complete, it will display a table with all the available package resources 
 
 - **Installed**: This means that the resource is installed and matches with the package resource.
 
-- **Mismatch**: This means that the installed resource mismatch the package resource. This can happen due to an update available or when you have made some modifications on the installed resource.
+- **Mismatch**: This means that the published resource mismatches with the package resource. This can happen due to an update available or when you have made some customization or change on the published resource.
 
-- **Not Installed**: This means that package resource is not installed.
+- **Not Installed**: This means that the package resource is not published.
 
 The table also shows a column which tells what resources are required for the package to work correctly. So, for these packages you should read **Installed** or **Mismatch** on the status column, otherwise the package won't work.
