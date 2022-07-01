@@ -59,6 +59,19 @@ The logo is displayed at the upper left corner of your admin panel. You can use 
 - __`logo_img_xl_class`__: Extra classes for the large logo image.
 - __`logo_img_alt`__: The alternate text for the logo images.
 
+## Preloader Animation
+
+> **Important:** The next configuration is only available for package versions greater than `v3.8.2`
+
+The next options lets you enable, disable and configure the preloader animation. The preloader animation, when enabled, will be shown while a page is loading, and then will be hidden automatically.
+
+- __`preloader.enabled`__: Whether to enable or disable the preloader animation.
+- __`preloader.img.path`__: The path to the logo image that will be used on the preloader animation. This image should be available somewhere inside the `public` folder of your Laravel project (if you did not change the `asset_url` config).
+- __`preloader.img.alt`__: The alternative text to use when the image can't be found or isn't available.
+- __`preloader.img.effect`__: The animation effect to use on the image, the available values are: `animation__shake` or `animation_wobble`.
+- __`preloader.img.width`__: The width (on pixels) to use for the image.
+- __`preloader.img.height`__: The height (on pixels) to use for the image.
+
 ## User Menu
 
 The user menu is displayed at the upper right corner of your admin panel. The available options for the user menu are:
