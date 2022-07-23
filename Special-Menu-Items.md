@@ -210,8 +210,10 @@ So, you may define a route and a controller to catch the requests to the configu
 
 // On the web routes...
 
-Route::get('notifications/get', 'NotificationsController@getNotificationsData')
-    ->name('notifications.get');
+Route::get(
+    'notifications/get',
+    [App\Http\Controllers\NotificationsController::class, 'getNotificationsData']
+)->name('notifications.get');
 
 // On a custom NotificationsController...
 
