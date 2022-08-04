@@ -48,6 +48,14 @@ Favicons could be used easily. There are two different ways to do this. Take in 
   <meta name="msapplication-TileImage" content="{{ asset('favicons/ms-icon-144x144.png') }}">
   ```
 
+## Google Fonts
+
+> **Important:** The next configuration is only available for package versions greater than `v3.8.2`
+
+By default, the provided admin panel layout includes some **google fonts**, and you should note they are an external resource. However, this may introduce performance issues in environments where the internet access is restricted somehow. For those scenarios, you may use the next option to disable the usage of external **google fonts**.
+
+- __`google_fonts.allowed`__: Whether to allow the inclusion of external google fonts.
+
 ## Logo
 
 The logo is displayed at the upper left corner of your admin panel. You can use basic `HTML` code here if you want a simple text logo with a small image logo (e.g. 50 x 50 pixels), or you can use two images: one big (e.g. 210 x 33 pixels) and one small (e.g. 50 x 50 pixels). You can also change the sizes of the images and the alternate text for both logos. The available option are:
