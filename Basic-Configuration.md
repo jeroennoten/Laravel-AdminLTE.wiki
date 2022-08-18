@@ -56,7 +56,7 @@ By default, the provided admin panel layout includes some **google fonts**, and 
 
 - __`google_fonts.allowed`__: Whether to allow the inclusion of external google fonts.
 
-## Logo
+## Admin Panel Logo
 
 The logo is displayed at the upper left corner of your admin panel. You can use basic `HTML` code here if you want a simple text logo with a small image logo (e.g. 50 x 50 pixels), or you can use two images: one big (e.g. 210 x 33 pixels) and one small (e.g. 50 x 50 pixels). You can also change the sizes of the images and the alternate text for both logos. The available option are:
 
@@ -66,6 +66,19 @@ The logo is displayed at the upper left corner of your admin panel. You can use 
 - __`logo_img_xl`__: The path to the large logo image, if you set a img url here, then it will replace the text & small logo with one big logo. When the sidebar is collapsed it will displays only the small logo. The recommend size is: _210x33px_
 - __`logo_img_xl_class`__: Extra classes for the large logo image.
 - __`logo_img_alt`__: The alternate text for the logo images.
+
+## Authentication Logo
+
+> **Important:** The next configuration is only available for package versions greater than `v3.8.3`
+
+The next options lets you enable, disable and/or configure the authentication logo. The authentication logo, when enabled, will be shown on the login and register pages as a replacement for the standard logo. When disabled, the standard admin panel logo will be shown on those pages instead.
+
+- __`auth_logo.enabled`__: Whether to enable or disable the authentication logo.
+- __`auth_logo.img.path`__: The path to the logo image that will be used. This image should be available somewhere inside the `public` folder of your Laravel project (if you did not change the `asset_url` config).
+- __`auth_logo.img.alt`__: The alternative text to use when the image can't be found or isn't available.
+- __`auth_logo.img.class`__: The additional classes to use on the logo image.
+- __`auth_logo.img.width`__: The width (on pixels) to use for the image.
+- __`auth_logo.img.height`__: The height (on pixels) to use for the image.
 
 ## Preloader Animation
 
