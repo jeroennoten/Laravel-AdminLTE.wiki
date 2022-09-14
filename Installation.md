@@ -12,7 +12,7 @@
    php artisan adminlte:install
    ```
 
-   The command will install the **AdminLTE** template and its dependencies (`Bootstrap`, `jQuery`, etc.) on your `public/vendor` folder, the package configuration on the `config/adminlte.php` file, and the package translations on the `resources/lang/vendor/adminlte/` folder.
+   The command will install the **AdminLTE** template and its dependencies (`Bootstrap`, `jQuery`, etc.) on your `public/vendor` folder, the package configuration on the `config/adminlte.php` file, and the package translations on the `resources/lang/vendor/adminlte/` folder (or `lang/vendor/adminlte/` folder for `Laravel >= 9.x` versions).
 
    > You can use **--force** option to overwrite existing files.
    >
