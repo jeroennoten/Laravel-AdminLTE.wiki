@@ -2,7 +2,10 @@
 
 The `plugins` configuration lets you configure which additional plugins should be included on your blade views. Every plugin is represented with an array that can have the next attributes:
 
-- `active`: Boolean to enable/disable the plugin injection on every blade file. When configured to `false` you will need to include the plugin manually on your blade file using the directive `@section('plugins.PluginName', true)`.
+- `active`: Boolean to enable/disable the plugin injection on every blade file. When configured to `false` you will need to include the plugin manually on your blade files using the directive `@section('plugins.PluginName', true)`.
+
+  > **Note:** From package version `v3.8.5` and over, when a plugin is `active` by default, you can disable the injection of the plugin on a particular blade file using the directive `@section('plugins.PluginName', false)`.
+
 - `files`: An array specifying the plugin files to be included. Each file should be described with another array that can have next properties:
 
   - `type`: The type of the file, values can be `'css'` or `'js'` strings.
