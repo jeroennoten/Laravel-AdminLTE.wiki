@@ -17,7 +17,7 @@ bordered | When enabled, borders will be displayed around the table | any | `nul
 compressed | When enabled, the table will be compressed using less white space between cells and rows | any | `null` | no
 config | Array with the plugin configuration parameters | array | `[]` | no
 footer-theme | The table footer theme (light or dark) | string | `null` | no
-heads | An array with the headers (titles) for the table columns. Each header can be a `string` or an `array` with next properties: **label**, **width** and **no-export** | array | - | **yes**
+heads | An array with the headers (titles) for the table columns. Each header can be a `string` or an `array` with next properties: **label**, **width**, **no-export** and **classes** | array | - | **yes**
 head-theme | The table head theme (light or dark) | string | `null` | no
 hoverable | When enabled, a hover effect will be available for the table rows | any | `null` | no
 id | The table identification (`id`) attribute | string | - | **yes**
@@ -31,6 +31,7 @@ The available configuration for the `config` attribute are those explained on th
 - `label`: for the column title.
 - `width`: to define the column width percentage.
 - `no-export`: to disable data export for the column (useful for columns with buttons or actions).
+- `classes`: to add extra classes for the column title (only for versions `>= v3.8.6`).
 
 All other extra attributes you define will be inserted directly on the underlying `table` element.
 
