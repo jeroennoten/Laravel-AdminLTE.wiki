@@ -4,9 +4,9 @@ These components are expected to be used within a `form` element. They can be us
 |-----------
 | [DateRange](#daterange), [InputColor](#inputcolor), [InputDate](#inputdate), [InputFileKrajee](#inputfilekrajee), [InputSlider](#inputslider), [InputSwitch](#inputswitch), [SelectBs](#selectbs), [TextEditor](#texteditor)
 
-## DateRange
+# DateRange
 
-> **Important:** This component requires the [Date Range Picker](https://www.daterangepicker.com/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=daterangepicker` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Date Range Picker](https://www.daterangepicker.com/) and [Moment](https://momentjs.com/) plugins, so be sure to first setup these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=daterangepicker` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **date-range** selector. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -153,9 +153,9 @@ After installed, you can use the next plugin configuration as a reference:
 
 Finally, you need to use the `@section('plugins.DateRangePicker', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## InputColor
+# InputColor
 
-> **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **color picker** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, this icon will automatically be set to show the picked color. The component also defines next additional attributes:
 
@@ -285,9 +285,9 @@ After installed, you can use the next plugin configuration as a reference:
 
 Finally, you need to use the `@section('plugins.BootstrapColorpicker', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## InputDate
+# InputDate
 
-> **Important:** This component requires the [Tempus Dominus](https://tempusdominus.github.io/bootstrap-4/) and [Moment](https://momentjs.com/) plugins, so be sure to first enable these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [Tempus Dominus](https://tempusdominus.github.io/bootstrap-4/) and [Moment](https://momentjs.com/) plugins, so be sure to first setup these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **date and time** selector. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -300,7 +300,7 @@ Note the `enable-old-support` is only available for package version `> 3.7.2` an
 
 The available configuration (for the `config` option) are those explained on the [plugin documentation](https://tempusdominus.github.io/bootstrap-4/Options/). You can assign a `javascript` expression to a particular configuration prepending the `js:` string token. All other attributes you define will be inserted directly on the underlying `input` element.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://getdatepicker.com/5-4/Functions/) method first
 
 ### Examples
 
@@ -428,7 +428,7 @@ After installed, you can use the next plugin configuration as a reference:
 
 Finally, you need to use the `@section('plugins.TempusDominusBs4', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## InputFileKrajee
+# InputFileKrajee
 
 > **Important:** This component is only available from `v3.9.0` and requires the [krajee-bootstrap-file-input](https://plugins.krajee.com/file-input) plugin, so be sure to first setup the plugin on the package configuration file, read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually inside the `public/vendor` folder or you can use `CDN` files (read the instructions on the plugin site).
 
@@ -439,7 +439,7 @@ Attribute | Description | Type | Default | Required
 config | Array with the plugin configuration parameters | array | `[]` | no
 preset-mode | Used to make specific plugin configuration for some particular scenarios. The current supported set of values are: `'avatar'` and `'minimalist'` | string | `null` | no
 
-> **Note:** The `enable-old-support` attribute is not supported here, because of security reasons related to file inputs.
+> **Note:** The `enable-old-support` attribute is not supported here, due to **security** reasons related to file inputs.
 
 The available configuration are those explained on the [plugin documentation](https://plugins.krajee.com/file-input#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use `data-* attributes` to configure the plugin.
 
@@ -479,7 +479,6 @@ $config = [
 
 ![InputFileKrajee Component 1](https://user-images.githubusercontent.com/63609705/227739630-0e56ce0f-82ad-4518-bef4-7f6016b1be31.png)
 ![InputFileKrajee Component 2](https://user-images.githubusercontent.com/63609705/227739256-faf189e1-f5ae-4032-a6ce-b2459e19e0ae.png)
-
 
 ### Required Plugin Configuration
 
@@ -531,9 +530,9 @@ After installed on `public/vendor/krajee-fileinput/` folder, you can use the nex
 
 Finally, you need to use the `@section('plugins.KrajeeFileinput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing the plugin locally.
 
-## InputSlider
+# InputSlider
 
-> **Important:** This component requires the [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSlider` command, after that you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSlider` command, after that you will need to include the plugins files on the configuration file.
 
 Represents a **slider** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -547,7 +546,7 @@ Note the `enable-old-support` is only available for package version `> 3.7.2` an
 
 The available configuration (for `config` attribute) are those explained on the [plugin documentation](https://github.com/seiyria/bootstrap-slider#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-slider-*` attributes to configure the plugin. Also, the standard `value`, `min`, `max`, `step` and `disabled` attributes are mapped as shortcuts of the respective plugin options: `data-slider-value`, `data-slider-min`, `data-slider-max`, `data-slider-step` and `data-slider-enabled`.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://github.com/seiyria/bootstrap-slider#functions) method first.
 
 ### Examples
 
@@ -638,9 +637,9 @@ After installed, you can use the next plugin configuration as a reference:
 
 Finally, you need to use the `@section('plugins.BootstrapSlider', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## InputSwitch
+# InputSwitch
 
-> **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
+> **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
 
 Represents a **switch** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -747,9 +746,9 @@ After installed, you can use the next plugin configuration as a reference:
 
 Finally, you need to use the `@section('plugins.BootstrapSwitch', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## SelectBs
+# SelectBs
 
-> **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first enable this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
+> **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first setup this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
 
 Represents a **bootstrap-select** option selector. The plugin includes features like search, placeholder, and customized options. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
@@ -762,7 +761,7 @@ Note the `enable-old-support` is only available for package version `> 3.7.2` an
 
 The available configuration are those explained on the [plugin documentation](https://developer.snapappointments.com/bootstrap-select/options/#core-options). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the `data-* attributes` to configure the plugin (as explained on the site).
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://developer.snapappointments.com/bootstrap-select/methods/#selectpickerdestroy) method first.
 
 ### Examples
 
@@ -854,9 +853,9 @@ After installed on `public/vendor/bootstrap-select/` folder, you can use the nex
 
 Finally, you need to use the `@section('plugins.BootstrapSelect', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
 
-## TextEditor
+# TextEditor
 
-> **Important:** This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
+> **Important:** This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
 
 Represents a **WYSIWYG editor**. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. However, the append and prepend slots used for addons are not supported. The component also defines next additional attributes:
 
@@ -869,7 +868,7 @@ Note the `enable-old-support` is only available for package version `> 3.7.2` an
 
 The available configuration are those explained on the [plugin documentation](https://summernote.org/deep-dive/). All other attributes you define will be inserted directly on the underlying `textarea` element (`disabled` and `placeholder` attributes are supported).
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://summernote.org/getting-started/#destroy) method first.
 
 ### Examples
 
