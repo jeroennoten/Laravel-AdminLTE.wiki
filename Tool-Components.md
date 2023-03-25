@@ -4,9 +4,9 @@ These components are classified under the **Tool** category. At next you can see
 |-----------
 | [Datatables](#datatables), [Modal](#modal)
 
-## Datatables
+# Datatables
 
-> **Important:** This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first enable the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that enable data export, so you can avoid its installation if you won't use they. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provided later.
+> **Important:** This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that enable data export, so you can avoid its installation if you won't use they. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provided later.
 
 Represents a **Datatables** table. The component defines the next set of attributes:
 
@@ -35,7 +35,7 @@ The available configuration for the `config` attribute are those explained on th
 
 All other extra attributes you define will be inserted directly on the underlying `table` element.
 
-> **Note**: You can always make all the plugin configuration from `Javascript/jQuery` using the `id` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> **Note**: You can always make all the plugin configuration from `Javascript/jQuery` using the `id` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://datatables.net/reference/api/destroy()) method first.
 
 ### Examples
 
@@ -204,7 +204,7 @@ To use the export buttons (`with-buttons` attribute), you will need also next co
 
 Note you can setup the `active` attribute to `false` and use the `@section('plugins.Datatables', true)` and the `@section('plugins.DatatablesPlugin', true)` sentences on the blade file where you expect to use the component.
 
-## Modal
+# Modal
 
 Represents an `AdminLTE` modal notification. The following attributes are available:
 
