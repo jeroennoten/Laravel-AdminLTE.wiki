@@ -2,7 +2,7 @@ These components are expected to be used within a `form` element. They can be us
 
 |Components
 |-----------
-| [DateRange](#daterange), [InputColor](#inputcolor), [InputDate](#inputdate), [InputSlider](#inputslider), [InputSwitch](#inputswitch), [SelectBs](#selectbs), [TextEditor](#texteditor)
+| [DateRange](#daterange), [InputColor](#inputcolor), [InputDate](#inputdate), [InputFileKrajee](#inputfilekrajee), [InputSlider](#inputslider), [InputSwitch](#inputswitch), [SelectBs](#selectbs), [TextEditor](#texteditor)
 
 ## DateRange
 
@@ -427,6 +427,109 @@ After installed, you can use the next plugin configuration as a reference:
 ```
 
 Finally, you need to use the `@section('plugins.TempusDominusBs4', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+
+## InputFileKrajee
+
+> **Important:** This component is only available from `v3.9.0` and requires the [krajee-bootstrap-file-input](https://plugins.krajee.com/file-input) plugin, so be sure to first setup the plugin on the package configuration file, read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually inside the `public/vendor` folder or you can use `CDN` files (read the instructions on the plugin site).
+
+Represents an advanced **file-input** component with file preview and other features. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines the next additional attributes:
+
+Attribute | Description | Type | Default | Required
+----------|-------------|------|---------|---------
+config | Array with the plugin configuration parameters | array | `[]` | no
+preset-mode | Used to make specific plugin configuration for some particular scenarios. The current supported set of values are: `'avatar'` and `'minimalist'` | string | `null` | no
+
+> **Note:** The `enable-old-support` attribute is not supported here, because of security reasons related to file inputs.
+
+The available configuration are those explained on the [plugin documentation](https://plugins.krajee.com/file-input#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use `data-* attributes` to configure the plugin.
+
+> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://plugins.krajee.com/file-input/plugin-methods#destroy) method first.
+
+### Examples
+
+```blade
+{{-- Basic --}}
+<x-adminlte-input-file-krajee name="kifBasic"/>
+
+{{-- With placeholder, SM size multiple and data-* options --}}
+<x-adminlte-input-file-krajee id="kifPholder" name="kifPholder[]"
+    igroup-size="sm" data-msg-placeholder="Choose multiple files..."
+    data-show-cancel="false" data-show-close="false" multiple/>
+
+{{-- With a label, some plugin config, and error feedback disabled --}}
+@php
+$config = [
+    'allowedFileTypes' => ['text', 'office', 'pdf'],
+    'browseOnZoneClick' => true,
+    'theme' => 'explorer-fa5',
+];
+@endphp
+<x-adminlte-input-file-krajee name="kifLabel" label="Upload document file"
+    data-msg-placeholder="Choose a text, office or pdf file..."
+    label-class="text-primary" :config="$config" disable-feedback/>
+
+{{-- With the avatar preset-mode --}}
+<x-adminlte-input-file-krajee name="kifAvatar" label="Set Profile Picture"
+    preset-mode="avatar"/>
+
+{{-- With the minimalist preset-mode --}}
+<x-adminlte-input-file-krajee name="kifMinimalist" label="Choose a file"
+    preset-mode="minimalist"/>
+```
+
+![InputFileKrajee Component 1](https://user-images.githubusercontent.com/63609705/227739630-0e56ce0f-82ad-4518-bef4-7f6016b1be31.png)
+![InputFileKrajee Component 2](https://user-images.githubusercontent.com/63609705/227739256-faf189e1-f5ae-4032-a6ce-b2459e19e0ae.png)
+
+
+### Required Plugin Configuration
+
+To use this component you need to install and enable the required [krajee-file-input](https://plugins.krajee.com/file-input) plugin. You can manually download and install the plugin locally on the `public/vendor/krajee-fileinput/` folder. Please, note there is no artisan command to install this plugin.
+
+After installed on `public/vendor/krajee-fileinput/` folder, you can use the next plugin configuration as a reference. However, note the set of included plugin files may change depending on your needs:
+
+```php
+'plugins' => [
+    ...
+    'KrajeeFileinput' => [
+        'active' => false,
+        'files' => [
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/css/fileinput.min.css',
+            ],
+            [
+                'type' => 'css',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/themes/explorer-fa5/theme.min.css',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/js/fileinput.min.js',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/themes/fa5/theme.min.js',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/themes/explorer-fa5/theme.min.js',
+            ],
+            [
+                'type' => 'js',
+                'asset' => true,
+                'location' => 'vendor/krajee-fileinput/js/locales/es.js',
+            ],
+        ],
+    ],
+    ...
+],
+```
+
+Finally, you need to use the `@section('plugins.KrajeeFileinput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing the plugin locally.
 
 ## InputSlider
 
