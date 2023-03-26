@@ -4,7 +4,7 @@ These components are classified under the **Widget** category and represents som
 |-----------
 | [Alert](#alert), [Callout](#callout), [Card](#card), [Info Box](#info-box), [ProfileColItem](#profile-col-item-profile-row-item), [ProfileRowItem](#profile-col-item-profile-row-item), [ProfileWidget](#profile-widget), [Progress](#progress), [Small Box](#small-box)
 
-## Alert
+# Alert
 
 Represents an `AdminLTE` styled alert notification. The following attributes are available:
 
@@ -67,7 +67,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 
 ![Alert Component](https://user-images.githubusercontent.com/63609705/114326054-59e31f80-9b09-11eb-9e5c-a9090be6ce9e.png)
 
-## Callout
+# Callout
 
 Represents an `AdminLTE` styled callout notification. The following attributes are available:
 
@@ -120,7 +120,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 
 ![Callout Component](https://user-images.githubusercontent.com/63609705/98481652-71288480-21da-11eb-87e4-7562f9eb8f0e.png)
 
-## Card
+# Card
 
 Represents an `AdminLTE` card box. The following attributes are available:
 
@@ -128,7 +128,7 @@ Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 body-class | Additional classes for the `card-body` container (only from `v3.6.2`) | string | `null` | no
 collapsible | Enables a collapsible card with a button to collapse/expand it. Use the `'collapsed'` string value to initiate the card on collapsed mode | any | `null` | no
-disabled | Disables the card (an overay will show over the card) | any | `null` | no
+disabled | Disables the card (an overlay will show over the card) | any | `null` | no
 footer-class | Additional classes for the `card-footer` container (only from `v3.8.1`) | string | `null` | no
 header-class | Additional classes for the `card-header` container (only from `v3.8.1`) | string | `null` | no
 icon | A `fontawesome` icon for the card header | string | `null` | no
@@ -205,7 +205,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 
 ![Card Component](https://user-images.githubusercontent.com/63609705/153723343-31169553-8440-4301-bfdd-2a93d1f6cf5c.png)
 
-## Info Box
+# Info Box
 
 Represents an `AdminLTE` info box widget. The following attributes are available:
 
@@ -295,7 +295,7 @@ Then you can use the next method from the instantiated object:
 
 ![Info Box Component](https://user-images.githubusercontent.com/63609705/101254504-84f1d880-36fd-11eb-9894-6ebc16dce124.png)
 
-## Profile col Item, Profile Row Item
+# Profile col Item, Profile Row Item
 
 Both components represents an item for the `AdminLTE` profile widget. The difference is that on the **profile-col-item** the elements are stacked vertically, while on the **profile-row-item** the element are stacked horizontally. The following attributes are available:
 
@@ -310,7 +310,7 @@ url | An url for the item. When enabled the title attribute will be wrapped insi
 
 The available themes for the badge are: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal. Any other attribute you define will be directly inserted into the underlying `div.col-<size>` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. For examples, check the [Profile Widget Component](#profile-widget).
 
-## Profile Widget
+# Profile Widget
 
 Represents an `AdminLTE` profile widget. The following attributes are available:
 
@@ -427,7 +427,7 @@ Some examples with **classic** layout:
 
 ![Profile Widget Component Classic](https://user-images.githubusercontent.com/63609705/100460252-a4f21e00-30a5-11eb-936e-fd7382c63031.png)
 
-## Progress
+# Progress
 
 Represents an `AdminLTE` styled progress bar. The following attributes are available:
 
@@ -512,7 +512,7 @@ Then you can use the next methods from the instantiated object:
 
 ![Progress Component](https://user-images.githubusercontent.com/63609705/99121915-1036ed00-25dc-11eb-916f-19d3e4b14c37.png)
 
-## Small Box
+# Small Box
 
 Represents an `AdminLTE` small box widget. The following attributes are available:
 
