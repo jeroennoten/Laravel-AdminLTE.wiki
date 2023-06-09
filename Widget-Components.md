@@ -219,6 +219,8 @@ progress-theme | The progress bar theme (same values as `theme` property) | stri
 text | A short text/description for the info box | string | `null` | no
 theme | The small box theme: light, dark, primary, secondary, info, success, warning, danger or any other AdminLTE color like lighblue or teal | string | `null` | no
 title | A title/header for the info box | string | `null` | no
+url | An url for the info box. By default, will be placed on the `title` (only from `v3.9.1`) | string | `null` | no
+url-target | The target element where to place the url: `title` (default) or `text` (only from `v3.9.1`) | string | `null` | no
 
 Any other attribute you define will be directly inserted into the underlying `div.info-box` element. So, for example, you can define extra classes using the `class` attribute, use the `onclick`, the `id` or any other attribute you may need.
 
@@ -238,7 +240,7 @@ let myInfoBox = new _AdminLTE_InfoBox("myInfoBox");
 
 Then you can use the next method from the instantiated object:
 
-- **`myInfoBox.update(data)`**: To update the data of the info box element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `description`, `icon` and `progress` (see examples for more details).
+- **`myInfoBox.update(data)`**: To update the data of the info box element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `description`, `icon` and `progress` (see examples for more details). The `url` attribute may be also updated from version `v3.9.1`.
 
 ### Examples
 
