@@ -86,7 +86,10 @@ $config = [
     striped hoverable bordered compressed/>
 ```
 
+> **Important:** Please note the differences between the previous two examples, on the first one the rows and cells are manually constructed using loops over they available dataset. On the second example, the dataset is passed directly to the underlying plugin using the `$config['data']` property. You can't mix both strategies, use one or another.
+
 ![Datatables Component Example 1](https://user-images.githubusercontent.com/63609705/102668476-c6a56900-416a-11eb-8fcb-4026e69935bb.png)
+
 
 ```blade
 {{-- Themes --}}
