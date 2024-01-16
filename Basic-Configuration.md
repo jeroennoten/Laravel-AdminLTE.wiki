@@ -89,7 +89,7 @@ The next options lets you enable, disable and configure the preloader animation.
 - __`preloader.enabled`__: Whether to enable or disable the preloader animation.
 - __`preloader.img.path`__: The path to the logo image that will be used on the preloader animation. This image should be available somewhere inside the `public` folder of your Laravel project (if you did not change the `asset_url` config).
 - __`preloader.img.alt`__: The alternative text to use when the image can't be found or isn't available.
-- __`preloader.img.effect`__: The animation effect to use on the image, the available values are: `animation__shake` or `animation_wobble`.
+- __`preloader.img.effect`__: The animation effect to use on the image, the available values are: `animation__shake` or `animation__wobble`.
 - __`preloader.img.width`__: The width (on pixels) to use for the image.
 - __`preloader.img.height`__: The height (on pixels) to use for the image.
 
