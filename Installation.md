@@ -19,7 +19,7 @@ php artisan adminlte:install
 
 This command will install:
 
-- The underlying **AdminLTE** template and its dependencies (`Bootstrap`, `jQuery`, etc.) in your `public/vendor` folder.
+- The underlying **AdminLTE distribution files**  and its dependencies (`Bootstrap`, `jQuery`, etc.) in your `public/vendor` folder.
 - The package configuration at the `config/adminlte.php` file.
 - The package translations in the `resources/lang/vendor/adminlte/` folder (or `lang/vendor/adminlte/` folder for `Laravel >= 9.x` versions).
 
