@@ -1,16 +1,18 @@
-To use the blade template provided by this package, just create a new blade file and extend the layout with `@extends('adminlte::page')`. The template yields the following main sections:
+## Introduction
+
+To use the main blade template provided by this package, just create a new blade file and extend the provided **AdminLTE layout** with `@extends('adminlte::page')`. This blade template yields the following main sections:
 
 Section | Description
 --------|-------------
-`title` | Used to fill the content of the `<title>` tag
-`content_header` | Used to fill the header title of the page (above the main content)
-`content` | Used to fill all of the page's main content
-`footer` | Used to fill the content of the page's footer
-`right-sidebar` | Used to fill the content of the right (control) sidebar
+`title` | Used to fill the content of the `<title>` tag, to define the title of the document that is shown in the browser page's tab
+`content_header` | Used to fill the header element of the page (will be placed above the main content)
+`content` | Used to fill all of the main content of the page
+`footer` | Used to fill the content of the footer section
+`right-sidebar` | Used to fill the content of the right sidebar (or control sidebar)
 `css` | Used to add extra style sheets (inside the `<head>` tag)
-`js` | Used to add extra javascript (just before the `</body>` tag)
+`js` | Used to add extra scripts or javascript code (just before the closing `</body>` tag)
 
-In fact, all the mentioned sections are optional. As a basic example, your most common blade template could look like the following one:
+In fact, all the mentioned sections are optional. As a basic example, your most common blade file extending the provided template could look like the following one:
 
 ```blade
 @extends('adminlte::page')
@@ -26,34 +28,41 @@ In fact, all the mentioned sections are optional. As a basic example, your most 
 @stop
 
 @section('css')
-    <link rel="stylesheet" href="/css/admin_custom.css">
+    {{-- Add here extra stylesheets --}}
+    {{-- <link rel="stylesheet" href="/css/admin_custom.css"> --}}
 @stop
 
 @section('js')
-    <script> console.log('Hi!'); </script>
+    <script> console.log("Hi, I'm using the Laravel-AdminLTE package!"); </script>
 @stop
 ```
 
-Now, and as usual, you just return this view from a controller. It is a recommendation to check out [AdminLTE v3](https://adminlte.io/themes/v3/) to find out how to build beautiful content for your admin panel. As a preview, the next image shows what you can get with the previous blade template:
+> [!Tip]
+> On a fresh **Laravel** installation, and after installing this package, you can replace the `resources/views/welcome.blade.php` file with the previous code for a fast template review.
 
-> **Note:** On a fresh **Laravel** installation, and after installing this package, you can replace the `resources/views/welcome.blade.php` file with the previous code for a fast template review.
+Now, and as usual, you just return this view from a controller. It's a recommendation to check out [AdminLTE v3](https://adminlte.io/themes/v3/) to find out how to build beautiful content for your admin panel. As a preview, the next image shows what you can get with the previous blade file definition:
 
-![AdminLTE Dashboard](https://user-images.githubusercontent.com/63609705/115059437-f1a38d80-9ebc-11eb-8b81-a8a88f9a0698.png)
+> [!Note]
+> Screenshot was taken from package version `v3.9.4`.
 
-Also, this package offers default template views for login and register pages which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) for more details.
+![laravel-adminlte-layout-example](https://github.com/jeroennoten/Laravel-AdminLTE/assets/63609705/5ecb6912-c168-4ed5-be29-dc1e48f5372b)
+
+More over, this package also provides defaults template views for login and register pages, which can be used with `@extends('adminlte::auth.login')` and `@extends('adminlte::auth.register')`. Read the [Authentication Views](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Authentication-Views) documentation for more details.
 
 ## Tabbed IFrame Mode
 
-> **Important:** The Tabbed IFrame mode is only available from version `v3.7.0` of this package.
+> [!Important]
+> The **Tabbed IFrame mode** is only available from version `v3.7.0` of this package.
 
-The **IFrame mode** provides the functionality to open sidebar and top navbar items in a tabbed iframe view. You can try it on the [AdminLTE demo site](https://adminlte.io/themes/v3/iframe.html) to see what you can get. To use the `IFrame` mode, you should define your main/welcome/root view as just:
+The **IFrame mode** provides the functionality to open the sidebar and top navbar links in a tabbed `iframe` view. You can try this feature on the [AdminLTE demo site](https://adminlte.io/themes/v3/iframe.html) to see what you can get. To use the `IFrame` mode, you should define your main/welcome/root view as just:
 
 ```blade
 @extends('adminlte::page', ['iFrameEnabled' => true])
 ```
 
-The documentation of the configuration options available for this mode can be found on [IFrame Mode Configuration](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/IFrame-Mode-Configuration) link. Please, note all the other blade views of your application should be defined as explained before with the `@extends('adminlte::page')` sentence. Take next image as an example of what you will get:
+The documentation of the configuration options available for this mode can be found on [IFrame Mode Configuration](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/IFrame-Mode-Configuration). Please, note that all the other blade views of your application should be defined as explained before with the `@extends('adminlte::page')` sentence and just the main entry view should be defined as explained before. Take next image as an example of what you will get:
 
-![AdminLTE IFrame](https://user-images.githubusercontent.com/63609705/129410838-8a09f62d-4a39-428d-adc7-483e4c216545.png)
+![laravel-adminlte-iframe-example](https://github.com/jeroennoten/Laravel-AdminLTE/assets/63609705/30c93ce4-0ce5-45f3-96a9-b68788c2c746)
 
-> **Note:** The previous image was obtained from a fresh **Laravel** installation (after installing this package), by just replacing the `resources/views/welcome.blade.php` file with `@extends('adminlte::page', ['iFrameEnabled' => true])`.
+> [!Tip]
+> The previous image was obtained from a fresh **Laravel** installation (after installing this package), by just replacing the `resources/views/welcome.blade.php` file with `@extends('adminlte::page', ['iFrameEnabled' => true])`.
