@@ -11,4 +11,4 @@ If you want to use an older **Laravel** or **AdminLTE** version, review the foll
   These releases supports Laravel 6 and include AdminLTE v3
 
 > [!Important]
-> Older versions of this package are unmaintained, so you'll have to use as they are.
+> Only the version **3.x** of this package is currently maintained, so be aware that older versions are unmaintained and you'll have to use as they are.
