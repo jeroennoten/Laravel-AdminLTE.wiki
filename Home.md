@@ -9,3 +9,6 @@ If you want to use an older **Laravel** or **AdminLTE** version, review the foll
   These releases supports Laravel 6 and include AdminLTE v2
 - **Releases 3.x (<=3.8.6)**:
   These releases supports Laravel 6 and include AdminLTE v3
+
+> [!Important]
+> Older versions of this package are unmaintained, so you'll have to use as they are.
