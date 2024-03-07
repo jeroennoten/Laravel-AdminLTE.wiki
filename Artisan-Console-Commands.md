@@ -1,4 +1,4 @@
-This package provides some artisan commands in order to manage or publish its resources. These commands are explained in the following sections. First, we going to see a little summary of the available resources and they installation target. The resources are distinguished by a key name and some of they are required by the package, they are listed below:
+This package provides some artisan commands in order to manage and publish its resources. These commands are explained in the following sections. First, we going to see a little summary of the available resources and they installation target. The resources are distinguished by a key name and some of they are required by the package, they are listed below:
 
 ### Required Resources:
 
@@ -59,7 +59,7 @@ You can also install the package **Authentication Views** adding the `--type=enh
 ## The `adminlte:plugins` Command
 
 If you won't use the content delivery network (`CDN`) to include new plugins, you are able to manage some optional plugins with the `php artisan adminlte:plugins` command.
-You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check wich plugins are available executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#the-adminltestatus-command)). Note that after a plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
+You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check which plugins are available by executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#the-adminltestatus-command)). Note that after a plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
 
 - List the status of all the available plugins:
   ```sh
@@ -101,7 +101,8 @@ You can **list**, **install** or **remove** all the available plugins at once or
 
 This command is only a shortcut for `php artisan adminlte:install --force --only=assets`.
 
-> **Note:** this command will only update the AdminLTE assets located on the `public/vendor` folder. It will not update any other package resources, refer to section [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating) to check how to make a complete update.
+> [!Note]
+> This command will only update the AdminLTE assets located on the `public/vendor` folder. It will not update any other package resources, refer to section [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating) to check how to make a complete update.
 
 ## The `adminlte:status` Command
 
@@ -111,12 +112,12 @@ This command is very useful to check the package resources installation status, 
 php artisan adminlte:status
 ```
 
-Once complete, it will display a table with all the available package resources and they installation status. The status can be one of the nexts:
+Once completed, it will display a table with all the available package resources and they installation status. The status can be one of the nexts:
 
-- **Installed**: This means that the resource is installed and matches with the package resource.
+- **Installed**: This means that the resource was published/installed and exactly match with the resource provided by the package.
 
-- **Mismatch**: This means that the published resource mismatches with the package resource. This can happen due to an update available or when you have made some customization or change on the published resource.
+- **Mismatch**: This means that the published resource mismatch with the resource provided by the package. This can happen due to an update available or when you have made some local customization or change on the published resource.
 
-- **Not Installed**: This means that the package resource is not published.
+- **Not Installed**: This means that the package resource is not installed or published.
 
-The table also shows a column which tells what resources are required for the package to work correctly. So, for these packages you should read **Installed** or **Mismatch** on the status column, otherwise the package won't work.
+The table also shows a column which tells what resources are required for the package to work correctly. So, for these resources you should read **Installed** or **Mismatch** on the status column, otherwise the package won't work.
