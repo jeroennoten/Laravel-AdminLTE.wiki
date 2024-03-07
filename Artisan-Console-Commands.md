@@ -1,8 +1,8 @@
-This package provides some artisan commands in order to manage and publish its resources. These commands are explained in the following sections. First, we going to see a little summary of the available resources and they installation target. The resources are distinguished by a key name and some of they are required by the package, they are listed below:
+This package provides some artisan commands in order to manage and publish its resources. These commands are explained in the following sections. First, we are going to see a little summary of the available resources and their installation target. The resources are distinguished by a key name and some of they are required by the package, they are listed below:
 
 ### Required Resources:
 
-- __`assets`__: The set of assets required by the AdminLTE package, including the AdminLTE package distribution files and his dependencies, like `Bootstrap`, `jQuery` and `Font Awesome`.
+- __`assets`__: The set of assets required by the AdminLTE package, including the AdminLTE package distribution files and its dependencies, like `Bootstrap`, `jQuery` and `Font Awesome`.
 
   **Target:** The assets will be installed inside the `public/vendor` folder of your Laravel project.
 
@@ -12,7 +12,7 @@ This package provides some artisan commands in order to manage and publish its r
 
 - __`translations`__: The set of translations files used by the package.
 
-  **Target:** The translations files will be published in the `resources/lang/vendor/adminlte/` folder of your Laravel project (or in `lang/vendor/adminlte` folder for Laravel version `>= 9.x`).
+  **Target:** The translations files will be published in the `resources/lang/vendor/adminlte/` folder of your Laravel project, or in `lang/vendor/adminlte` folder for Laravel version `>= 9.x`.
 
 ### Optional Resources:
 
