@@ -1,18 +1,27 @@
 ## Introduction
 
-To use the main blade template provided by this package, just create a new blade file and extend the provided **AdminLTE layout** with `@extends('adminlte::page')`. This blade template yields the following main sections:
+To use the main blade template provided by this package, just create a new blade file and extend the provided **AdminLTE layout** with `@extends('adminlte::page')`. The blade template yields some sections that are classified into two groups:
 
-Section | Description
---------|-------------
-`title` | Used to fill the content of the `<title>` tag, to define the title of the document that is shown in the browser page's tab
-`content_header` | Used to fill the header element of the page (will be placed above the main content)
-`content` | Used to fill all of the main content of the page
-`footer` | Used to fill the content of the footer section
-`right-sidebar` | Used to fill the content of the right sidebar (or control sidebar)
-`css` | Used to add extra style sheets (inside the `<head>` tag)
-`js` | Used to add extra scripts or javascript code (just before the closing `</body>` tag)
+- **`main`**: Yielded sections that are commonly used when extending the layout.
+- **`misc`**: Yielded sections that are useful for covering uncommon cases or particular situations.
 
-In fact, all the mentioned sections are optional. As a basic example, your most common blade file extending the provided template could look like the following one:
+Section | Type | Description
+--------|------|-------------
+`title` | **main** | To fill the content of the `<title>` tag, to define the title of the document that is shown in the browser page's tab
+`content_header` | **main** | To fill the header element of the page (will be placed above the main content)
+`content` | **main** | To fill all of the main content of the page
+`footer` | **main** | To fill the content of the footer section
+`right-sidebar` | **main** | To fill the content of the right sidebar (or control sidebar)
+`css` | **main** | To add extra style sheets (inside the `<head>` tag)
+`js` | **main** | To add extra scripts or javascript code (just before the closing `</body>` tag)
+`adminlte_css_pre` | misc | To add custom style sheets before the style sheets required by AdminLTE
+`content_top_nav_left` | misc | To add custom elements in the left section of the top navbar.
+`content_top_nav_right` | misc | To add custom elements in the right section of the top navbar.
+`meta_tags` | misc | To add extra meta tags inside the `<head>` tag
+`usermenu_header` | misc | To allow the replacement of the header in the usermenu dropdown by a custom version. Requires an authentication scaffolding and the usermenu enabled by configuration
+`usermenu_body` | misc | To add a custom body element into the usermenu dropdown. Requires an authentication scaffolding and the usermenu enabled by configuration
+
+All the previously described sections are optional. As a basic example, your most common blade file extending the provided template could look like the following one:
 
 ```blade
 @extends('adminlte::page')
