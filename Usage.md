@@ -18,6 +18,7 @@ Section | Type | Description
 `content_top_nav_left` | misc | To add custom elements in the left section of the top navbar.
 `content_top_nav_right` | misc | To add custom elements in the right section of the top navbar.
 `meta_tags` | misc | To add extra meta tags inside the `<head>` tag
+`preloader` | misc | To allow the replacement of the preloader animation default content. Requires package version `v3.9.5` or greater and the preloader animation enabled by configuration
 `usermenu_header` | misc | To allow the replacement of the header in the usermenu dropdown by a custom version. Requires an authentication scaffolding and the usermenu enabled by configuration
 `usermenu_body` | misc | To add a custom body element into the usermenu dropdown. Requires an authentication scaffolding and the usermenu enabled by configuration
 
