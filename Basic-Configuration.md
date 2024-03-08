@@ -6,6 +6,19 @@ php artisan adminlte:install --only=config
 
 Now, you will be able to edit the `config/adminlte.php` file and setup the title, layout, menu, URLs, etc. On the next sections, we are going to review all the available configuration options. Let's start with the most basic ones.
 
+| Basic Configuration
+| -------------------
+| [Title](#title)
+| [Favicons](#favicons)
+| [Google Fonts](#google-fonts)
+| [Admin Panel Logo](#admin-panel-logo)
+| [Authentication Logo](#authentication-logo)
+| [Preloader Animation](#preloader-animation)
+| [User Menu](#user-menu)
+| [Urls](#urls)
+
+
+
 ## Title
 
 This is the default title for your admin panel, and goes into the title tag of your page. However, you can override it per page with the available title section. Optionally, you can also specify a title prefix and/or postfix.
