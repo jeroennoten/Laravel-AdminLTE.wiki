@@ -15,7 +15,7 @@ Now, you will be able to edit the `config/adminlte.php` file and setup the title
 | [Authentication Logo](#authentication-logo)
 | [Preloader Animation](#preloader-animation)
 | [User Menu](#user-menu)
-| [Urls](#urls)
+| [URLs](#urls)
 
 
 
@@ -29,7 +29,7 @@ The following config options are available:
 - __`title_prefix`__: The title prefix.
 - __`title_postfix`__: The title postfix.
 
-## Favicon
+## Favicons
 
 Favicons could be used easily. There are two different ways to do this. Take in mind that all the favicons should be placed in the `public/favicons/` folder. The next two combinations determines how the favicons will be used:
 
