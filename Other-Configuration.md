@@ -1,6 +1,14 @@
+| Other Configuration
+| -------------------
+| [Laravel Mix](#laravel-mix)
+| [Livewire](#livewire)
+
 ## Laravel Mix
 
-If you want to use Laravel Mix instead of publishing the assets in your `/public/vendor` folder, start by installing the following `NPM` packages:
+> [!Important]
+> Please, be sure you're familiar with [Laravel Mix](https://laravel.com/docs/mix) before changing or using this configuration.
+
+If you want to use **Laravel Mix** to compile assets and plugins into single files instead of publishing all the assets and plugins files in the `/public/vendor` folder, start by installing the following `NPM` packages:
 
 ```sh
 npm i @fortawesome/fontawesome-free
@@ -33,7 +41,7 @@ Also, replace your `app.scss` content by the following:
 //@import '~bootstrap/scss/bootstrap';
 ```
 
-After preparing the Laravel Mix vendor files, set the `enabled_laravel_mix` configuration option to `true` to enable the load of `app.css` & `app.js` files.
+After preparing the Laravel Mix vendor files, set the `enabled_laravel_mix` configuration option to `true` to enable the load of `css/app.css` & `js/app.js` files that are located in the public folder.
 
 - __`enabled_laravel_mix`__
 
@@ -50,6 +58,9 @@ Also, you can change the paths used to lookup for the compiled `JS` and `CSS` fi
   Path (including file name) to the compiled `JS` file. This path should be relative to the public folder. Default value is `js/app.js`
 
 ## Livewire
+
+> [!Important]
+> Please, be sure you're familiar with [Livewire](https://livewire.laravel.com/) before changing or using this configuration.
 
 This option provides support to the [Livewire](https://laravel-livewire.com/) package. Before enabling livewire support, you must install the livewire package using composer:
 
