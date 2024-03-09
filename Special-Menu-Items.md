@@ -1,4 +1,4 @@
-In this section we introduce some special menu items available for the **sidebar** and/or the **top navbar**. They are treated on a separate section because requires special or uncommon configuration. You can see a summary of these special menu items on the next table:
+In this section we introduce some special menu items available for the **sidebar** and/or the **top navbar**. They are treated on a separate section because they requires special or uncommon configuration. You can see a summary of these special menu items on the next table:
 
 Special Item | Description
 -------------|-------------
@@ -15,36 +15,38 @@ It's possible to place a custom search input in your **sidebar** menu using an i
 
 ```php
 [
-    'type'       => 'sidebar-custom-search',
-    'text'       => 'search',         // Placeholder for the underlying input.
-    'url'        => 'sidebar/search', // The url used to submit the data ('#' by default).
-    'method'     => 'post',           // 'get' or 'post' ('get' by default).
-    'input_name' => 'searchVal',      // Name for the underlying input ('adminlteSearch' by default).
-    'id'         => 'sidebarSearch'   // ID attribute for the underlying input (optional).
+    'type' => 'sidebar-custom-search',
+    'text' => 'search',                // Placeholder for the underlying input.
+    'url' => 'sidebar/search',         // The url used to submit the data ('#' by default).
+    'method' => 'post',                // 'get' or 'post' ('get' by default).
+    'input_name' => 'searchVal',       // Name for the underlying input ('adminlteSearch' by default).
+    'id' => 'sidebarSearch'            // ID attribute for the underlying input (optional).
 ]
 ```
 
-> **Important:** For package versions under `v3.6.0` you need to use the legacy configuration replacing `type => 'sidebar-custom-search'` by `search => true`. However, you should note that legacy support will be discarded on the future.
+> [!Important]
+> For package versions under `v3.6.0` you need to use the legacy configuration by replacing `type => 'sidebar-custom-search'` by `search => true`. However, you should note that the legacy support will be discarded in the future.
 
-For the previous definition, you may define a route and a controller to catch the submitted keywords as explained on the [navbar search](#navbar-search) example. At next you can see an overview of the rendered search item:
+For the previous definition, you may now define a route and a controller to catch the submitted keywords as explained on the [navbar search](#navbar-search) example. At next you can see an overview of the rendered search input item:
 
 ![Sidebar Search Example](https://user-images.githubusercontent.com/63609705/117854753-2c040e80-b260-11eb-8539-bfe859727613.png)
 
 ## Sidebar Search Over Menu Items
 
-> **Important:** This item is only available for package versions `>= v3.6.0`.
+> [!Important]
+> This item is only available for package versions `>= v3.6.0`.
 
 It's also possible to place a search input in your **sidebar** menu that will automatically search over the available menu items using the following configuration of attributes:
 
 ```php
 [
     'type' => 'sidebar-menu-search',
-    'text' => 'search',           // Placeholder for the underlying input.
-    'id'   => 'sidebarMenuSearch' // ID attribute for the underlying input (optional).
+    'text' => 'search',             // Placeholder for the underlying input.
+    'id' => 'sidebarMenuSearch'     // ID attribute for the underlying input (optional).
 ]
 ```
 
-Note the purpose of this item is to search over the set of available menu items in your sidebar and display the results automatically. It will not submit anything, so you don't need a route/controller definition for this item. Check the next image for an overview:
+Please, note the purpose of this item is to search over the set of available menu items in your sidebar and display the results automatically. It will not submit anything, so you don't need a route/controller definition for this item. Check the next image for an overview:
 
 ![Sidebar-Menu-Search](https://user-images.githubusercontent.com/63609705/115459131-11102280-a1fd-11eb-87fc-1760a1c101ea.png)
 
@@ -54,17 +56,18 @@ It's possible to add a search input in the **top navbar** using a menu item with
 
 ```php
 [
-    'type'         => 'navbar-search',
-    'text'         => 'search',        // Placeholder for the underlying input.
-    'topnav_right' => true,            // Or "topnav => true" to place on the left.
-    'url'          => 'navbar/search', // The url used to submit the data ('#' by default).
-    'method'       => 'post',          // 'get' or 'post' ('get' by default).
-    'input_name'   => 'searchVal',     // Name for the underlying input ('adminlteSearch' by default).
-    'id'           => 'navbarSearch'   // ID attribute for the underlying input (optional).
+    'type' => 'navbar-search',
+    'text' => 'search',          // Placeholder for the underlying input.
+    'topnav_right' => true,      // Or "topnav => true" to place on the left.
+    'url' => 'navbar/search',    // The url used to submit the data ('#' by default).
+    'method' => 'post',          // 'get' or 'post' ('get' by default).
+    'input_name' => 'searchVal', // Name for the underlying input ('adminlteSearch' by default).
+    'id' => 'navbarSearch'       // ID attribute for the underlying input (optional).
 ]
 ```
 
-> **Important:** For package versions under `v3.6.0` you need to use the legacy configuration replacing `type => 'navbar-search'` by `search => true`. However, you should note that legacy support will be discarded on the future.
+> [!Important]
+> For package versions under `v3.6.0` you need to use the legacy configuration by replacing `type => 'navbar-search'` by `search => true`. However, you should note that the legacy support will be discarded on the future.
 
 The item will be rendered with a predefined icon, when you click on the icon the search bar will expand all over the **top navbar**. Check next image for an overview when it is expanded:
 
@@ -91,8 +94,6 @@ use Illuminate\Support\Facades\Log;
 
 class SearchController extends Controller
 {
-    ...
-
     /**
      * Show the navbar search results.
      *
@@ -117,45 +118,45 @@ class SearchController extends Controller
         // with the results).
         // ...
     }
-
-    ...
 }
 ```
 
 ## Navbar Fullscreen Widget
 
-> **Important:** This item is only available for package versions `>= v3.6.0`.
+> [!Important]
+> This item is only available for package versions `>= v3.6.0`.
 
 It's possible to place a full screen widget button in your **top navbar** using the following configuration of attributes:
 
 ```php
 [
-    'type'         => 'fullscreen-widget',
-    'topnav_right' => true, // Or "topnav => true" to place on the left.
+    'type' => 'fullscreen-widget',
+    'topnav_right' => true,       // Or "topnav => true" to place on the left.
 ]
 ```
 
-You should note the widget is automatically handled by the underlying **AdminLTE** template and there is no extra configuration for it.
+You should note that the widget is automatically handled by the underlying **AdminLTE** template and there is no extra configuration for it.
 
 ## Navbar Notification
 
-> **Important:** This item is only available for package versions `>= v3.6.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
+> [!Important]
+> This item is only available for package versions `>= v3.6.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
 
-It's possible to place a notification icon in your **top navbar**. This item will be rendered as an icon with a notification badge. The item supports two modes: a **default mode** and a **dropdown mode**. On the **default mode**, a click on the icon will redirect you to the configured `url` or `route` attribute. On the **dropdown mode** a click on the icon will open a dropdown with a footer link to the configured `url` or `route`, and whose main content may be obtained from an external source when fetching data using an ajax request. The item supports periodically updates of the _badge_, the _badge color_, the _icon color_ and the _dropdown main content_ using an ajax request to another configurable `url` or `route`. The summary of the configuration options are the next ones:
+It's possible to place a notification icon in your **top navbar**. This item will be rendered as an icon with a notification badge. The item supports two modes: a **default mode** and a **dropdown mode**. On the **default mode**, a click on the icon will redirect you to the configured `url` or `route` attribute. On the **dropdown mode** a click on the icon will open a dropdown with a footer link to the configured `url` or `route`, and whose main content may be obtained from an external source when fetching data using an AJAX request. The item supports periodically updates of the _badge_, the _badge color_, the _icon color_ and the _dropdown main content_ using an AJAX request to another configurable `url` or `route`. The summary of the configuration options are the next ones:
 
 ```php
 [
-    'type'         => 'navbar-notification',
-    'id'           => 'my-notification',      // An ID attribute (required).
-    'icon'         => 'fas fa-bell',          // A font awesome icon (required).
-    'icon_color'   => 'warning',              // The initial icon color (optional).
-    'label'        => 0,                      // The initial label for the badge (optional).
-    'label_color'  => 'danger',               // The initial badge color (optional).
-    'url'          => 'notifications/show',   // The url to access all notifications/elements (required).
+    'type' => 'navbar-notification',
+    'id' => 'my-notification',                // An ID attribute (required).
+    'icon' => 'fas fa-bell',                  // A font awesome icon (required).
+    'icon_color' => 'warning',                // The initial icon color (optional).
+    'label' => 0,                             // The initial label for the badge (optional).
+    'label_color' => 'danger',                // The initial badge color (optional).
+    'url' => 'notifications/show',            // The url to access all notifications/elements (required).
     'topnav_right' => true,                   // Or "topnav => true" to place on the left (required).
-    'dropdown_mode'   => true,                // Enables the dropdown mode (optional).
+    'dropdown_mode' => true,                  // Enables the dropdown mode (optional).
     'dropdown_flabel' => 'All notifications', // The label for the dropdown footer link (optional).
-    'update_cfg'   => [
+    'update_cfg' => [
         'url' => 'notifications/get',         // The url to periodically fetch new data (optional).
         'period' => 30,                       // The update period for get new data (in seconds, optional).
     ],
@@ -166,13 +167,13 @@ As mentioned, you can also use the `route` attribute (including optional paramet
 
 ```php
 [
-    'type'       => 'navbar-notification',
-    'id'         => 'my-notification',
+    'type' => 'navbar-notification',
+    'id' => 'my-notification',
     ...
-    'route'      => 'notifications.show',
+    'route' => 'notifications.show',
     ...
     'update_cfg' => [
-        'route'  => ['notifications.get', ['param' => 'val']],
+        'route' => ['notifications.get', ['param' => 'val']],
         'period' => 30,
     ],
 ]
@@ -195,14 +196,14 @@ So, you may define a route and a controller to catch the requests to the configu
 // On the menu configuration...
 
 [
-    'type'         => 'navbar-notification',
-    'id'           => 'my-notification',
-    'icon'         => 'fas fa-bell',
-    'url'          => 'notifications/show',
+    'type' => 'navbar-notification',
+    'id' => 'my-notification',
+    'icon' => 'fas fa-bell',
+    'url' => 'notifications/show',
     'topnav_right' => true,
-    'dropdown_mode'   => true,
+    'dropdown_mode' => true,
     'dropdown_flabel' => 'All notifications',
-    'update_cfg'   => [
+    'update_cfg' => [
         'url' => 'notifications/get',
         'period' => 30,
     ],
@@ -275,10 +276,10 @@ public function getNotificationsData(Request $request)
     // Return the new notification data.
 
     return [
-        'label'       => count($notifications),
+        'label' => count($notifications),
         'label_color' => 'danger',
-        'icon_color'  => 'dark',
-        'dropdown'    => $dropdownHtml,
+        'icon_color' => 'dark',
+        'dropdown' => $dropdownHtml,
     ];
 }
 ```
@@ -289,14 +290,15 @@ The result would be like the one shown below:
 
 ## Navbar Darkmode Widget
 
-> **Important:** This item is only available for package versions `>= v3.7.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
+> [!Important]
+> This item is only available for package versions `>= v3.7.0` and `Laravel >= 7.x` (because the item is implemented with an underlying blade component).
 
 It's possible to place a dark mode widget in your **top navbar** to enable/disable dark mode on the layout using the following configuration of attributes:
 
 ```php
 [
-    'type'         => 'darkmode-widget',
-    'topnav_right' => true, // Or "topnav => true" to place on the left.
+    'type' => 'darkmode-widget',
+    'topnav_right' => true,     // Or "topnav => true" to place on the left.
 ]
 ```
 
@@ -412,4 +414,5 @@ class EventServiceProvider extends ServiceProvider
 }
 ```
 
-> **Note:** The previous example shows how to manually register listeners for the events, but alternatively you can create **Listeners Classes** for those events too. Read details on the [Laravel Events Documentation](https://laravel.com/docs/events).
+> [!Tip]
+> The previous example shows how to manually register listeners for the events, but alternatively you can create **Listeners Classes** for those events too (the actual Laravel's state of the art). Read details on the [Laravel Events Documentation](https://laravel.com/docs/events).
