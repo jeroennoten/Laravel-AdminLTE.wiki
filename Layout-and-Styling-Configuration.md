@@ -1,40 +1,51 @@
 The next set of configuration options enables you to change the layout and style of your admin panel.
 
+| Layout & Styling Configuration
+| ------------------------------
+| [Layout](#layout)
+| [Auth View Classes](#authentication-views-classes)
+| [Admin Panel Classes](#admin-panel-classes)
+| [Sidebar](#sidebar)
+| [Control Sidebar](#control-sidebar-right-sidebar)
+
 ## Layout
 
-It's possible to change the admin panel layout, you can use a top navigation (navbar) only layout, a boxed layout with sidebar, and also you can enable a fixed mode for the sidebar, the navbar or the footer.
+It's possible to change the admin panel layout, you can use a top navigation (navbar) only layout, a boxed layout with sidebar, or enable the fixed mode for the sidebar, the navbar or the footer.
 
-> **Important:** Currently, you cannot use a boxed layout with a fixed navbar or a fixed footer. Also, do not enable `layout_topnav` and `layout_boxed` at the same time. Anything else can be mixed together.
+> [!Caution]
+> Currently, you cannot use a **boxed layout** with a **fixed navbar** or a **fixed footer**. Also, do not enable `layout_topnav` and `layout_boxed` at the same time. Anything else can be mixed together.
 
 The following config options are available:
 
 - __`layout_topnav`__
 
-  Enables/Disables the top navigation only layout, this will remove the sidebar and put your links at the top navbar. Can't be used with `layout_boxed`.
+  Enables/Disables the top navigation only layout, this will remove the sidebar and put all your links at the top navbar. Can't be mixed with `layout_boxed`.
 
-  > **Note**: When enabling this configuration, the recommendation is to also tune the `classes_topnav_nav` configuration to add class `navbar-expand-md` or `navbar-expand-lg` instead of `navbar-expand`.
+> [!Tip]
+> When enabling `layout_topnav`, the recommendation is to also tune the `classes_topnav_nav` configuration to add the class `navbar-expand-md` or `navbar-expand-lg` instead of `navbar-expand`, in order to get a correct functionality of the hamburger button at low screen sizes.
 
 - __`layout_boxed`__
 
-  Enables/Disables the boxed layout that stretches width only to 1250px. Can't be used with `layout_topnav`.
+  Enables/Disables the boxed layout that stretches width only to 1250px. Can't be mixed with `layout_topnav`.
 
 - __`layout_fixed_sidebar`__
 
-  Enables/Disables the fixed sidebar mode. Can't be used with `layout_topnav`.
+  Enables/Disables the fixed mode for the sidebar. Can't be mixed with `layout_topnav`.
 
 - __`layout_fixed_navbar`__
 
-  Enables/Disables the fixed navbar (top navigation) mode, here you can set to `true` or an `array` for responsive usage. Can't be used with `layout_boxed`.
+  Enables/Disables the fixed mode for the navbar (top navigation), here you can use a value of `true` or an `array` for [responsive usage](#responsive-usage). Can't be mixed with `layout_boxed`.
 
 - __`layout_fixed_footer`__
 
-  Enables/Disables the fixed footer mode, here you can set `true` or an `array` for responsive usage. Can't be used with `layout_boxed`.
+  Enables/Disables the fixed mode for the footer, here you can use a value of `true` or an `array` for [responsive usage](#responsive-usage). Can't be mixed with `layout_boxed`.
 
 - __`layout_dark_mode`__
 
-  > **Important**: This configuration is only available for package versions >= `v3.6.0`.
-
   Enables/Disables the dark mode, set this option to the boolean `true` to enable the dark mode.
+
+> [!Important]
+> The `layout_dark_mode` configuration is only available for package version `v3.6.0` or greater.
 
 ### Responsive Usage
 
@@ -72,32 +83,34 @@ You can change the look and behavior of the authentication views (login, registe
 
 - __`classes_auth_card`__
 
-  Extra classes for the card box. Classes will be added to element `div.card`.
+  Extra classes for the card box. Classes will be added to the element `div.card`.
 
 - __`classes_auth_header`__
 
-  Extra classes for the card box header. Classes will be added to element `div.card-header`.
+  Extra classes for the card box header. Classes will be added to the element `div.card-header`.
 
 - __`classes_auth_body`__
 
-  Extra classes for the card box body. Classes will be added to element `div.card-body`.
+  Extra classes for the card box body. Classes will be added to the element `div.card-body`.
 
 - __`classes_auth_footer`__
 
-  Extra classes for the card box footer. Classes will be added to element `div.card-footer`.
+  Extra classes for the card box footer. Classes will be added to the element `div.card-footer`.
 
 - __`classes_auth_icon`__
 
-  Extra classes for the input icons (font awesome icons related to input fields).
+  Extra classes for the icons (Font Awesome icons) used on the input fields.
 
 - __`classes_auth_btn`__
 
   Extra classes for the submit buttons.
 
-The set of current default values and the look is the next one:
+#### Default Style
+
+The set of current default values and the rendered look is the next one:
 
 <img src="https://user-images.githubusercontent.com/63609705/115068034-105b5180-9ec8-11eb-8726-80a739615728.png"
-     alt="Default Login" width="200" align="right"/>
+    alt="Default Login" width="200" align="right"/>
 
 ```php
 'classes_auth_card' => 'card-outline card-primary',
@@ -110,10 +123,10 @@ The set of current default values and the look is the next one:
 
 However, you can customize the options as you want to get some particular themes, for example:
 
-__Dark Theme__
+#### Dark Theme Style
 
 <img src="https://user-images.githubusercontent.com/63609705/115068280-6f20cb00-9ec8-11eb-8c65-459071874e6c.png"
-     alt="Dark Login" width="200" align="right"/>
+    alt="Dark Login" width="200" align="right"/>
 
 A dark background with light buttons and icons.
 
@@ -126,10 +139,10 @@ A dark background with light buttons and icons.
 'classes_auth_btn' => 'btn-flat btn-light',
 ```
 
-__Lightblue Theme__
+#### Lightblue Theme Style
 
 <img src="https://user-images.githubusercontent.com/63609705/115068356-89f33f80-9ec8-11eb-849c-2ab80aeb22da.png"
-     alt="Lightblue Login" width="200" align="right"/>
+    alt="Lightblue Login" width="200" align="right"/>
 
 A lightblue header background with lightblue icons.
 
@@ -144,7 +157,7 @@ A lightblue header background with lightblue icons.
 
 ### Admin Panel Classes
 
-You can change the look and behavior of the admin panel, you can add extra classes to body, brand, sidebar, sidebar navigation, top navigation and top navigation container.
+You can change the look and behavior of the admin panel by adding extra classes to the body, brand, sidebar, sidebar navigation, top navigation and top navigation container.
 
 The following config options are available:
 
@@ -162,19 +175,19 @@ The following config options are available:
 
 - __`classes_content_header`__
 
-  Classes for the content header container. Classes will be added to the container of element `div.content-header`. If you left this empty, a default class `container` will be used when `layout_topnav` is used, otherwise `container-fluid` will be used as default.
+  Classes for the content header container. Classes will be added to the container of the element `div.content-header`. If you left this empty, a default class `container` will be used when `layout_topnav` is used, otherwise `container-fluid` will be used as default.
 
 - __`classes_content_wrapper`__
 
-  Classes for content wrapper container. Classes will be added to the container of element `div.content-wrapper`.
+  Classes for the content wrapper container. Classes will be added to the container of the element `div.content-wrapper`.
 
 - __`classes_content`__
 
-  Classes for the content container. Classes will be added to the container of element `div.content`. If you left this empty, a default class `container` will be used when `layout_topnav` is used, otherwise `container-fluid` will be used as default.
+  Classes for the content container. Classes will be added to the container of the element `div.content`. If you left this empty, a default class `container` will be used when `layout_topnav` is used, otherwise `container-fluid` will be used as default.
 
 - __`classes_sidebar`__
 
-  Extra classes for sidebar. Classes will be added to element `aside.main-sidebar`. There are some built-in classes you can use here to customize the sidebar theme:
+  Extra classes for sidebar. Classes will be added to the element `aside.main-sidebar`. There are some built-in classes you can use here to customize the sidebar theme:
 
   - __`sidebar-dark-<color>`__
   - __`sidebar-light-<color>`__
@@ -183,26 +196,27 @@ The following config options are available:
 
 - __`classes_sidebar_nav`__
 
-  Extra classes for the sidebar navigation. Classes will be added to element `ul.nav.nav-pills.nav-sidebar`. There are some built-in classes that you can use here:
+  Extra classes for the sidebar navigation. Classes will be added to the element `ul.nav.nav-pills.nav-sidebar`. There are some built-in classes that you can use here:
 
   - __`nav-child-indent`__ to indent the child items.
-  - __`nav-compact`__ to get a compact nav style.
-  - __`nav-flat`__ to get a flat nav style.
-  - __`nav-legacy`__ to get a legacy v2 nav style.
+  - __`nav-compact`__ to get a compact navigation style.
+  - __`nav-flat`__ to get a flat navigation style.
+  - __`nav-legacy`__ to get a legacy `v2` navigation style.
 
 - __`classes_topnav`__
 
-  Extra classes for the top navigation bar. Classes will be added to element `nav.main-header.navbar`. There are some built-in classes you can use here to customize the topnav theme:
+  Extra classes for the top navigation bar. Classes will be added to the element `nav.main-header.navbar`. There are some built-in classes you can use here to customize the topnav theme:
 
   - __`navbar-<color>`__
 
   Where `<color>` is an [AdminLTE available color](https://adminlte.io/themes/v3/pages/UI/general.html).
 
-  > **Note:** The recommendation is to combine the classes `navbar-<color>` with `navbar-dark` or `navbar-light`.
+> [!Tip]
+> The recommendation is to combine the classes `navbar-<color>` with `navbar-dark` or `navbar-light`.
 
 - __`classes_topnav_nav`__
 
-  Extra classes for the top navigation. Classes will be added to element `nav.main-header.navbar`. When enabling `layout_topnav` the recommendation is to use `navbar-expand-md` to get items auto collapsed into a menu button on low screen sizes. Otherwise, stay with `navbar-expand` class.
+  Extra classes for the top navigation. Classes will be added to the element `nav.main-header.navbar`. When enabling `layout_topnav` the recommendation is to use `navbar-expand-md` to get items auto collapsed into an hamburger button on low screen sizes. Otherwise, stay with `navbar-expand` class.
 
 - __`classes_topnav_container`__
 
@@ -216,21 +230,22 @@ The following configuration options are available:
 
 - __`sidebar_mini`__
 
-  Enables/Disables the collapsed mini sidebar mode. Use the `'lg'` token to enable the sidebar mini mode for desktop and bigger screens (>= 992px), use the `'md'` token to enable it for small tablet and bigger screens (>= 768px), use the `'xs'` token to always enable the sidebar mini mode, or disable the sidebar mini mode with a `null` value.
+  Enables/Disables the collapsed mini sidebar mode. You can use the `'lg'` token to enable the sidebar mini mode for desktop and bigger screens (>= 992px), use the `'md'` token to enable it for small tablet and bigger screens (>= 768px), use the `'xs'` token to always enable the sidebar mini mode, or disable the sidebar mini mode at all with a `null` value.
 
-  > **Important:** for package versions under or equal to `v3.6.0` you need to use `true` in replacement of the `'lg'` token. Also, `'xs'` token is only available for package versions greater than `v3.6.0`.
+> [!Important]
+> For package versions previous or equal to `v3.6.0` you need to use `true` in replacement of the `'lg'` token. Also, the `'xs'` token is only available for package versions greater than `v3.6.0`.
 
 - __`sidebar_collapse`__
 
-  Enables/Disables the collapsed mode by default. If you set this option to `true` the sidebar will start on the collapsed mode.
+  Enables/Disables the sidebar collapsed mode by default. If you set this option to `true` the sidebar will start on the collapsed mode.
 
 - __`sidebar_collapse_auto_size`__
 
-  Enables/Disables auto collapse of the sidebar by setting a minimum width bound to trigger the auto collapse. The accepted values are: `false` to disable the feature or an `integer` value representing the minimum width bound.
+  Enables/Disables auto collapse of the sidebar by setting a minimum width bound that will be used to trigger the collapsed mode when reaching this bound or a lower size. The accepted values are: `false` to disable the feature or a positive `integer` value representing the minimum width bound.
 
 - __`sidebar_collapse_remember`__
 
-  Enables/Disables the collapse remember script. If you set this option to `true` the state of the sidebar will be keep between page reloads.
+  Enables/Disables the collapsed remember script. If you set this option to `true` the state of the sidebar will be keep between page reloads.
 
 - __`sidebar_collapse_remember_no_transition`__
 
@@ -238,7 +253,7 @@ The following configuration options are available:
 
 - __`sidebar_scrollbar_theme`__
 
-  Changes the sidebar vertical scrollbar theme used when sidebar is on the fixed mode. Possible values are: `'os-theme-light'`, `'os-theme-dark'` or `'os-theme-none'` to hide the scrollbar.
+  Changes the sidebar vertical scrollbar theme used when the sidebar is on the fixed mode. Possible values are: `'os-theme-light'`, `'os-theme-dark'` or `'os-theme-none'` to hide the scrollbar.
 
 - __`sidebar_scrollbar_auto_hide`__
 
@@ -251,7 +266,7 @@ The following configuration options are available:
 
 - __`sidebar_nav_accordion`__
 
-  Enables/Disables the sidebar accordion navigation feature. When enabled, any open menu will be collapsed when expanding another one.
+  Enables/Disables the sidebar accordion navigation feature. When enabled, any already opened menu will be collapsed when expanding another one.
 
 - __`sidebar_nav_animation_speed`__
 
@@ -259,7 +274,7 @@ The following configuration options are available:
 
 ## Control Sidebar (Right Sidebar)
 
-Here you have the option to enable a right sidebar. When active, you can use the `@section('right-sidebar')` section to setup his content. The icon you configure will be displayed at the end of the top menu, and will show/hide the sidebar. The slide option will slide the sidebar over the content, while `false` will push the content without animation. You can also choose the sidebar theme (dark or light).
+Here you have the option to enable a right sidebar. When enabled, you can use the `@section('right-sidebar')` section to setup his content. The icon you configure will be displayed at the end of the top menu, and will show/hide the sidebar. The slide option will slide the sidebar over the content, while `false` will push the content without animation. You can also choose the sidebar theme (dark or light).
 
 The following configuration options are available:
 
@@ -269,7 +284,7 @@ The following configuration options are available:
 
 - __`right_sidebar_icon`__
 
-  Changes the icon for the right sidebar toggle button in the top navigation menu.
+  Changes the icon that will be used to toggle the right sidebar.
 
 - __`right_sidebar_theme`__
 
@@ -281,7 +296,7 @@ The following configuration options are available:
 
 - __`right_sidebar_push`__
 
-  Enables/Disables push the content instead of overlay for the right sidebar.
+  Enables/Disables pushing the content instead of overlaying for the right sidebar.
 
 - __`right_sidebar_scrollbar_theme`__
 
