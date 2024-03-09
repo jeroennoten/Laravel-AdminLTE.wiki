@@ -1,3 +1,6 @@
+> [!Important]
+> The **Tabbed IFrame mode** is only available from version `v3.7.0` of this package.
+
 At next you can see the list of configuration options for the **Tabbed IFrame Mode** that you will find on the package configuration file (`config/adminlte.php`). See [Usage/Tabbed IFrame Mode](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Usage#tabbed-iframe-mode) to known how to enable this mode.
 
 Option | Type | Default | Description
@@ -14,4 +17,5 @@ options.loading_screen | bool / number | `true` | Use a `bool` to enable/disable
 options.auto_show_new_tab | bool | `true` | Whether to automatically display a new opened tab
 options.use_navbar_items | bool | `true` | Whether to also open the top navbar menu items in tabs, instead of open only sidebar menu items
 
-> **Note**: Default values are used when the configuration option do not exists on the configuration file.
+> [!Note]
+> Default values are only used when the related configuration option do not exists in the configuration file.
