@@ -84,8 +84,8 @@ In order to override this default behavior, you can specify an `active` attribut
 
 ```php
 [
-    'text'   => 'Pages',
-    'url'    => 'pages',
+    'text' => 'Pages',
+    'url' => 'pages',
     'active' => ['pages', 'content', 'content*', 'regex:@^content/[0-9]+$@']
 ]
 ```
@@ -105,12 +105,12 @@ You may use the `can` attribute if you want to conditionally show a menu item. T
 [
     [
         'header' => 'BLOG',
-        'can'    => 'manage-blog',
+        'can' => 'manage-blog',
     ],
     [
         'text' => 'Add new post',
-        'url'  => 'admin/blog/new',
-        'can'  => ['add-blog-post', 'other-right'],
+        'url' => 'admin/blog/new',
+        'can' => ['add-blog-post', 'other-right'],
     ],
 ]
 ```
