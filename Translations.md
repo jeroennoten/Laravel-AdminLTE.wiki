@@ -1,14 +1,14 @@
-At the moment, English, German, French, Dutch, Portuguese, Spanish, Turkish among other translations are available out of the box. Just specify the `locale` configuration option in `config/app.php` file of your Laravel project. If you need to modify the texts or add support for other languages, you can publish the language files with the next command:
+At the moment, English, German, French, Dutch, Portuguese, Spanish, Turkish, and other translations are available out of the box. You just need to specify the `locale` configuration option in `config/app.php` file of your Laravel project. The translation files are published by default when installing this package, however if that's not the case, you can publish the language files with the next command:
 
 ```sh
 php artisan adminlte:install --only=translations
 ```
 
-Now, you are able to edit translations or add new languages in the `resources/lang/vendor/adminlte` folder.
+Now, you will able to edit the translations files or add support for new languages inside the `resources/lang/vendor/adminlte` folder, or `lang/vendor/adminlte` from Laravel `9.x` versions.
 
 ## Menu Translations
 
-The menu translations are enabled by default and allows you to use `lang` files for menu items translation.
+The menu translations are enabled by default and allows you to use the `lang` files for translating the text used on menu items.
 
 ### Configure Menu Item for Translation
 
@@ -19,23 +19,23 @@ Translation strings with parameters are supported using an array on the menu att
 ```php
 [
     // Example using a translation key.
-    'header' => 'account_settings_trans_key',
+    'header' => 'account_settings_key',
 ],
 [
     // Example using translation key with parameters.
-    'text' => ['profile_trans_key', ['name' => 'User']],
-    'url'  => 'admin/settings',
-    'icon' => 'user',
+    'text' => ['profile_key', ['name' => 'User']],
+    'url' => 'user/profile',
+    'icon' => 'fas fa-fw fa-user',
 ],
 ```
 
-### Lang Files
+### Setup Lang Files
 
-All the translation strings keys configured on the menu items must be added in the `menu.php` file of each locale needed. You need to declare a `key` for each one of the menu items you want to translate. The translations files are located at the `resources/lang/vendor/adminlte/` folder. At next, we show an example of the `resources/lang/vendor/adminlte/en/menu.php` language file for the previous sample of configuration:
+All the translation keys configured on the menu items must be added in the `menu.php` file of each locale that will be used. So, you will need to declare a `key` for each one of the menu items you want to translate. At next, we show an example of the `resources/lang/vendor/adminlte/en/menu.php` language file for the previous sample of configuration:
 
 ```php
 return [
-    'account_settings_trans_key'  => 'ACCOUNT SETTINGS',
-    'profile_trans_key'           => ':name Profile',
+    'account_settings_key' => 'ACCOUNT SETTINGS',
+    'profile_key' => ':name Profile',
 ];
 ```
