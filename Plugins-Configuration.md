@@ -1,23 +1,25 @@
 ## Plugins
 
-The `plugins` configuration lets you configure which additional plugins should be included on your blade views. Every plugin is represented with an array that can have the next attributes:
+The `plugins` configuration allows you to setup which additional plugins should be included into your blade views. Every plugin is represented with an array that can have the next attributes:
 
-- `active`: Boolean to enable/disable the plugin injection on every blade file. When configured to `false` you will need to include the plugin manually on your blade files using the directive `@section('plugins.PluginName', true)`.
+- `active`: Boolean to enable/disable the plugin injection on every blade file. When configured to `false` you will need to manually include the plugin on your blade files by using the directive `@section('plugins.PluginName', true)`.
 
-  > **Note:** From package version `v3.8.5` and over, when a plugin is `active` by default, you can disable the injection of the plugin on a particular blade file using the directive `@section('plugins.PluginName', false)`.
+> [!Tip]
+> From package version `v3.8.5` and over, when a plugin is `active` by default, you can disable the injection of the plugin on a particular blade file using the directive `@section('plugins.PluginName', false)`.
 
-- `files`: An array specifying the plugin files to be included. Each file should be described with another array that can have next properties:
+- `files`: An array specifying the plugin files to be included. Each file should be described with another array that can have the next properties:
 
   - `type`: The type of the file, values can be `'css'` or `'js'` strings.
-  - `location`: String with the path or uri of the file.
-  - `asset`: Boolean to indicate if the location should be output using the Laravel's [asset()](https://laravel.com/docs/helpers#method-asset) function.
+  - `location`: String with the path or url of the file.
+  - `asset`: Boolean to indicate if the location should be internally created by using the Laravel's [asset()](https://laravel.com/docs/helpers#method-asset) function.
   - `defer`: Boolean to indicate if [defer attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#attr-defer) should be added to the `script` file. Note this only works for `type='js'` files.
 
-The plugin **active** status and the **files** array (even empty) are required attributes for a plugin. The **files**, when added, need to have a **type** attribute (`'js'` or `'css'` string), an **asset** attribute (`true` or `false`) and also a **location** (`string`) specifying the path or uri of the file. When the **asset** attribute is set to `true`, the **location** will be output using the Laravel's `asset()` function.
+The plugin **active** status and the **files** array (even empty) are always required attributes for a plugin. The **files**, when added, need to have a **type** attribute (`'js'` or `'css'` string), an **asset** attribute (`true` or `false`) and also a **location** (`string`) specifying the path or url of the file. When the **asset** attribute is set to `true`, the **location** will be output using the Laravel's `asset()` helper function.
 
-> **Note:** for package versions greater than `v3.5.0`, the **asset** attribute is optional. There is no need to define it when you expect to setup it to the `false` value.
+> [!Note]
+> For package versions greater than `v3.5.0`, the **asset** attribute is optional. There is no need to define it when you expect to setup it to the `false` value.
 
-By default the [DataTables](https://datatables.net/), [Select2](https://select2.github.io/), [ChartJS](https://www.chartjs.org/), [Pace](http://github.hubspot.com/pace/docs/welcome/) and [SweetAlert2](https://sweetalert2.github.io/) plugins are configured out-of-the-box with `CDN` files but they are not active. You can activate them changing the `active` attribute to load it on every page, or instead add a `@section(...)` directive in some specific blade files to automatically inject their files. For example, to inject the **Datatables** plugin you can use the following code at the begin of your blade template:
+By default the [DataTables](https://datatables.net/), [Select2](https://select2.github.io/), [ChartJS](https://www.chartjs.org/), [Pace](http://github.hubspot.com/pace/docs/welcome/) and [SweetAlert2](https://sweetalert2.github.io/) plugins are configured out-of-the-box with `CDN` files but they are not active. You can activate them by changing the `active` attribute to load it on every page, or instead by adding a `@section(...)` directive in some specific blade file to automatically inject their files. For example, to inject the **Datatables** plugin you can use the following code at the begin of your blade template:
 
 ```blade
 @section('plugins.Datatables', true)
@@ -52,7 +54,7 @@ As an example, the current **Datatables** configuration for the package is:
 ],
 ```
 
-You can add new plugins extending the `plugins` configuration option, using the below structure as example:
+You can add new plugins by extending the `plugins` array configuration option, using the below structure as reference:
 
 ```php
 'plugins' => [
@@ -75,11 +77,11 @@ You can add new plugins extending the `plugins` configuration option, using the 
 ]
 ```
 
-The previous example will inject the new plugin on every blade file. The new plugin consists of a Javascript file available via CDN and a stylesheet that will be located using the `asset()` function. Usually, if you have not changed the Laravel `ASSET_URL` the `asset()` function will point to the `public` folder of your Laravel project.
+In the previous example, the plugin will be injected on every blade file. The new plugin consists of a Javascript file available via CDN and a stylesheet that will be located using the `asset()` function. Usually, if you haven't changed the Laravel `ASSET_URL` configuration, then the `asset()` function will point to the `public` folder of your Laravel project.
 
 ### Pace Plugin Configuration
 
-You can change the Pace plugin theme modifying the `css` file location when using the `CDN` injection.
+You can change the Pace plugin theme by modifying the `css` file location when using the `CDN` injection.
 
 ```php
 'location' => '//cdnjs.cloudflare.com/ajax/libs/pace/1.0.2/themes/{{color}}/pace-theme-{{theme}}.min.css',
@@ -90,7 +92,7 @@ You can change the Pace plugin theme modifying the `css` file location when usin
 
 ### Install a Plugin with the Artisan Command
 
-There is a set of predefined plugins that are part of the **AdminLTE** template and you can install using the [artisan command](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#the-adminlteplugins-command) provided by this package. You can view the list of available plugins using the next command:
+There is a set of predefined plugins that are part of the underlying **AdminLTE** template and that you can install using the [artisan command](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Artisan-Console-Commands#the-adminlteplugins-command) provided by this package. You can view the list of available plugins using the next command:
 
 ```sh
 php artisan adminlte:plugins
@@ -149,10 +151,10 @@ Status legends:
 +---------------+----------------------------------------------------------------------------------------+
 ```
 
-To install a plugin you need to use the **plugin key** listed on the above table, for example, to install **Tempus Dominus** you may execute the next command:
+To install one of these plugins locally, you need to use the **plugin key** listed in the above table, for example, to install **Tempus Dominus** you may execute the next command:
 
 ```sh
 php artisan adminlte:plugins install --plugin=tempusdominusBootstrap4
 ```
 
-All the plugins will be installed on the `public` folder of your Laravel project. Once they are installed, you need to setup they configuration as explained before in order to use the plugins on the blade files.
+All the plugins will be installed in the `public` folder of your Laravel project. Once they are installed, you need to setup their configuration as explained before in order to use the plugins on the blade files.
