@@ -1,40 +1,46 @@
-In this section we explain how to configure the menu items that will be available on your admin panel.
+In this section we'll explain how to configure the menu items that will be available on your admin panel.
 
-## Menu
+| Menu Configuration
+| ------------------
+| [Static Menu Config](#static-menu-config)
+| [Menu Filters](#menu-filters)
+| [Dynamic Menu Config](#dynamic-menu-config)
 
-You can specify the set of menu items to display in the left **sidebar** and/or the **top navbar**. A menu item representing a **link** should have a `text` attribute and an `url` (or `route`) attribute. Also, and optionally, you can use the `icon` attribute to specify an icon from [Font Awesome](https://fontawesome.com) for every menu item. A single string instead of an array represents a **header** in the sidebar, a **header** is used to group items under a label. However, a **header** may also be represented by an array containing the `header` attribute. There is also a `can` attribute that can be used as a filter with the Laravel's built in [Gate](https://laravel.com/docs/authorization#gates) functionality. Even more, you can create a nested menu using the `submenu` attribute. Also, there are other options and attributes available that will be explained later.
+## Static Menu Config
 
-Here is a basic example that will give you a quick overview of the menu configuration:
+You can specify (in a static way) the set of menu items to display in the left **sidebar** and/or the **top navbar**. A menu item representing a **link** should have a `text` attribute and an `url` (or `route`) attribute. Also, and optionally, you can use the `icon` attribute to specify an icon from [Font Awesome](https://fontawesome.com) for every menu item. A single string instead of an array represents a **header** in the sidebar, a **header** is used to group items under a label. However, a **header** may also be represented by an array containing the `header` attribute. There is also a `can` attribute that may be used as a filter with the Laravel's built in [Gate](https://laravel.com/docs/authorization#gates) functionality. Even more, you can create a nested menu using the `submenu` attribute. Also, there are other options and attributes available that will be explained later.
+
+Here is a basic example that will give you a quick overview of a menu configuration:
 
 ```php
 'menu' => [
     'MAIN NAVIGATION',
     [
         'text' => 'Blog',
-        'url'  => 'admin/blog',
+        'url' => 'admin/blog',
     ],
     [
         'text' => 'Pages',
-        'url'  => 'admin/pages',
+        'url' => 'admin/pages',
         'icon' => 'fas fa-fw fa-file',
     ],
     [
-        'text'   => 'Show my website',
-        'url'    => '/',
+        'text' => 'Show my website',
+        'url' => '/',
         'target' => '_blank',
     ],
     [
         'header' => 'ACCOUNT SETTINGS',
     ],
     [
-        'text'  => 'Profile',
+        'text' => 'Profile',
         'route' => 'admin.profile',
-        'icon'  => 'fas fa-fw fa-user',
+        'icon' => 'fas fa-fw fa-user',
     ],
     [
-        'text'  => 'Change Password',
+        'text' => 'Change Password',
         'route' => 'admin.password',
-        'icon'  => 'fas fa-fw fa-lock',
+        'icon' => 'fas fa-fw fa-lock',
     ],
 ],
 ```
@@ -64,7 +70,7 @@ Attribute                                   | Description
 [topnav_user](#the-topnav-topnav_right-and-topnav_user-attributes) | Bool to place the item in the user menu.
 [url](#the-url-attribute) | An URL path, normally used on link items.
 
-Now, we going to review all of these attributes with more detail:
+Now, we're going to review all of these attributes with more detail:
 
 #### The __`active`__ Attribute:
 
@@ -74,7 +80,7 @@ By default, a menu item is considered active if any of the following conditions 
 - The current path without the query parameters matches the `url` attribute.
 - If it has a submenu containing an active menu item.
 
-To override this default behavior, you can specify an `active` attribute containing an array with one or multiple URLs that will be used to search for a match. Even more, you can use asterisks and regular expressions on these URLs definitions in order to support some particular cases. To utilize a regex, you need to prefix your pattern with the `regex:` token and it will get evaluated automatically. The regex pattern will attempt to match the path of the URL returned by `request()->path()`, which returns the current URL without the domain name. At next, we can see an example that uses multiple URL definitions for the active state:
+In order to override this default behavior, you can specify an `active` attribute containing an array with one or multiple URLs that will be used to search for a match. Even more, you can use asterisks and regular expressions on these URLs definitions in order to support some particular cases. To utilize a regex, you need to prefix your pattern with the `regex:` token and it will get evaluated automatically. The regex pattern will attempt to match the path of the URL returned by `request()->path()`, which returns the current URL without the domain name. At next, we can see an example that uses multiple URL definitions for the active state:
 
 ```php
 [
@@ -109,7 +115,7 @@ You may use the `can` attribute if you want to conditionally show a menu item. T
 ]
 ```
 
-So, for the previous example the header will show only if the user has the `manage-blog` permission, and the link will show if the user has the `add-blog-post` or `other-right` permissions.
+So, for the previous example the header will show only if the user has the `manage-blog` permission, and the link will show if the user has the `add-blog-post` or the `other-right` permissions.
 
 #### The __`classes`__ Attribute:
 
@@ -117,8 +123,8 @@ This attribute provides a way to add custom classes to a particular menu item. T
 
 ```php
 [
-    'header'   => 'account_settings',
-    'classes'  => 'text-yellow text-bold text-center',
+    'header' => 'account_settings',
+    'classes' => 'text-yellow text-bold text-center',
 ]
 ```
 
@@ -126,10 +132,10 @@ Or you can highlight an important link item with something like this:
 
 ```php
 [
-    'text'     => 'Important Link',
-    'url'      => 'important/link',
-    'icon'     => 'fas fa-fw fa-exclamation-triangle',
-    'classes'  => 'text-danger text-uppercase',
+    'text' => 'Important Link',
+    'url' => 'important/link',
+    'icon' => 'fas fa-fw fa-exclamation-triangle',
+    'classes' => 'text-danger text-uppercase',
 ]
 ```
 
@@ -140,7 +146,7 @@ In order to add `data-*` attributes to your menu items, you can simply add an as
 ```php
 [
     'text' => 'New post',
-    'url'  => 'admin/blog/new',
+    'url' => 'admin/blog/new',
     'data' => [
         'test-one' => 'content-one',
         'test-two' => 'content-two',
@@ -165,7 +171,7 @@ This attribute is exclusive for header items, and the value is just his descript
 
 ```php
 [
-    'header'  => 'REPORTS',
+    'header' => 'REPORTS',
 ]
 ```
 
@@ -173,13 +179,13 @@ A header item can also be represented with a single string, for example `"REPORT
 
 #### The __`icon`__ and `icon_color` Attributes:
 
-This attribute is optional, and you will get an [open circle](https://fontawesome.com/icons/circle?style=regular&from=io) if you leave it out. The available icons that you can use are those from [Font Awesome](https://fontawesome.com/icons). Just specify the name of the icon and it will appear in front of your menu item. The `ìcon_color` attribute provides a way to setup an [AdminLTE color](https://adminlte.io/themes/v3/pages/UI/general.html) for the icon. Example:
+The `icon` attribute is optional, and you will get an [open circle](https://fontawesome.com/icons/circle?style=regular&from=io) if you leave it out. The available icons that you can use are those from [Font Awesome](https://fontawesome.com/icons). Just specify the name of the icon and it will appear in front of your menu item. The `ìcon_color` attribute provides a way to setup an [AdminLTE color](https://adminlte.io/themes/v3/pages/UI/general.html) for the icon. Example:
 
 ```php
 [
-    'text'       => 'profile',
-    'url'        => 'user/profile',
-    'icon'       => 'fas fa-fw fa-user',
+    'text' => 'profile',
+    'url' => 'user/profile',
+    'icon' => 'fas fa-fw fa-user',
     'icon_color' => 'primary',
 ]
 ```
@@ -190,9 +196,9 @@ This attribute is optional, and just provide a way to add an `id` to the element
 
 ```php
 [
-    'text'       => 'profile',
-    'url'        => 'user/profile',
-    'id'         => 'profile-id',
+    'text' => 'profile',
+    'url' => 'user/profile',
+    'id' => 'profile-id',
 ]
 ```
 
@@ -206,23 +212,23 @@ The `label` attribute provides a way to setup a right aligned [badge](https://ge
 
 ```php
 [
-    'text'        => 'pages',
-    'url'         => 'admin/pages',
-    'icon'        => 'far fa-fw fa-file',
-    'label'       => 4,
+    'text' => 'pages',
+    'url' => 'admin/pages',
+    'icon' => 'far fa-fw fa-file',
+    'label' => 4,
     'label_color' => 'success',
 ]
 ```
 
 #### The __`route`__ Attribute:
 
-You can use this attribute to assign a Laravel route name to a link item, if you choose to use this attribute, then don't combine it with the `url` attribute, for example:
+You can use this attribute to assign a Laravel route name to a link item, if you choose to use this attribute, then don't mix it with the `url` attribute, for example:
 
 ```php
 [
-    'text'  => 'Profile',
+    'text' => 'Profile',
     'route' => 'admin.profile',
-    'icon'  => 'fas fa-fw fa-user',
+    'icon' => 'fas fa-fw fa-user',
 ]
 ```
 
@@ -230,29 +236,31 @@ Even more, you can define a route with parameters using an array where the first
 
 ```php
 [
-    'text'  => 'Profile',
+    'text' => 'Profile',
     'route' => ['admin.profile', ['userID' => '673']],
-    'icon'  => 'fas fa-fw fa-user',
+    'icon' => 'fas fa-fw fa-user',
 ]
 ```
+
 #### The __`shift`__ Attribute:
 
-> **Important**: This attribute will be dropped on the future. So, you should favor the usage of the [classes attribute](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration#the-classes-attribute) instead.
+> [!Caution]
+> This attribute will be dropped on the future. So, you should favor the usage of the [classes attribute](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration#the-classes-attribute) instead.
 
 This attribute provides a way to inject classes into the list item for a given menu item. It's intended to allow the specification of custom margins on a submenu item to create an indented appearance. Example:
 
 ```php
 [
-    'text'    => 'Personnel Management',
+    'text' => 'Personnel Management',
     'submenu' => [
         [
-            'text'    => 'Invites',
-            'shift'   => 'ml-3',
+            'text' => 'Invites',
+            'shift' => 'ml-3',
             'submenu' => [
                 [
-                    'text'  => 'View Invites',
+                    'text' => 'View Invites',
                     'route' => 'invite.index',
-                    'icon'  => 'fas  fa-users',
+                    'icon' => 'fas  fa-users',
                     'shift' => 'ml-4',
                 ],
             ],
@@ -267,16 +275,16 @@ This attribute provides a way to create a menu item containing child items. With
 
 ```php
 [
-    'text'    => 'menu',
-    'icon'    => 'fas fa-fw fa-share',
+    'text' => 'menu',
+    'icon' => 'fas fa-fw fa-share',
     'submenu' => [
         [
             'text' => 'child 1',
-            'url'  => 'menu/child1',
+            'url' => 'menu/child1',
         ],
         [
             'text' => 'child 2',
-            'url'  => 'menu/child2',
+            'url' => 'menu/child2',
         ],
     ],
 ]
@@ -294,28 +302,29 @@ The value of this attribute is just the descriptive text for a menu item (except
 
 It's possible to add menu items to the top navigation while the sidebar is enabled, you need to set the `topnav` attribute to `true` for this feature. Also, you can set the `topnav_right` attribute for put the item on the right side of the topnav or set the `topnav_user` attribute to place the menu item in the user menu (above the user-body).
 
-> **Note:** when the top navigation layout is enabled, all menu items will appear in the top navigation.
+> [!Note]
+> When the top navigation layout is enabled, all menu items will appear in the top navigation.
 
 #### The __`url`__ Attribute:
 
-The value of this attribute should be the URL for a link item. You can use a full URL with the domain part or without it. Don't combine this attribute with the `route` attribute. Examples:
+The value of this attribute should be the URL for a link item. You can use a full URL with the domain part or without it. Don't mix this attribute with the `route` attribute. Examples:
 
 ```php
 [
     'text' => 'profile',
-    'url'  => 'http://my.domain.com/user/profile',
+    'url' => 'http://my.domain.com/user/profile',
     'icon' => 'fas fa-fw fa-user',
 ],
 [
     'text' => 'change_password',
-    'url'  => 'admin/settings',
+    'url' => 'admin/settings',
     'icon' => 'fas fa-fw fa-lock',
 ],
 ```
 
-## Custom Menu Filters
+## Menu Filters
 
-You can set the filters you want to include for rendering the menu using the `filters` configuration of the config file. You can add your own filters to this array after you've created them. You can comment out the `GateFilter` if you don't want to use Laravel's built in Gate functionality. The current default set of menu filters is:
+You can set the filters you want to include for rendering the menu using the `filters` configuration of the config file. You can also add your own custom filters to this array after you've created them. You can comment out the `GateFilter` if you don't want to use Laravel's built in Gate functionality. The current default set of menu filters is:
 
 ```php
 'filters' => [
@@ -329,9 +338,10 @@ You can set the filters you want to include for rendering the menu using the `fi
 ],
 ```
 
-If you need to use a custom menu filter, you can add your own menu filters to the previous array. This can be useful, for example, when you are using a third-party package for authorization (instead of the Laravel's Gate functionality).
+If you need to use a custom menu filter, you can add your own menu filter to the previous array. This can be useful, for example, when you are using a third-party package for authorization (instead of the Laravel's Gate functionality). In order to provide more details, we are going to show an example of how you can configure the [Laratrust Package](https://laratrust.santigarcor.me/). Start by creating your custom filter implementation:
 
-In order to provide more details, we going to show an example of how you can configure the [Laratrust Package](https://laratrust.santigarcor.me/). Start by creating your custom filter implementation:
+> [!Important]
+> Your custom filter needs to implement the `FilterInterface` provided by this package.
 
 ```php
 <?php
@@ -368,9 +378,9 @@ And then add the following configuration to the `config/adminlte.php` file:
 ]
 ```
 
-## Menu Configuration at Runtime
+## Dynamic Menu Config
 
-It is also possible to configure the menu at runtime, for example in the boot method of any service provider or from a controller. You can add new menu items at the end of the menu, before or after a specific menu item, and also inside a menu item as a submenu item. You can use this feature if your menu is not static, for example when it depends on your database or the locale configuration.
+It is also possible to configure the menu dynamically at runtime, for example in the boot method of any service provider or from a controller. You can add new menu items at the end of the menu, before or after a specific menu item, and also inside a menu item as a submenu item. You can use this feature when your menu is not created statically, for example when it depends on your database or the locale configuration.
 
 It is also possible to combine both approaches, a static configured menu with dynamics modifications. The menu will simply be concatenated and the order of the service providers will determine the order in the menu.
 
@@ -400,18 +410,18 @@ The available menu builder methods are:
 
   Checks if a specific menu item exists, searched by the `key` attribute.
 
-On the next example we going to give a basic overview of how to use the methods. First, we add a `key` attribute to a particular menu item.
+In the next example we give a basic overview of how to use the methods. First, we add a `key` attribute to a particular menu item.
 
 ```php
 [
-    'key'  => 'pages',
+    'key' => 'pages',
     'text' => 'Pages',
-    'url'  => 'admin/pages',
+    'url' => 'admin/pages',
     'icon' => 'far fa-fw fa-file',
 ],
 ```
 
-Then, we going to add the next menu items.
+Then, we're going add the next menu items.
 
 1. `Account Settings` after `Pages`
 2. `Notifications` inside `Account Settings`
@@ -441,9 +451,9 @@ $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
 });
 ```
 
-The event-based approach is used to make sure that the code that builds the menu runs only when the admin panel is actually displayed, and not on every request.
+The event-based approach is used to make sure that the code that builds the menu runs only when the admin panel is actually displayed, and not on every request (for example on AJAX calls to the server).
 
-### Config on Event Service Provider
+### Config at the Event Service Provider
 
 To configure the menu at runtime on the Laravel `app/Providers/EventServiceProdider.php`, just register a handler or callback for the `BuildingMenu` event. For example, in the `boot()` method:
 
