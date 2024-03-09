@@ -204,7 +204,7 @@ This attribute is optional, and just provide a way to add an `id` to the element
 
 #### The __`key`__ Attribute:
 
-In order to place an item dynamically you can use the `key` attribute, with this attribute you set an unique identifier for the item. Then, you can use this identifier later to add new items before or after the item represented by this `key` identifier. For more details, checkout the section [Menu Configuration at Runtime](#menu-configuration-at-runtime).
+In order to place an item dynamically you can use the `key` attribute, with this attribute you set an unique identifier for the item. Then, you can use this identifier later to add new items before or after the item represented by this `key` identifier. For more details, checkout the section [Dynamic Menu Config](#dynamic-menu-config).
 
 #### The __`label`__ and `label_color` Attributes:
 
@@ -454,6 +454,9 @@ $events->listen(BuildingMenu::class, function (BuildingMenu $event) {
 The event-based approach is used to make sure that the code that builds the menu runs only when the admin panel is actually displayed, and not on every request (for example on AJAX calls to the server).
 
 ### Config at the Event Service Provider
+
+> [!Important]
+> The next examples are somehow obsolete for the current Laravel state of art. In the newest version of Laravel you usually will define a `Listener` for the `BuildingMenu` event as explained in the [Laravel's Events Documentation](https://laravel.com/docs/events#registering-events-and-listeners). However, the code may still be used as reference.
 
 To configure the menu at runtime on the Laravel `app/Providers/EventServiceProdider.php`, just register a handler or callback for the `BuildingMenu` event. For example, in the `boot()` method:
 
