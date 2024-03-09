@@ -75,9 +75,7 @@ __Examples:__
 
   The element will be fixed for mobile (<= 767.99px) and extra large desktops (>= 1200px) but not for a small tablet and normal desktop (>= 768px & <= 1199.99px)
 
-## Classes
-
-### Authentication Views Classes
+## Authentication Views Classes
 
 You can change the look and behavior of the authentication views (login, register, email verification, etc). The following config options are available:
 
@@ -105,7 +103,7 @@ You can change the look and behavior of the authentication views (login, registe
 
   Extra classes for the submit buttons.
 
-#### Default Style
+### Default Style
 
 The set of current default values and the rendered look is the next one:
 
@@ -123,7 +121,7 @@ The set of current default values and the rendered look is the next one:
 
 However, you can customize the options as you want to get some particular themes, for example:
 
-#### Dark Theme Style
+### Dark Theme Style
 
 <img src="https://user-images.githubusercontent.com/63609705/115068280-6f20cb00-9ec8-11eb-8c65-459071874e6c.png"
     alt="Dark Login" width="200" align="right"/>
@@ -139,7 +137,7 @@ A dark background with light buttons and icons.
 'classes_auth_btn' => 'btn-flat btn-light',
 ```
 
-#### Lightblue Theme Style
+### Lightblue Theme Style
 
 <img src="https://user-images.githubusercontent.com/63609705/115068356-89f33f80-9ec8-11eb-849c-2ab80aeb22da.png"
     alt="Lightblue Login" width="200" align="right"/>
@@ -155,7 +153,7 @@ A lightblue header background with lightblue icons.
 'classes_auth_btn' => 'btn-flat btn-primary',
 ```
 
-### Admin Panel Classes
+## Admin Panel Classes
 
 You can change the look and behavior of the admin panel by adding extra classes to the body, brand, sidebar, sidebar navigation, top navigation and top navigation container.
 
