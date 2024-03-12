@@ -35,13 +35,13 @@ You should note that all the others components that extends from this one will h
 
 # Button
 
-Represents an `AdminLTE` styled button. The following attributes are available:
+This component represents an `AdminLTE` styled button. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 icon | A `fontawesome` icon for the button | string | `null` | no
 label | The visible label (text) for the button | string | `null` | no
-theme | The `AdminLTE` button style theme: primary, info, danger, etc. | string | `'default'` | no
+theme | The `AdminLTE` button style theme: primary, info, success, warning, danger, etc. | string | `'default'` | no
 type | The button type (`button`, `submit` or `reset`) | string | `'button'` | no
 
 Any other attribute you define will be directly inserted into the underlying `button` tag. You can, for example, define a `class`, `onclick`, `title` or any other attribute you may need.
@@ -49,13 +49,13 @@ Any other attribute you define will be directly inserted into the underlying `bu
 ### Examples
 
 ```blade
-{{-- Minimal --}}
+{{-- Button with minimal setup --}}
 <x-adminlte-button label="Button"/>
 
-{{-- Disabled --}}
+{{-- A disabled button --}}
 <x-adminlte-button label="Disabled" theme="dark" disabled/>
 
-{{-- Themes + icons --}}
+{{-- Button with themes and icons --}}
 <x-adminlte-button label="Primary" theme="primary" icon="fas fa-key"/>
 <x-adminlte-button label="Secondary" theme="secondary" icon="fas fa-hashtag"/>
 <x-adminlte-button label="Info" theme="info" icon="fas fa-info-circle"/>
@@ -64,15 +64,17 @@ Any other attribute you define will be directly inserted into the underlying `bu
 <x-adminlte-button label="Success" theme="success" icon="fas fa-thumbs-up"/>
 <x-adminlte-button label="Dark" theme="dark" icon="fas fa-adjust"/>
 
-{{-- Types --}}
+{{-- Button with types --}}
 <x-adminlte-button class="btn-flat" type="submit" label="Submit" theme="success" icon="fas fa-lg fa-save"/>
 <x-adminlte-button class="btn-lg" type="reset" label="Reset" theme="outline-danger" icon="fas fa-lg fa-trash"/>
 <x-adminlte-button class="btn-sm bg-gradient-info" type="button" label="Help" icon="fas fa-lg fa-question"/>
 
-{{-- Icons Only --}}
+{{-- Icons only buttons --}}
 <x-adminlte-button theme="primary" icon="fab fa-fw fa-lg fa-facebook-f"/>
 <x-adminlte-button theme="info" icon="fab fa-fw fa-lg fa-twitter"/>
 ```
+
+At next you can check how the previous set of defined buttons are rendered:
 
 ![Button Component](https://user-images.githubusercontent.com/63609705/97652882-3d14cd00-1a3e-11eb-9fa1-90519ce6a3f2.png)
 
