@@ -80,13 +80,14 @@ At next you can check how the previous set of defined buttons are rendered:
 
 # Input
 
-Represents an input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on an `input` html element without any problem. The component also defines next additional attributes:
+This component represents an input element, and extends from the base [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to setup any other attribute you generally use on an `input` html element without any problem. The component also defines the next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
-enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+enable-old-support | Enable the auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 ### Examples
 
@@ -97,7 +98,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
 {{-- Email type --}}
 <x-adminlte-input name="iMail" type="email" placeholder="mail@example.com"/>
 
-{{-- With label, invalid feedback disabled and form group class --}}
+{{-- With label, invalid feedback disabled, and form group class --}}
 <div class="row">
     <x-adminlte-input name="iLabel" label="Label" placeholder="placeholder"
         fgroup-class="col-md-6" disable-feedback/>
@@ -112,7 +113,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-input>
 
-{{-- With append slot, number type and sm size --}}
+{{-- With append slot, number type, and sm size --}}
 <x-adminlte-input name="iNum" label="Number" placeholder="number" type="number"
     igroup-size="sm" min=1 max=10>
     <x-slot name="appendSlot">
@@ -122,7 +123,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-input>
 
-{{-- With a link on the bottom slot and old support enabled --}}
+{{-- With a link on the bottom slot, and old support enabled --}}
 <x-adminlte-input name="iPostalCode" label="Postal Code" placeholder="postal code"
     enable-old-support>
     <x-slot name="prependSlot">
@@ -149,7 +150,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-input>
 
-{{-- With multiple slots and lg size --}}
+{{-- With multiple slots, and lg size --}}
 <x-adminlte-input name="iSearch" label="Search" placeholder="search" igroup-size="lg">
     <x-slot name="appendSlot">
         <x-adminlte-button theme="outline-danger" label="Go!"/>
@@ -161,6 +162,8 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-input>
 ```
+
+Use the next image as reference to check how every input example is rendered. Please, note in the image the inputs were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Input Component](https://user-images.githubusercontent.com/63609705/151097682-92e4e286-1d7f-479b-b36f-3c4483405f4c.png)
 
