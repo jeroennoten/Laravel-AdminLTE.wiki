@@ -420,18 +420,23 @@ Use the next image as reference to check how every example is rendered. Please, 
 
 # Select2
 
-> **Important:** This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first setup these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
+> [!Important]
+> This component requires the [select2](https://select2.org/) and [select2-bootstrap4-theme](https://github.com/ttskch/select2-bootstrap4-theme) plugins, so be sure to first setup these plugins on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). Both plugins can be installed locally using `php artisan adminlte:plugins install --plugin=select2` command, after that you will need to include the plugins files on the configuration file.
 
-Represents a **select2** option selector. The plugin includes features like option search and placeholder. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
+This component represents a **select2** option selector and includes features like option search and placeholder. The component extends from the base [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
-config | Array with the plugin configuration parameters | array | `[]` | no
-enable-old-support | Enable auto retrievement and selecting the submitted value in case of validation errors | any | `null` | no
+config | Array with the `select2` plugin configuration parameters | array | `[]` | no
+enable-old-support | Enable the auto retrievement and selection of the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own. The available configuration are those explained on the [plugin documentation](https://select2.org/configuration/options-api). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the [data-* attributes](https://select2.org/configuration/data-attributes) to configure the plugin.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://select2.org/programmatic-control/methods#destroying-the-select2-control) method first.
+The available plugin configuration options are those explained on the [plugin documentation](https://select2.org/configuration/options-api). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the [data-* attributes](https://select2.org/configuration/data-attributes) to configure the plugin.
+
+> [!Note]
+> You may also configure the plugin from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://select2.org/programmatic-control/methods#destroying-the-select2-control) method first.
 
 ### Examples
 
@@ -449,7 +454,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     <option>Option 2</option>
 </x-adminlte-select2>
 
-{{-- With prepend slot, label and data-placeholder config --}}
+{{-- With prepend slot, label, and data-placeholder config --}}
 <x-adminlte-select2 name="sel2Vehicle" label="Vehicle" label-class="text-lightblue"
     igroup-size="lg" data-placeholder="Select an option...">
     <x-slot name="prependSlot">
@@ -462,7 +467,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     <option>Vehicle 2</option>
 </x-adminlte-select2>
 
-{{-- With multiple slots, and plugin config parameter --}}
+{{-- With multiple slots, and plugin config parameters --}}
 @php
     $config = [
         "placeholder" => "Select multiple options...",
@@ -486,6 +491,8 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     <option>Maths</option>
 </x-adminlte-select2>
 ```
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the selection fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Select2 Component](https://user-images.githubusercontent.com/63609705/95937725-ca092680-0dae-11eb-9650-a083435a150d.png)
 
@@ -526,7 +533,7 @@ After installed, you can use the next plugin configuration as a reference:
 ],
 ```
 
-Finally, you need to use the `@section('plugins.Select2', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.Select2', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
 
 # Textarea
 
