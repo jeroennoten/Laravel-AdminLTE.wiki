@@ -537,13 +537,14 @@ Finally, you need to use the `@section('plugins.Select2', true)` sentence on the
 
 # Textarea
 
-Represents a textarea element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `textarea` html element without any problem. The component also defines next additional attributes:
+This component represents a `textarea` element and extends from the base [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `textarea` html element without any problem. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
-enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
+enable-old-support | Enable the auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 ### Examples
 
@@ -556,7 +557,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam quis nibh massa.
 </x-adminlte-textarea>
 
-{{-- With prepend slot, sm size and label --}}
+{{-- With prepend slot, sm size, and label --}}
 <x-adminlte-textarea name="taDesc" label="Description" rows=5 label-class="text-warning"
     igroup-size="sm" placeholder="Insert description...">
     <x-slot name="prependSlot">
@@ -566,7 +567,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-textarea>
 
-{{-- With slots, sm size and feedback disabled --}}
+{{-- With slots, sm size, and feedback disabled --}}
 <x-adminlte-textarea name="taMsg" label="Message" rows=5 igroup-size="sm"
     label-class="text-primary" placeholder="Write your message..." disable-feedback>
     <x-slot name="prependSlot">
@@ -579,5 +580,7 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     </x-slot>
 </x-adminlte-textarea>
 ```
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the textarea fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Textarea Component](https://user-images.githubusercontent.com/63609705/95766306-72bd6600-0c89-11eb-9357-8f01e36dd211.png)
