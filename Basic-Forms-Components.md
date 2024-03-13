@@ -252,9 +252,10 @@ Finally, you need to use the `@section('plugins.BsCustomFileInput', true)` sente
 
 # Options
 
-> **Important:** This component is only available from package version `>= 3.7.0`.
+> [!Important]
+> This component is only available from package version `>= 3.7.0`.
 
-Represents a set of option tags. It can be used with [Select](#select), [Select2](#select2) or [SelectBs](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components#selectbs) components. The following attributes are available:
+This component represents a set of option tags. It can be used with [Select](#select), [Select2](#select2) or [SelectBs](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components#selectbs) components. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -277,7 +278,7 @@ The intention of the `empty-option` attribute is to represent a selectable optio
         disabled="1" placeholder="Select an option..."/>
 ```
 
-will be rendered as:
+They will be rendered as:
 
 ```blade
 {{-- Options with empty option --}}
@@ -354,6 +355,8 @@ will be rendered as:
     <x-adminlte-options :options="['News', 'Sports', 'Science', 'Games']"/>
 </x-adminlte-select-bs>
 ```
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the selections fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Options Component](https://user-images.githubusercontent.com/63609705/130327357-32a6acfb-12a0-498d-85b2-e800c1fd1004.png)
 
