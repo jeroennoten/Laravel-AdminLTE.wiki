@@ -169,18 +169,20 @@ Use the next image as reference to check how every input example is rendered. Pl
 
 # InputFile
 
-> **Important:** This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input) plugin, so be sure to first setup it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
+> [!Important]
+> This component requires the [bs-custom-file-input](https://github.com/Johann-S/bs-custom-file-input) plugin, so be sure to first setup it on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bsCustomFileInput` command.
 
-Represents a file input element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
+This component represents a file input element. This component extends from the base [Input Group Component](#input-group-component), so all the attributes from it will be inherited. The component also defines the next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 legend | A legend to replace the default `Browse` text | string | `null` | no
 placeholder | The placeholder for the input file box | string | `''` | no
 
-> **Note:** The `enable-old-support` attribute is not supported here, due to security reasons related to file inputs.
+> [!Note]
+> Please, note the `enable-old-support` attribute is not supported here, due to security reasons related to the file inputs fields.
 
-All other attributes you define will be inserted directly on the underlying `input[type='file']` element, so you can use the standard attributes too (like `accept` or `multiple`).
+All other attributes you define on the component will be inserted directly on the underlying `input[type='file']` element, so you can use the standard attributes too (like `accept` or `multiple`).
 
 ### Examples
 
@@ -188,7 +190,7 @@ All other attributes you define will be inserted directly on the underlying `inp
 {{-- Minimal --}}
 <x-adminlte-input-file name="ifMin"/>
 
-{{-- Placeholder, sm size and prepend icon --}}
+{{-- Placeholder, sm size, and prepend icon --}}
 <x-adminlte-input-file name="ifPholder" igroup-size="sm" placeholder="Choose a file...">
     <x-slot name="prependSlot">
         <div class="input-group-text bg-lightblue">
@@ -215,6 +217,8 @@ All other attributes you define will be inserted directly on the underlying `inp
 </x-adminlte-input-file>
 ```
 
+Use the next image as reference to check how every input example is rendered. Please, note in the image the inputs were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Input File Component](https://user-images.githubusercontent.com/63609705/95765070-b2834e00-0c87-11eb-8942-8df453488ae2.png)
 
 ### Required Plugin Configuration
@@ -225,7 +229,7 @@ To use this component you need to install and enable the required [bs-custom-fil
 php artisan adminlte:plugins install --plugin=bsCustomFileInput
 ```
 
-After installed, you can use the next plugin configuration as a reference:
+After installed, you can use the next plugin configuration inside the `config/adminlte.php` file as a reference:
 
 ```php
 'plugins' => [
@@ -244,7 +248,7 @@ After installed, you can use the next plugin configuration as a reference:
 ],
 ```
 
-Finally, you need to use the `@section('plugins.BsCustomFileInput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.BsCustomFileInput', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
 
 # Options
 
