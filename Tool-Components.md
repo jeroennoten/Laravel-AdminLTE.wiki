@@ -6,9 +6,10 @@ These components are classified under the **Tool** category. At next you can see
 
 # Datatables
 
-> **Important:** This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that enable data export, so you can avoid its installation if you won't use they. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provided later.
+> [!Important]
+> This component requires the [Datatables](https://datatables.net/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration#plugins). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins` command. The `datatablesPlugins` provides the files for the tool buttons that are used for the data export feature, so you can avoid its installation if you won't use them. After installing the plugins, you will need to include the related plugins files on the configuration file, example of this configuration will be provided later.
 
-Represents a **Datatables** table. The component defines the next set of attributes:
+This component represents a wrapper around the well known **Datatables** plugin. The component defines the next set of attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -23,10 +24,10 @@ hoverable | When enabled, a hover effect will be available for the table rows | 
 id | The table identification (`id`) attribute | string | - | **yes**
 striped | When enabled, a striped effect will be available for the table rows | any | `null` | no
 theme | The table theme (light, dark, primary, secondary, info, warning or danger) | string | `null` | no
-with-buttons | When enabled, a set of tool buttons for export the table will be available | any | `null` | no
+with-buttons | When enabled, a set of tool buttons for exporting the data of the table will be available | any | `null` | no
 with-footer | Enables a footer with header cells. The footer can be fully customized using the [footerCallback](https://datatables.net/reference/option/footerCallback) option | any | `null` | no
 
-The available configuration for the `config` attribute are those explained on the [plugin documentation](https://datatables.net/reference/option/). You can define each `header` of the `heads` attribute with an inner array, the next properties are available:
+The available options for the `config` attribute are those explained on the [plugin documentation](https://datatables.net/reference/option/). You can define each `header` of the `heads` attribute with an inner array, the next properties are available:
 
 - `label`: for the column title.
 - `width`: to define the column width percentage.
@@ -35,7 +36,8 @@ The available configuration for the `config` attribute are those explained on th
 
 All other extra attributes you define will be inserted directly on the underlying `table` element.
 
-> **Note**: You can always make all the plugin configuration from `Javascript/jQuery` using the `id` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://datatables.net/reference/api/destroy()) method first.
+> [!Note]
+> You can always do all the plugin configuration from `Javascript/jQuery` using the `id` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://datatables.net/reference/api/destroy()) method first.
 
 ### Examples
 
@@ -86,10 +88,12 @@ $config = [
     striped hoverable bordered compressed/>
 ```
 
-> **Important:** Please note the differences between the previous two examples, on the first one the rows and cells are manually constructed using loops over they available dataset. On the second example, the dataset is passed directly to the underlying plugin using the `$config['data']` property. You can't mix both strategies, use one or another.
+> [!Important]
+> Please, note the differences between the previous two examples, on the first one the rows and cells were manually constructed using loops over they available dataset. On the second example, the dataset is passed directly to the underlying plugin using the `$config['data']` property. You can't mix both strategies, use one or another.
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the tables were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them. This same consideration is valid for all the other examples below.
 
 ![Datatables Component Example 1](https://user-images.githubusercontent.com/63609705/102668476-c6a56900-416a-11eb-8fcb-4026e69935bb.png)
-
 
 ```blade
 {{-- Themes --}}
@@ -126,15 +130,19 @@ $config["lengthMenu"] = [ 10, 50, 100, 500];
 
 ![Datatables Component Example 3](https://user-images.githubusercontent.com/63609705/102668501-d1f89480-416a-11eb-88bd-5434e6d0ce9c.png)
 
-> **NOTE:** On all the previous examples all the datatables where wrapped inside a `<div class="col-md-6 mb-5"></div>` element.
+### Required Plugin Configuration
 
-### Datatables Plugin Configuration
+To use this component you need to install and enable the required **Datatables** plugins. You can install the plugins locally using the next command:
 
-The plugin configuration to use datatables without the set of `export` buttons may look like this:
+```sh
+php artisan adminlte:plugins install --plugin=datatables --plugin=datatablesPlugins
+```
+
+Then, the plugin configuration to use `Datatables` without the set of `export` buttons may look like this:
 
 ```php
 'Datatables' => [
-    'active' => true,
+    'active' => false,
     'files' => [
         [
             'type' => 'js',
@@ -155,11 +163,11 @@ The plugin configuration to use datatables without the set of `export` buttons m
 ],
 ```
 
-To use the export buttons (`with-buttons` attribute), you will need also next configuration:
+To use the export buttons (refer to `with-buttons` attribute), you will need also next configuration:
 
 ```php
 'DatatablesPlugins' => [
-    'active' => true,
+    'active' => false,
     'files' => [
         [
             'type' => 'js',
@@ -205,11 +213,11 @@ To use the export buttons (`with-buttons` attribute), you will need also next co
 ],
 ```
 
-Note you can setup the `active` attribute to `false` and use the `@section('plugins.Datatables', true)` and the `@section('plugins.DatatablesPlugin', true)` sentences on the blade file where you expect to use the component.
+Finally, you need to use the `@section('plugins.Datatables', true)` and/or `@section('plugins.DatatablesPlugin', true)` sentences on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
 
 # Modal
 
-Represents an `AdminLTE` modal notification. The following attributes are available:
+This component represents an `AdminLTE` modal notification. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -219,13 +227,13 @@ id | The modal `id` attribute, used to target the modal and show it | string | -
 scrollable | Enables a scrollable modal. Use this when the modal content is large | any | `null` | no
 size | The modal size (`sm`, `lg` or `xl`). | string | `null` | no
 static-backdrop | Enables a static backdrop. The modal will not close when clicking outside it | any | `null` | no
-theme | The modal theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal | string | `null` | no
+theme | The modal theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal | string | `null` | no
 title | The title for the modal header | string | `null` | no
 v-centered | Enables a vertically centered modal | any | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.modal` element. You can, for example, define a `class`, `onclick`, or any other attribute you may need.
+Any other attribute you define will be directly inserted into the underlying `div.modal` element. For example, you may define a `class`, `onclick`, or any other attribute you may need.
 
-The modal also define the next extra **slot** (the main slot is used for the modal body content):
+The modal also defines the next extra **slot** (the main slot is used for the modal body content):
 - **footerSlot**: Use this slot to customize the modal footer.
 
 ### Examples
