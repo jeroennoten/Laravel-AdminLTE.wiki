@@ -356,19 +356,20 @@ They will be rendered as:
 </x-adminlte-select-bs>
 ```
 
-Use the next image as reference to check how every example is rendered. Please, note in the image the selections fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+Use the next image as reference to check how every example is rendered. Please, note in the image the selection fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Options Component](https://user-images.githubusercontent.com/63609705/130327357-32a6acfb-12a0-498d-85b2-e800c1fd1004.png)
 
 # Select
 
-Represents an option selection element. This component extends from the [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `select` html element without any problem. The component also defines next additional attributes:
+This component represents an option selection element, and extends from the base [Input Group Component](#input-group-component), so all the attributes from it will be inherited. Even more, you are able to set any attribute you usually will use on a `select` html element without any problem. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
-enable-old-support | Enable auto retrievement and selecting the submitted value in case of validation errors | any | `null` | no
+enable-old-support | Enable the auto retrievement and selection of the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `>= 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
 ### Examples
 
@@ -412,6 +413,8 @@ Note the `enable-old-support` is only available for package version `>= 3.7.2` a
     <option>Guest</option>
 </x-adminlte-select>
 ```
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the selection fields were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Select Component](https://user-images.githubusercontent.com/63609705/95765825-c4192580-0c88-11eb-8359-7cf64fbe3e3d.png)
 
