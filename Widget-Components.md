@@ -126,7 +126,7 @@ Use the next image as reference to check how every example is rendered. Please, 
 
 # Card
 
-Represents an `AdminLTE` card box. The following attributes are available:
+This component represents an `AdminLTE` card box. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -142,9 +142,10 @@ theme | The card theme: light, dark, primary, secondary, info, success, warning,
 theme-mode | The theme mode (`full` or `outline`) | string | `null` | no
 title | The title for the card header | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.card` element. You can, for example, define extra classes using `class`, or use `onclick`, `id` or any other attribute you may need.
+Any other attribute you define will be directly inserted into the underlying `div.card` element. So, for example, you can define extra classes on the card by using `class`, or use `onclick`, `id` or any other attribute you may need.
 
 ### Slots
+
 - **toolsSlot**: Use this slot to add extra elements on the card header (only from `v3.8.1`).
 - **footerSlot**: Use this slot to fill the card footer (only from `v3.8.1`).
 
@@ -205,13 +206,13 @@ Any other attribute you define will be directly inserted into the underlying `di
 </x-adminlte-card>
 ```
 
-> **NOTE:** On the examples all the cards where wrapped inside a `<div class="col-md-4"></div>` element.
+Use the next image as reference to check how every example is rendered. Please, note in the image the cards were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Card Component](https://user-images.githubusercontent.com/63609705/153723343-31169553-8440-4301-bfdd-2a93d1f6cf5c.png)
 
 # Info Box
 
-Represents an `AdminLTE` info box widget. The following attributes are available:
+This component represents an `AdminLTE` info box widget. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -221,7 +222,7 @@ description | A long text/description for the info box | string | `null` | no
 progress | Enables a progress bar for the box. The value should be an integer with the percentage of the progress bar | int | `null` | no
 progress-theme | The progress bar theme (same values as `theme` property) | string | `null` | no
 text | A short text/description for the info box | string | `null` | no
-theme | The small box theme: light, dark, primary, secondary, info, success, warning, danger or any other AdminLTE color like lighblue or teal | string | `null` | no
+theme | The small box theme: light, dark, primary, secondary, info, success, warning, danger or any other AdminLTE color like lightblue or teal | string | `null` | no
 title | A title/header for the info box | string | `null` | no
 url | An url for the info box. By default, will be placed on the `title` (only from `v3.9.1`) | string | `null` | no
 url-target | The target element where to place the url: `title` (default) or `text` (only from `v3.9.1`) | string | `null` | no
@@ -230,7 +231,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 
 ### Javascript Utility Class
 
-This component also provides a `Javascript` utility class called **_AdminLTE_InfoBox**. You can use this class to interact or update and already rendered info box element. To use the class, first you need to assign an `id` attribute to your info box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
+This component also provides a `Javascript` utility class called **_AdminLTE_InfoBox**. You can use this class to interact or update an already rendered info box element. To use the class, first you need to assign an `id` attribute to your info box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
 ```blade
 {{-- On the blade file... --}}
@@ -242,7 +243,7 @@ This component also provides a `Javascript` utility class called **_AdminLTE_Inf
 let myInfoBox = new _AdminLTE_InfoBox("myInfoBox");
 ```
 
-Then you can use the next method from the instantiated object:
+Then you can use the next methods from the instantiated object:
 
 - **`myInfoBox.update(data)`**: To update the data of the info box element. The **data** should be an object with the new attributes, the supported object keys are: `title`, `text`, `description`, `icon` and `progress` (see examples for more details). The `url` attribute may be also updated from version `v3.9.1`.
 
@@ -297,13 +298,13 @@ Then you can use the next method from the instantiated object:
 @endpush
 ```
 
-> **NOTE:** On the examples all the widgets where wrapped inside a `<div class="col-md-4"></div>` element.
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Info Box Component](https://user-images.githubusercontent.com/63609705/101254504-84f1d880-36fd-11eb-9894-6ebc16dce124.png)
 
 # Profile col Item, Profile Row Item
 
-Both components represents an item for the `AdminLTE` profile widget. The difference is that on the **profile-col-item** the elements are stacked vertically, while on the **profile-row-item** the element are stacked horizontally. The following attributes are available:
+Both of these components represents an item for the `AdminLTE` profile widget. The main difference is that on the **profile-col-item** the elements are stacked vertically, while on the **profile-row-item** the element are stacked horizontally. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -312,13 +313,13 @@ icon | A `fontawesome` icon for the item | string | `null` | no
 text | The text/description for the item | string | `null` | no
 title | The title/header for the item | string | `null` | no
 size | The item size. Used to wrap the item inside a `col-size` div | integer | `null` | no
-url | An url for the item. When enabled the title attribute will be wrapped inside a link pointing to that url | string | `null` | no
+url | An url for the item. When enabled the title attribute will be wrapped inside a link to that url | string | `null` | no
 
-The available themes for the badge are: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal. Any other attribute you define will be directly inserted into the underlying `div.col-<size>` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. For examples, check the [Profile Widget Component](#profile-widget).
+The available themes for the badge are: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal. Any other attribute you define will be directly inserted into the underlying `div.col-<size>` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. To see usage examples, check the [Profile Widget Component](#profile-widget).
 
 # Profile Widget
 
-Represents an `AdminLTE` profile widget. The following attributes are available:
+This component represents an `AdminLTE` profile widget. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
@@ -329,9 +330,9 @@ img | An image url for the user profile | string | `null` | no
 header-class | Extra classes for the profile header (to customize the header section) | string | `null` | no
 layout-type | The profile header layout type (`modern` or `classic`). | string | `'modern'` | no
 name | The user name of the profile | string | `null` | no
-theme | The profile header theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal | string | `null` | no
+theme | The profile header theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.card.card-widget` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. There is a main `slot` available to provide content into the footer section, usually adding [Profile Col Item or Profile Row Item](#profile-col-item-profile-row-item) elements, but you can try with custom content also.
+Any other attribute you define will be directly inserted into the underlying `div.card.card-widget` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. There is a main `slot` available to provide content into the footer section, usually by adding [Profile Col Item or Profile Row Item](#profile-col-item-profile-row-item) elements, but you can try with custom content also.
 
 ### Examples
 
@@ -390,7 +391,7 @@ Some examples with **modern** (default) layout:
 </x-adminlte-profile-widget>
 ```
 
-> **NOTE:** On the examples all the profile widgets where wrapped inside a `<div class="col-md-4"></div>` element.
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Profile Widget Component Modern](https://user-images.githubusercontent.com/63609705/100460256-a7547800-30a5-11eb-822e-f9f27e7160b3.png)
 
@@ -429,29 +430,29 @@ Some examples with **classic** layout:
 </x-adminlte-profile-widget>
 ```
 
-> **NOTE:** On the examples all the profile widgets where wrapped inside a `<div class="col-md-4"></div>` element.
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Profile Widget Component Classic](https://user-images.githubusercontent.com/63609705/100460252-a4f21e00-30a5-11eb-936e-fd7382c63031.png)
 
 # Progress
 
-Represents an `AdminLTE` styled progress bar. The following attributes are available:
+This component represents an `AdminLTE` styled progress bar. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
-animated | Enables animated mode on the progress | any | `null` | no
+animated | Enables the animated mode on the progress bar | any | `null` | no
 size | The progress bar size (`sm`, `xs` or `xxs`) | string | `null` | no
 striped | Enables stripes on the progress bar | any | `null` | no
-theme | The progress bar theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lighblue or teal | string | `info` | no
+theme | The progress bar theme: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal | string | `info` | no
 value | The progress bar percentage value (integer between 0 and 100) | int | `0` | no
 vertical | Enables vertical mode on the progress bar | any | `null` | no
 with-label | Enables a percentage label on the progress bar | any | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.progress` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
+Any other attribute you define will be directly inserted into the underlying `div.progress` element. So, for example, you can define a `class`, `onclick`, `id` or any other attribute you may need.
 
 ### Javascript Utility Class
 
-This component also provides a `Javascript` utility class called **_AdminLTE_Progress**. You can use this class to interact or update and already rendered progress bar element. To use the class, first you need to assign an `id` attribute to your progress bar element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
+This component also provides a `Javascript` utility class called **_AdminLTE_Progress**. You can use this class to interact or update an already rendered progress bar element. To use the class, first you need to assign an `id` attribute to your progress bar element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
 ```blade
 {{-- On the blade file... --}}
@@ -516,18 +517,20 @@ Then you can use the next methods from the instantiated object:
 @endpush
 ```
 
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Progress Component](https://user-images.githubusercontent.com/63609705/99121915-1036ed00-25dc-11eb-916f-19d3e4b14c37.png)
 
 # Small Box
 
-Represents an `AdminLTE` small box widget. The following attributes are available:
+This component represents an `AdminLTE` small box widget. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 icon | A Font Awesome icon for the small box | string | `null` | no
-loading | Enables a loading animation (an overlay with a loading icon will show over the box) | any | `null` | no
+loading | Enables a loading animation (an overlay with a loading icon) | any | `null` | no
 text | The text/description for the small box | string | `null` | no
-theme | The small box theme: light, dark, primary, secondary, info, success, warning, danger or any other AdminLTE color like lighblue or teal | string | `null` | no
+theme | The small box theme: light, dark, primary, secondary, info, success, warning, danger or any other AdminLTE color like lightblue or teal | string | `null` | no
 title | The title/header for the small box | string | `null` | no
 url | An url for the small box. When enabled, a link-styled footer section will be visible pointing to that url | string | `null` | no
 url-text | A text/label associated with the footer url | string | `null` | no
@@ -536,7 +539,7 @@ Any other attribute you define will be directly inserted into the underlying `di
 
 ### Javascript Utility Class
 
-This component also provides a `Javascript` utility class called **_AdminLTE_SmallBox**. You can use this class to interact or update and already rendered small box element. To use the class, first you need to assign an `id` attribute to your small box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
+This component also provides a `Javascript` utility class called **_AdminLTE_SmallBox**. You can use this class to interact or update an already rendered small box element. To use the class, first you need to assign an `id` attribute to your small box element, then you create an object using the `id` attribute previously assigned in the class constructor, for example:
 
 ```blade
 {{-- On the blade file... --}}
@@ -617,6 +620,6 @@ Then you can use the next methods from the instantiated object:
 @endpush
 ```
 
-> **NOTE:** On the examples all the widgets where wrapped inside a `<div class="col-md-4"></div>` element.
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Small Box Component](https://user-images.githubusercontent.com/63609705/100786120-700d0080-33f0-11eb-9cba-d3a87d4b0212.png)
