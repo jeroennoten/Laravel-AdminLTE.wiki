@@ -160,20 +160,23 @@ Finally, you need to use the `@section('plugins.DateRangePicker', true)` sentenc
 
 # InputColor
 
-> **Important:** This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
+> [!Important]
+> This component requires the [Bootstrap Colorpicker](https://itsjavi.com/bootstrap-colorpicker/index.html) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapColorpicker` command, after that you will need to include the plugins files on the configuration file.
 
-Represents a **color picker** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, this icon will automatically be set to show the picked color. The component also defines next additional attributes:
+This component represents a **color picker** input and extends from the base [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. When you enable an `addon` icon, this icon will automatically be set to show the picked color. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
-The available configuration are those explained on the [plugin documentation](https://itsjavi.com/bootstrap-colorpicker/module-options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
+The available plugin configuration are those explained on the [plugin documentation](https://itsjavi.com/bootstrap-colorpicker/module-options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> [!Note]
+> Alternatively, you can make all the plugin configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ### Examples
 
@@ -254,6 +257,8 @@ $config = [
 </x-adminlte-input-color>
 ```
 
+Use the next image as reference to check how every example is rendered. Please, note in the image the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Input Color Component](https://user-images.githubusercontent.com/63609705/96945119-23f6a400-14b3-11eb-8402-3266c9b8bf23.png)
 
 ### Required Plugin Configuration
@@ -288,7 +293,7 @@ After installed, you can use the next plugin configuration as a reference:
 ],
 ```
 
-Finally, you need to use the `@section('plugins.BootstrapColorpicker', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.BootstrapColorpicker', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugins files from a `CDN` instead of installing it locally.
 
 # InputDate
 
