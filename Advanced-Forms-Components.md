@@ -664,20 +664,23 @@ Finally, you need to use the `@section('plugins.BootstrapSlider', true)` sentenc
 
 # InputSwitch
 
-> **Important:** This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
+> [!Important]
+> This component requires the [Bootstrap Switch](https://bttstrp.github.io/bootstrap-switch/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=bootstrapSwitch` command, after that you will need to include the plugins files on the configuration file (only `bootstrap-switch.min.js` file is required).
 
-Represents a **switch** input. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
+This component represents a **switch** input and extends from the base [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Plase, note the `enable-old-support` property is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
-The available configuration are those explained on the [plugin documentation](https://bttstrp.github.io/bootstrap-switch/options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
+The available plugin configuration are those explained on the [plugin documentation](https://bttstrp.github.io/bootstrap-switch/options.html). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use the `data-*` attributes to configure the plugin.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
+> [!Note]
+> Optionally, you can make all the plugin configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component.
 
 ### Examples
 
@@ -740,6 +743,8 @@ $config = [
     igroup-size="sm" :config="$config"/>
 ```
 
+Use the next images as reference to check how every example is rendered. Please, note in the images the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Input Switch Component](https://user-images.githubusercontent.com/63609705/97821932-ece27880-1c92-11eb-8a96-93da2761960b.png)
 
 ### Required Plugin Configuration
@@ -769,24 +774,27 @@ After installed, you can use the next plugin configuration as a reference:
 ],
 ```
 
-Finally, you need to use the `@section('plugins.BootstrapSwitch', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.BootstrapSwitch', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
 
 # SelectBs
 
-> **Important:** This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first setup this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
+> [!Important]
+> This component requires the [bootstrap-select](https://developer.snapappointments.com/bootstrap-select/) plugin, so be sure to first setup this plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually on the `public/vendor` folder or you can use the `CDN` (read the instructions on the plugin site). Finally, you will need to include the plugins files on the configuration file.
 
-Represents a **bootstrap-select** option selector. The plugin includes features like search, placeholder, and customized options. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
+This component represents a **bootstrap-select** option selector. The plugin includes features like search, placeholder, and customized options, and extends from the base [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
-The available configuration are those explained on the [plugin documentation](https://developer.snapappointments.com/bootstrap-select/options/#core-options). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the `data-* attributes` to configure the plugin (as explained on the site).
+The available plugin configuration are those explained on the [plugin documentation](https://developer.snapappointments.com/bootstrap-select/options/#core-options). All other attributes you define will be inserted directly on the underlying `select` element, so you can also use the `data-* attributes` to configure the plugin (as explained on the site).
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://developer.snapappointments.com/bootstrap-select/methods/#selectpickerdestroy) method first.
+> [!Note]
+> Optionally, you can make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://developer.snapappointments.com/bootstrap-select/methods/#selectpickerdestroy) method first.
 
 ### Examples
 
@@ -846,6 +854,8 @@ The available configuration are those explained on the [plugin documentation](ht
 </x-adminlte-select-bs>
 ```
 
+Use the next images as reference to check how every example is rendered. Please, note in the images the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![SelectBs Component](https://user-images.githubusercontent.com/63609705/96183271-08b4f300-0f0d-11eb-841c-dcae6460a25c.png)
 
 ### Required Plugin Configuration
@@ -876,24 +886,27 @@ After installed on `public/vendor/bootstrap-select/` folder, you can use the nex
 ],
 ```
 
-Finally, you need to use the `@section('plugins.BootstrapSelect', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.BootstrapSelect', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
 
 # TextEditor
 
-> **Important:** This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
+> [!Important]
+> This component requires the [Summernote](https://summernote.org/) plugin, so be sure to first setup the plugin on the package configuration file. Read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed locally using `php artisan adminlte:plugins install --plugin=summernote` command, after that you will need to include the plugins files (for **Bootstrap 4**) on the configuration file (`summernote-bs4.min.js` and `summernote-bs4.min.css`).
 
-Represents a **WYSIWYG editor**. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. However, the append and prepend slots used for addons are not supported. The component also defines next additional attributes:
+This component represents a **WYSIWYG editor** and extends from the base [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. However, the append and prepend slots used for addons are not supported here due to conflicts with the underlying plugin. The component also defines next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 enable-old-support | Enable auto retrievement and filling with the submitted value in case of validation errors | any | `null` | no
 
-Note the `enable-old-support` is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
+> [!Important]
+> Please, note the `enable-old-support` property is only available for package version `> 3.7.2` and offers a similar behavior as using the Laravel `old()` helper explicitly by your own.
 
-The available configuration are those explained on the [plugin documentation](https://summernote.org/deep-dive/). All other attributes you define will be inserted directly on the underlying `textarea` element (`disabled` and `placeholder` attributes are supported).
+The available plugin configuration are those explained on the [plugin documentation](https://summernote.org/deep-dive/). All other attributes you define will be inserted directly on the underlying `textarea` element (`disabled` and `placeholder` attributes are supported).
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://summernote.org/getting-started/#destroy) method first.
+> [!Note]
+> Optionally, you can make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://summernote.org/getting-started/#destroy) method first.
 
 ### Examples
 
@@ -930,6 +943,8 @@ $config = [
     igroup-size="sm" placeholder="Write some text..." :config="$config"/>
 ```
 
+Use the next images as reference to check how every example is rendered. Please, note in the images the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Text Editor Component](https://user-images.githubusercontent.com/63609705/97251623-fed1a080-17e6-11eb-9d2c-45166268a94f.png)
 
 ### Required Plugin Configuration
@@ -964,4 +979,4 @@ After installed, you can use the next plugin configuration as a reference:
 ],
 ```
 
-Finally, you need to use the `@section('plugins.Summernote', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing it locally.
+Finally, you need to use the `@section('plugins.Summernote', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing it locally.
