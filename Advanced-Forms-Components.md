@@ -445,20 +445,23 @@ Finally, you need to use the `@section('plugins.TempusDominusBs4', true)` senten
 
 # InputFileKrajee
 
-> **Important:** This component is only available from `v3.9.0` and requires the [krajee-bootstrap-file-input](https://plugins.krajee.com/file-input) plugin, so be sure to first setup the plugin on the package configuration file, read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually inside the `public/vendor` folder or you can use `CDN` files (read the instructions on the plugin site).
+> [!Important]
+> This component is only available from `v3.9.0` and requires the [krajee-bootstrap-file-input](https://plugins.krajee.com/file-input) plugin, so be sure to first setup the plugin on the package configuration file, read more on the [plugins configuration section](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration). The plugin can be installed manually inside the `public/vendor` folder or you can use its `CDN` files (read the instructions on the plugin site).
 
-Represents an advanced **file-input** component with file preview and other features. This component extends from the [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines the next additional attributes:
+This component represents an advanced **file-input** component with file preview and other features. The component extends from the base [Input Group Component](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Forms-Components#input-group-component), so all the attributes from it will be inherited. The component also defines the next additional attributes:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 config | Array with the plugin configuration parameters | array | `[]` | no
 preset-mode | Used to make specific plugin configuration for some particular scenarios. The current supported set of values are: `'avatar'` and `'minimalist'` | string | `null` | no
 
-> **Note:** The `enable-old-support` attribute is not supported here, due to **security** reasons related to file inputs.
+> [!Note]
+> The `enable-old-support` attribute is not supported here, due to **security** reasons related to file inputs.
 
-The available configuration are those explained on the [plugin documentation](https://plugins.krajee.com/file-input#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use `data-* attributes` to configure the plugin.
+The available plugin configuration are those explained on the [plugin documentation](https://plugins.krajee.com/file-input#options). All other attributes you define will be inserted directly on the underlying `input` element, so you can also use `data-* attributes` to configure the plugin.
 
-> **Note**: You can always make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://plugins.krajee.com/file-input/plugin-methods#destroy) method first.
+> [!Note]
+> Alternatively, you can make all the configuration from `Javascript/jQuery` using the `id` or `name` property of the component as the selector for the `id` attribute, instead of using the `config` property of the component. However, you may need to invoke the [destroy](https://plugins.krajee.com/file-input/plugin-methods#destroy) method first.
 
 ### Examples
 
@@ -491,6 +494,8 @@ $config = [
 <x-adminlte-input-file-krajee name="kifMinimalist" label="Choose a file"
     preset-mode="minimalist"/>
 ```
+
+Use the next images as reference to check how every example is rendered. Please, note in the images the elements were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![InputFileKrajee Component 1](https://user-images.githubusercontent.com/63609705/227739630-0e56ce0f-82ad-4518-bef4-7f6016b1be31.png)
 ![InputFileKrajee Component 2](https://user-images.githubusercontent.com/63609705/227739256-faf189e1-f5ae-4032-a6ce-b2459e19e0ae.png)
@@ -543,7 +548,7 @@ After installed on `public/vendor/krajee-fileinput/` folder, you can use the nex
 ],
 ```
 
-Finally, you need to use the `@section('plugins.KrajeeFileinput', true)` sentence on the blade file where you expect to use the component. Also, you can choose to use files from a `CDN` instead of installing the plugin locally.
+Finally, you need to use the `@section('plugins.KrajeeFileinput', true)` sentence on the blade file where you expect to use the component. Alternatively, you can choose to use the plugin files from a `CDN` instead of installing the plugin locally.
 
 # InputSlider
 
