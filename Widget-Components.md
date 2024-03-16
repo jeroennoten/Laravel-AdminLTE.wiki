@@ -1,4 +1,4 @@
-These components are classified under the **Widget** category and represents some **AdminLTE** widgets. At next you can see the list of available components:
+These components are classified under the **Widget** category and represents some of the available **AdminLTE** widgets. At next you can see the list of available components:
 
 |Components
 |-----------
@@ -6,16 +6,16 @@ These components are classified under the **Widget** category and represents som
 
 # Alert
 
-Represents an `AdminLTE` styled alert notification. The following attributes are available:
+This component represents an `AdminLTE` styled alert notification. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 icon | A `fontawesome` icon for the alert | string | `null` | no
-dismissable | Setup the alert as dismissable (can be closed) | any | `null` | no
+dismissable | Setup the alert as dismissable, a button will be available to dismiss the alert | any | `null` | no
 theme | An `AdminLTE` theme: dark, light, primary, secondary, info, success, warning or danger | string | `null` | no
 title | The title for the alert | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.alert` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
+Any other attribute you define will be directly inserted into the underlying `div.alert` element. So, for example, you can define a `class`, `onclick`, `id` or any other attribute you may need.
 
 ### Examples
 
@@ -65,20 +65,22 @@ Any other attribute you define will be directly inserted into the underlying `di
 </x-adminlte-alert>
 ```
 
+Use the next image as reference to check how every example is rendered. Please, note in the image the alerts were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
+
 ![Alert Component](https://user-images.githubusercontent.com/63609705/114326054-59e31f80-9b09-11eb-9e5c-a9090be6ce9e.png)
 
 # Callout
 
-Represents an `AdminLTE` styled callout notification. The following attributes are available:
+This component represents an `AdminLTE` styled callout notification. The following attributes are available:
 
 Attribute | Description | Type | Default | Required
 ----------|-------------|------|---------|---------
 icon | A `fontawesome` icon for the callout | string | `null` | no
 theme | An `AdminLTE` theme: info, success, warning or danger | string | `null` | no
 title | The title for the callout | string | `null` | no
-title-class | Classes for the title container (to customize the title) | string | `null` | no
+title-class | Extra classes for the title container (to customize the title) | string | `null` | no
 
-Any other attribute you define will be directly inserted into the underlying `div.callout` element. You can, for example, define a `class`, `onclick`, `id` or any other attribute you may need.
+Any other attribute you define will be directly inserted into the underlying `div.callout` element. So, for example, you can define a `class`, `onclick`, `id` or any other attribute you may need.
 
 ### Examples
 
@@ -117,6 +119,8 @@ Any other attribute you define will be directly inserted into the underlying `di
     <i>A styled observation for the user.</i>
 </x-adminlte-callout>
 ```
+
+Use the next image as reference to check how every example is rendered. Please, note in the image the callouts were wrapped inside a [Bootstrap Grid System](https://getbootstrap.com/docs/4.1/layout/grid/) to organize them.
 
 ![Callout Component](https://user-images.githubusercontent.com/63609705/98481652-71288480-21da-11eb-87e4-7562f9eb8f0e.png)
 
