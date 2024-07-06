@@ -1,4 +1,4 @@
-This package provides some artisan commands in order to manage and publish its resources. These commands are explained in the following sections. First, we are going to see a little summary of the available resources and their installation target. The resources are distinguished by a key name and some of they are required by the package, they are listed below:
+This package provides some artisan commands in order to manage and publish its resources. These commands are explained in the following sections. First, we are going to describe a summary of the available resources and their installation target. The resources are distinguished by a key name and some of they are required by this package, they are listed below:
 
 ### Required Resources:
 
@@ -20,45 +20,43 @@ This package provides some artisan commands in order to manage and publish its r
 
   **Target:** The authentication views will be published inside the `resources/views/auth` folder of your Laravel project.
 
-- __`basic_views`__: A very basic view that may be used as reference for the template usage.
-
-  **Target:** The blade view will be installed in the `resources/views/home.blade.php` file of your Laravel project.
-
-- __`basic_routes`__: The routes definitions for the authentication scaffolding and the basic home view.
+- __`auth_routes`__: The routes definitions needed for the authentication scaffolding provided by the legacy [laravel/ui](https://github.com/laravel/ui) package.
 
   **Target:** The routes will be inserted in the `routes/web.php` file of your Laravel project.
 
-- __`main_views`__: The set of blade views that, in conjunction, provides the main layout you usually will extend. You may publish this resource if you need to make some customization on the provided template layout.
+- __`main_views`__: The set of blade views that, in conjunction, defines the main layout you usually will extend. You may publish this resource if you need to make some customization on the provided template layout.
 
   **Target:** The main views will be published in the `resources/views/vendor/adminlte/` folder of your Laravel project.
 
 ## The `adminlte:install` Command
 
-You can install all the required and some additional package resources using the `php artisan adminlte:install` command. Without any option it will install the AdminLTE package assets, the configuration file and the translations.
-You can also install the package **Authentication Views** adding the `--type=enhanced` option, or additional to the Authentication Views also the package **Basic Views** and **Routes** adding the `--type=full` option to the command.
+You can install all the required and some additional package resources using the `php artisan adminlte:install` command. Without any options it will install the AdminLTE package assets, the configuration file and the translations. For the installation of additional resources check the available command options.
 
 ### Command Options
 
-- `--force`: Use this option to force the overwrite of any existing files by default.
+- `--force`: Use this option to force the overwrite of any existing files during the installation process.
 
-- `--type=`: Use this option to set the installation type, the available types are: **basic** (the default value), **enhanced** or **full**.
+- `--type=`: Use this option to set the installation type, the available types are: **basic** (the default value), **basic_with_auth** (a basic installation plus the `auth_views` and `auth_routes` resources), **basic_with_views** (a basic installation plus the `main_views` resource) or **full** (all resources).
 
-- `--only=*`: Use this option to install only specific resources, the available resources are: **assets**, **config**, **translations**, **auth_views**, **basic_views**, **basic_routes** or **main_views**. This option can not be used with the `--with` option. Also, you can use this option multiple times, for example:
+- `--only=*`: Use this option to install only specific resources, the available resources are: **assets**, **config**, **translations**, **auth_views**, **auth_routes** or **main_views**. This option can not be used with the `--with` option. Also, you can use this option multiple times, for example:
   ```sh
   php artisan adminlte:install --only=config --only=main_views
   ```
 
-- `--with=*`: Use this option to install with additional resources, the available resources are: **main_views**, **auth_views**, **basic_views** or **basic_routes**. This option can be used multiple times, examples:
+- `--with=*`: Use this option to install with additional resources, the available resources are: **main_views**, **auth_views** or **auth_routes**. This option can be used multiple times, examples:
   ```sh
-  php artisan adminlte:install --with=auth_views --with=basic_routes
-  php artisan adminlte:install --type=full --with=main_views
+  php artisan adminlte:install --with=auth_views --with=auth_routes
+  php artisan adminlte:install --with=main_views
   ```
 
-- `--interactive` : Use this to enable be guided through the installation process and choose what you want to install.
+- `--interactive`: Use this option to allow be guided through the installation process and choose what you want to install.
+
+> [!IMPORTANT]
+> Prior to version `v3.12.0` the resource **`auth_routes`** was named **`basic_routes`**, and the available installation types were: **basic**, **enhanced** (a basic installation plus the `auth_views` resource) and **full** (all resources except the `main_views`).
 
 ## The `adminlte:plugins` Command
 
-If you won't use the content delivery network (`CDN`) to include new plugins, you are able to manage some optional plugins with the `php artisan adminlte:plugins` command.
+If you won't use the content delivery network (`CDN`) to include new plugins, then you are able to manage some optional plugins that already comes with the underlying **AdminLTE** package with the `php artisan adminlte:plugins` command.
 You can **list**, **install** or **remove** all the available plugins at once or some specifics plugins. It is recommended to first check which plugins are available by executing the command `php artisan adminlte:plugins` (the output of this command is similar to the one explained for the [adminlte:status command](#the-adminltestatus-command)). Note that after a plugin is installed locally, you still need to setup it on the configuration file in order to use it, refer to the [Plugins](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration) section to checkout how to configure a plugin. Here are some examples that helps to explain the command options:
 
 - List the status of all the available plugins:
@@ -114,9 +112,9 @@ php artisan adminlte:status
 
 Once completed, it will display a table with all the available package resources and they installation status. The status can be one of the nexts:
 
-- **Installed**: This means that the resource was published/installed and exactly match with the resource provided by the package.
+- **Installed**: This means that the resource was published/installed and exactly match with the original resource provided by the package.
 
-- **Mismatch**: This means that the published resource mismatch with the resource provided by the package. This can happen due to an update available or when you have made some local customization or change on the published resource.
+- **Mismatch**: This means that the resource was published but mismatches with the original resource provided by the package. This can happen due to an update available or when you have made some local customization or change on the published resource.
 
 - **Not Installed**: This means that the package resource is not installed or published.
 
