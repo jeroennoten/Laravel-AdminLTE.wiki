@@ -313,9 +313,15 @@ icon | A `fontawesome` icon for the item | string | `null` | no
 text | The text/description for the item | string | `null` | no
 title | The title/header for the item | string | `null` | no
 size | The item size. Used to wrap the item inside a `col-size` div | integer | `null` | no
-url | An url for the item. When enabled the title attribute will be wrapped inside a link to that url | string | `null` | no
+url | An url for the item. By default, it'll be placed on the title attribute | string | `null` | no
+url-target | The target element where to place the url: `title` (default) or `text` (only from `v3.12.0`) | string | `'title'` | no
 
-The available themes for the badge are: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal. Any other attribute you define will be directly inserted into the underlying `div.col-<size>` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. To see usage examples, check the [Profile Widget Component](#profile-widget).
+The available themes for the badge are: light, dark, primary, secondary, info, success, warning, danger or any other `AdminLTE` color like lightblue or teal.
+
+> [!TIP]
+> From version `v3.12.0` you may prepend the `pill-` token to a theme (for example, `pill-primary`) to get a pill badge instead of a normal badge.
+
+Any other attribute you define will be directly inserted into the underlying `div.col-<size>` element. So, for example, you can define `class`, `onclick`, `id` or any other attribute you may need. To see usage examples, check the [Profile Widget Component](#profile-widget).
 
 # Profile Widget
 
@@ -326,6 +332,7 @@ Attribute | Description | Type | Default | Required
 cover | A cover image url for the profile header section (overlays the theme) | string | `null` | no
 desc | A description for the user profile | string | `null` | no
 footer-class | Extra classes for the profile footer (to customize the footer section) | string | `null` | no
+icon | To setup the default icon that will be used when no image is provided (only from `v3.12.0`) | string | `'fas fa-user'` | no
 img | An image url for the user profile | string | `null` | no
 header-class | Extra classes for the profile header (to customize the header section) | string | `null` | no
 layout-type | The profile header layout type (`modern` or `classic`). | string | `'modern'` | no
