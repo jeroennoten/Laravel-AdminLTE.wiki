@@ -27,6 +27,7 @@
 * [Advanced Form Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Advanced-Forms-Components)
 * [Tool Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Tool-Components)
 * [Widget Components](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Widget-Components)
+* [Components Customization](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Components-Customization)
 
 ## Contribution & Extras
 
