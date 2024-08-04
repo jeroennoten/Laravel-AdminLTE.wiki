@@ -60,8 +60,10 @@ You can install all the required and some additional package resources using the
 
 ## The `adminlte:remove` Command
 
+> [!IMPORTANT]
+> This command was introduced in version `v3.13.0`.
 
-You can uninstall or remove an already published package resource using the `php artisan adminlte:remove {resource}` command. The command will accept one or more resources names as arguments. Examples:
+You can uninstall or remove an already published package resource using the `php artisan adminlte:remove {resource}...` command. The command will accept one or more resource names as its arguments. Examples:
 
 ```sh
 # Remove the published main_views resource.
@@ -73,22 +75,9 @@ php artisan adminlte:remove main_views auth_views components
 
 ### Command Options
 
-- `--force`: Use this option to force the removal of a package resource.
+- `--force`: Use this option to force the removal of a package resource, avoiding confirmations.
 
-- `--type=`: Use this option to set the installation type, the available types are: **basic** (the default value), **basic_with_auth** (a basic installation plus the `auth_views` and `auth_routes` resources), **basic_with_views** (a basic installation plus the `main_views` resource) or **full** (all resources).
-
-- `--only=*`: Use this option to install only specific resources, the available resources are: **assets**, **config**, **translations**, **auth_views**, **auth_routes**, **main_views** or **components**. This option can not be used with the `--with` option. Also, you can use this option multiple times, for example:
-  ```sh
-  php artisan adminlte:install --only=config --only=main_views
-  ```
-
-- `--with=*`: Use this option to install with additional resources, the available resources are: **main_views**, **auth_views**, **auth_routes** or **components**. This option can be used multiple times, examples:
-  ```sh
-  php artisan adminlte:install --with=auth_views --with=auth_routes
-  php artisan adminlte:install --with=main_views
-  ```
-
-- `--interactive`: Use this option to allow be guided through the installation process and choose what you want to install.
+- `--interactive`: Use this option to allow be guided through the process.
 
 ## The `adminlte:plugins` Command
 
