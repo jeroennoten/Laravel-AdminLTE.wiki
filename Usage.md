@@ -11,7 +11,7 @@ Section | Type | Description
 `content_header` | **main** | To fill the header element of the page (will be placed above the main content)
 `content` | **main** | To fill all of the main content of the page
 `footer` | **main** | To fill the content of the footer section
-`right-sidebar` | **main** | To fill the content of the right sidebar (or control sidebar)
+`right_sidebar` | **main** | To fill the content of the right sidebar (or control sidebar)
 `css` | **main** | To add extra style sheets (inside the `<head>` tag)
 `js` | **main** | To add extra scripts or javascript code (just before the closing `</body>` tag)
 `adminlte_css_pre` | misc | To add custom style sheets before the style sheets required by AdminLTE
@@ -21,6 +21,9 @@ Section | Type | Description
 `preloader` | misc | To allow the replacement of the preloader animation default content. Requires package version `v3.9.5` or greater and the preloader animation enabled by configuration
 `usermenu_header` | misc | To allow the replacement of the header in the usermenu dropdown by a custom version. Requires an authentication scaffolding and the usermenu enabled by configuration
 `usermenu_body` | misc | To add a custom body element into the usermenu dropdown. Requires an authentication scaffolding and the usermenu enabled by configuration
+
+> [!IMPORTANT]
+> The `right_sidebar` section was named `right-sidebar` on versions lower or equal to `v3.13.0`. So be sure to use the correct name depending on the package version you're using.
 
 All the previously described sections are optional. As a basic example, your most common blade file extending the provided template could look like the following one:
 
