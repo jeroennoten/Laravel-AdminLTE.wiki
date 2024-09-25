@@ -275,10 +275,10 @@ The following configuration options are available:
 Here you have the option to enable a right sidebar on all your views. When enabled, you can use the `@section('right_sidebar')` section to setup its content. The icon you configure will be displayed at the end of the top menu, and will toggle the visibility (show/hide) of the sidebar. The `slide` option will setup the sidebar to slide over the content with an animation, when `false` the sidebar will be shown over the content without any animation. You can also choose the sidebar theme (`dark` or `light`).
 
 > [!IMPORTANT]
-> The `right_sidebar` section was named `right-sidebar` on versions lower or equal to `v3.13.0`. So be sure to use the correct name depending on the package version you're using.
+> The `right_sidebar` section was named `right-sidebar` before version `v3.14.0`. So be sure to use the correct name depending on the package version you're using.
 
 > [!TIP]
-> On versions greater than `v3.13.0` the right sidebar will be automatically shown if you fill out the section `right_sidebar` on some of your views (no matter whether it was enabled or not in the configuration file). This feature gives you the possibility to show the right sidebar only on some particular views instead of showing it in all views.
+> From version `v3.14.0` the right sidebar will be automatically shown if you fill out the section `right_sidebar` on some of your views (no matter whether it was enabled or not in the configuration file). This feature gives you the possibility to show the right sidebar only on some particular views instead of showing it in all views.
 
 The following configuration options are available:
 
