@@ -23,7 +23,7 @@ Section | Type | Description
 `usermenu_body` | misc | To add a custom body element into the usermenu dropdown. Requires an authentication scaffolding and the usermenu enabled by configuration
 
 > [!IMPORTANT]
-> The `right_sidebar` section was named `right-sidebar` on versions lower or equal to `v3.13.0`. So be sure to use the correct name depending on the package version you're using.
+> The `right_sidebar` section was named `right-sidebar` before version `v3.14.0`. So be sure to use the correct name depending on the package version you're using.
 
 All the previously described sections are optional. As a basic example, your most common blade file extending the provided template could look like the following one:
 
