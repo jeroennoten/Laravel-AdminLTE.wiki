@@ -1,6 +1,7 @@
 | Other Configuration
 | -------------------
 | [Laravel Mix](#laravel-mix)
+| [Laravel Vite](#laravel-vite)
 | [Livewire](#livewire)
 
 ## Laravel Mix
@@ -41,6 +42,8 @@ Also, replace your `app.scss` content by the following:
 //@import '~bootstrap/scss/bootstrap';
 ```
 
+### Laravel Mix config before `v3.14.0`
+
 After preparing the Laravel Mix vendor files, set the `enabled_laravel_mix` configuration option to `true` to enable the load of `css/app.css` & `js/app.js` files that are located in the public folder.
 
 - __`enabled_laravel_mix`__
@@ -56,6 +59,42 @@ Also, you can change the paths used to lookup for the compiled `JS` and `CSS` fi
 - __`laravel_mix_js_path`__
 
   Path (including file name) to the compiled `JS` file. This path should be relative to the public folder. Default value is `js/app.js`
+
+### Laravel Mix config after `v3.14.0`
+
+For backward compatibility, we still support the old **Laravel Mix** configuration in newest version, however we recommend migrating to the new one as explained below.
+
+To use **Laravel Mix** assets bundling tool after `v3.14.0`, set the `laravel_asset_bundling` configuration option to `'mix'` to enable the load of `css/app.css` & `js/app.js` files that are located in the public folder.
+
+Also, you can change the paths used to lookup for the compiled `JS` and `CSS` files using the next configuration options.
+
+- __`laravel_css_path`__
+
+  Path (including file name) to the compiled `CSS` file. This path should be relative to the public folder. Default value is `css/app.css`
+
+- __`laravel_js_path`__
+
+  Path (including file name) to the compiled `JS` file. This path should be relative to the public folder. Default value is `js/app.js`
+
+## Laravel Mix
+
+> [!Important]
+> Please, be sure you're familiar with [Laravel Vite](https://laravel.com/docs/vite) before changing or using this configuration.
+
+> [!Important]
+> Native support to **Laravel Vite** was added on version `v3.14.0`, so avoid using the options explained below on old package versions.
+
+To use the **Laravel Vite** assets bundling tool with this package, set the `laravel_asset_bundling` configuration option to `'vite'` or `'vite-js-only'` (if you expect to import your `CSS` via `JavaScript`) to enable the load of your bundled assets in the master layout.
+
+Also, you can change the paths used to lookup for the bundled `JS` and `CSS` files using the next configuration options.
+
+- __`laravel_css_path`__
+
+  Path (including file name) to the bundled `CSS` file. This path should be relative to the root folder. Default value is `resources/css/app.css` if the configuration option does not exists.
+
+- __`laravel_js_path`__
+
+  Path (including file name) to the bundled `JS` file. This path should be relative to the root folder. Default value is `resources/js/app.js` if the configuration option does not exists.
 
 ## Livewire
 
