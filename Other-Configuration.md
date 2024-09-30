@@ -76,7 +76,7 @@ Also, you can change the paths used to lookup for the compiled `JS` and `CSS` fi
 
   Path (including file name) to the compiled `JS` file. This path should be relative to the public folder. Default value is `js/app.js`
 
-## Laravel Mix
+## Laravel Vite
 
 > [!Important]
 > Please, be sure you're familiar with [Laravel Vite](https://laravel.com/docs/vite) before changing or using this configuration.
