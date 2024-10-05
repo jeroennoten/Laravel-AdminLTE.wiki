@@ -227,3 +227,7 @@ The next configuration options provides a way to setup the urls for the login, r
 - __`profile_url`__
 
   Changes the user profile URL. When not `false` or `null`, it will displays a button in the dropdown user menu.
+
+- __`disable_darkmode_routes`__
+
+  [**Only from v3.14.0**] When set to `true` the dark mode routes won't be registered in your Laravel's application. Please note dark mode routes are needed if you're planning to use the special menu item [Navbar Darkmode Widget](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Special-Menu-Items#navbar-darkmode-widget).
