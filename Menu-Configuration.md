@@ -5,6 +5,7 @@ In this section we'll explain how to configure the menu items that will be avail
 | [Static Menu Config](#static-menu-config)
 | [Menu Filters](#menu-filters)
 | [Dynamic Menu Config](#dynamic-menu-config)
+| [Side Notes About Laravel Policies Support](#side-notes-about-laravel-policies-support)
 
 ## Static Menu Config
 
@@ -515,6 +516,135 @@ class EventServiceProvider extends ServiceProvider
 
             $event->menu->add(...$items);
         });
+    }
+}
+```
+
+## Side Notes About Laravel Policies Support
+
+With [Laravel Policies](https://laravel.com/docs/authorization#creating-policies), you can create a policy class that will be attached to a model according naming conventions. For example, consider the next policies for a Post model:
+
+```php
+<?php
+
+namespace App\Policies;
+
+use App\Models\Post;
+use App\Models\User;
+
+class PostPolicy
+{
+    /**
+     * Determine whether the user can create posts.
+     */
+    public function create(User $user): bool
+    {
+        return $user->canCreatePost();
+    }
+
+    /**
+     * Determine whether the user can update a post.
+     */
+    public function update(User $user, Post $post): bool
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $user->id === $post->user_id;
+    }
+
+    /**
+     * Determine whether the user can delete a post.
+     */
+    public function delete(User $user, Post $post): bool
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $user->id === $post->user_id;
+    }
+}
+```
+
+After defining the policies, we can check whether a user has permission to perform some action using several ways ([read this for details](https://laravel.com/docs/authorization#authorizing-actions-using-policies)), some examples:
+
+```php
+// Check whether a user can create a post via the user model.
+$user->can('create', \App\Models\Post:class);
+
+// Check whether a user can create a post via the Gate facade.
+Gate::authorize('create', \App\Models\Post:class);
+
+// Check whether a user can update a post via the user model.
+$user->can('update', $post);
+
+// Check whether a user can update a post via the Gate facade.
+Gate::authorize('update', $post);
+```
+
+Now let's see how this is supported in the menu configuration by using the `can` attribute.
+
+#### Support to Policies Actions That Don't Require Models
+
+If you're using a **static menu configuration**, the `can` attribute may be used with policies actions that don't require models. The next example shows a menu item that will only be visible for users that can create posts, as defined by the previous `App\Policies\PostPolicy`.
+
+```php
+[
+    'text' => 'Create Post',
+    'url' => '...',
+    'can' => ['create'],
+    'model' => \App\Models\Post::class,
+],
+```
+
+#### Support to Policies Actions That Require Models:
+
+The `can` attribute may be used with policies actions that require models, but **only if you're defining your [menu dynamically](#dynamic-menu-config)**. The next example shows a menu item that will only be visible for users that can manage (update, delete) a particular post, as defined by the previous `App\Policies\PostPolicy`. Note this example assumes we have a **Listener** for the `BuildingMenu` event dispatched by this package:
+
+```php
+<?php
+
+namespace App\Listeners;
+
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
+use JeroenNoten\LaravelAdminLte\Events\BuildingMenu;
+
+class SetupAdminLteMenu
+{
+    /**
+     * Create the event listener.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * Handle the event.
+     *
+     * @param  BuildingMenu  $event
+     * @return void
+     */
+    public function handle(BuildingMenu $event)
+    {
+        // Retrieve the most popular post.
+        // The getMostPopularPost() method should be defined in the Post model.
+
+        $post = \App\Models\Post::getMostPopularPost();
+
+        // Add new item to the menu, dynamically...
+
+        $event->menu->add([
+            'text' => 'Manage Most Popular Post',
+            'url' => '...',
+            'can' => ['update', 'delete'],
+            'model' => $post,
+        ]);
     }
 }
 ```
