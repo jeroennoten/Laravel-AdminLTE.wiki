@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 > [!Important]
 > From **Laravel 7+** versions, the authentication views that belonged to the framework are now part of the legacy [laravel/ui](https://github.com/laravel/ui) package. Also, **Laravel 8+** versions offers some news [starter kits](https://laravel.com/docs/starter-kits) for the authentication scaffolding besides the legacy `laravel/ui` package. So, it is always a recommendation to read [Laravel Authentication Documentation](https://laravel.com/docs/authentication) before proceeding.
 
