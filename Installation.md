@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 > [!Important]
 > The next steps are only valid for a fresh installation procedure, if you are performing an update on the package, please refers to the [Updating](https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Updating) section.
 
