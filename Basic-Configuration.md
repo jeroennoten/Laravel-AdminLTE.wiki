@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 In order to change the package configuration, the configuration file should be published (a default task when installing this package). However, if you don't see the `adminlte.php` file inside your Laravel `config` folder, then publish the configuration file with the next command:
 
 ```sh
