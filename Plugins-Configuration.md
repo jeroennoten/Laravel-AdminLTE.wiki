@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 ## Plugins
 
 The `plugins` configuration allows you to setup which additional plugins should be included into your blade views. Every plugin is represented with an array that can have the next attributes:
