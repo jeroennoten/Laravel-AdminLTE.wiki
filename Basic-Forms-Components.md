@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 These components are expected to be used within a `form` element. They can be used to generate forms with styled input fields. At next you can see the list of available components:
 
 |Components
