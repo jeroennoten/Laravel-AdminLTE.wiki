@@ -1,4 +1,7 @@
 > [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
+> [!Caution]
 > Before proceeding take note that the **blade-x components** are only available and supported for **Laravel >= 7.X** versions.
 
 This package provides some useful [blade-x components](https://laravel.com/docs/blade#components) with `AdminLTE` style that you can use to improve the speed of the **front end** development. The components are classified into the following categories:
