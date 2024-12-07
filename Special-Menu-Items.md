@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 In this section we introduce some special menu items available for the **sidebar** and/or the **top navbar**. They are treated on a separate section because they requires special or uncommon configuration. You can see a summary of these special menu items on the next table:
 
 Special Item | Description
