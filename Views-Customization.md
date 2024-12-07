@@ -1,3 +1,6 @@
+> [!Caution]
+> We're currently in transition to a new online documentation at [Laravel-AdminLTE Documentation](https://jeroennoten.github.io/Laravel-AdminLTE/). As a result of this move, the WIKI pages could be outdated in the future, so we recommend you to read the new online documentation instead.
+
 In the particular case that you need full control or customization over the package views, you can publish them with the next command:
 
 ```sh
